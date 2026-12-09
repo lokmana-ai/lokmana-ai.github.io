@@ -202,9 +202,9 @@
           <a href="#data" class="btn btn-line"><span data-i18n="hero_data">Lihat data nyata</span><i class="ti ti-arrow-down"></i></a>
         </div>
         <div class="hero-meta">
-          <div><strong><span data-i18n="hm_v">8,9</span> <span data-i18n="u_sec">detik</span></strong><span data-i18n="hm_1">rata-rata waktu balas</span></div>
+          <div><strong>±9 <span data-i18n="u_sec">detik</span></strong><span data-i18n="hm_1">rata-rata waktu balas</span></div>
           <div><strong>24/7</strong><span data-i18n="hm_2">termasuk jam 4 pagi</span></div>
-          <div><strong>0</strong><span data-i18n="hm_3">error dari 319 proses</span></div>
+          <div><strong>113</strong><span data-i18n="hm_3">pesan tamu dijawab sejak Nov</span></div>
         </div>
       </div>
 
@@ -435,6 +435,7 @@
     .vb { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
     .vb .n { font-size: 12px; color: var(--ink2); opacity: 0; transition: opacity .5s .6s; }
     .vb .bar { width: 100%; max-width: 46px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, rgba(163,171,189,.5), rgba(163,171,189,.18)); height: var(--h); transform: scaleY(0); transform-origin: bottom; transition: transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
+    .vb.part .bar { background: repeating-linear-gradient(135deg, rgba(163,171,189,.35) 0 6px, rgba(163,171,189,.15) 6px 12px); }
     .vb.hi .bar { background: linear-gradient(180deg, var(--gold2), var(--gold)); box-shadow: 0 0 24px -4px rgba(217,180,108,.6); }
     .vb .x { font-size: 11px; color: var(--ink3); white-space: nowrap; }
     .in .vb .bar { transform: scaleY(1); } .in .vb .n { opacity: 1; }
@@ -461,36 +462,36 @@
   <section id="data">
     <div class="wrap">
       <div class="eyebrow" data-rv data-i18n="data_eye">Data nyata, bukan janji</div>
-      <h2 class="h2" data-rv data-i18n="data_title">Satu minggu bot di <em class="g">Avira Hotel</em> Makassar.</h2>
-      <p class="lede" data-rv data-i18n="data_lede">Angka di bawah diambil langsung dari log percakapan bot WhatsApp Avira Hotel, 30 November sampai 6 Desember 2026. Nama dan nomor tamu tidak ditampilkan.</p>
+      <h2 class="h2" data-rv data-i18n="data_title">Bot <em class="g">Avira Hotel</em> sejak hari pertama.</h2>
+      <p class="lede" data-rv data-i18n="data_lede">Total semua chat tamu sejak bot WhatsApp Avira Hotel berjalan di sistem baru pada 21 November 2026, diambil langsung dari log percakapan. Nama dan nomor tamu tidak ditampilkan.</p>
 
       <div class="term" data-rv id="term">
-        <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span>avira-hotel · whatsapp-bot · 30 Nov–6 Des 2026</span><span class="live"><span class="live-dot"></span><span data-i18n="term_live">Berjalan sejak Nov 2026</span></span></div>
+        <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span>avira-hotel · whatsapp-bot · <span data-i18n="term_upd">diperbarui</span> <span id="upd"></span></span><span class="live"><span class="live-dot"></span><span data-i18n="term_live">Berjalan sejak Nov 2026</span></span></div>
         <div class="kpis">
-          <div class="kpi"><div class="v"><span data-count="80">0</span></div><div class="l" data-i18n="k1">pesan tamu dalam 7 hari, dari 15 kontak</div><span class="d" data-i18n="k1d">4× minggu sebelumnya</span></div>
-          <div class="kpi"><div class="v"><span data-count="8.9" data-dec="1">0</span><small data-i18n="u_sec">detik</small></div><div class="l" data-i18n="k2">rata-rata waktu balas, siang maupun malam</div></div>
-          <div class="kpi"><div class="v"><span data-count="100">0</span><small>%</small></div><div class="l" data-i18n="k3">pesan dibalas · 0 error dari 319 proses</div></div>
-          <div class="kpi"><div class="v"><span data-count="7">0</span><small>/ 7</small></div><div class="l" data-i18n="k4">hari ada tamu yang chat, termasuk akhir pekan</div></div>
+          <div class="kpi"><div class="v"><span data-k="msgs">0</span></div><div class="l" data-i18n="k1">pesan tamu dijawab, dari 22 kontak</div><span class="d" data-i18n="k1d">sejak 21 Nov 2026</span></div>
+          <div class="kpi"><div class="v">±<span data-k="reply">0</span><small data-i18n="u_sec">detik</small></div><div class="l" data-i18n="k2">rata-rata waktu balas, siang maupun malam</div></div>
+          <div class="kpi"><div class="v"><span data-k="night">0</span></div><div class="l" data-i18n="k3">pesan masuk jam 22.00–06.00 dan tetap dibalas dalam detik</div></div>
+          <div class="kpi"><div class="v"><span data-k="answered">0</span><small>%</small></div><div class="l" data-i18n="k4">pesan dibalas, tanpa error tercatat</div></div>
         </div>
         <div class="charts">
           <div class="chart">
-            <h4 data-i18n="c1_t">Jumat paling ramai: 25 pesan</h4>
-            <p class="cs" data-i18n="c1_s">Pesan tamu per hari</p>
+            <h4 data-i18n="c1_t">Pesan tamu per minggu</h4>
+            <p class="cs" data-i18n="c1_s">Senin–Minggu. Batang bergaris: minggu pertama dan minggu berjalan, belum penuh.</p>
             <div class="vbars" id="days"></div>
           </div>
           <div class="chart">
             <h4 data-i18n="c2_t">Harga kamar paling sering ditanya</h4>
-            <p class="cs" data-i18n="c2_s">Jumlah kontak per topik, dari 15 kontak (1 kontak bisa lebih dari 1 topik)</p>
+            <p class="cs" data-i18n="c2_s">Jumlah tamu per topik, dari 20 tamu dan calon tamu (1 tamu bisa lebih dari 1 topik)</p>
             <div class="hbars" id="topics"></div>
           </div>
           <div class="chart wide">
-            <h4 data-i18n="c3_t">Tamu chat dari jam 4 pagi sampai hampir tengah malam</h4>
-            <p class="cs" data-i18n="c3_s">Pesan tamu per jam (WITA). Puncak jam 16.00; 8 pesan masuk saat staf biasanya sudah tidak memegang HP.</p>
+            <h4 data-i18n="c3_t">Tamu chat hampir di semua jam, termasuk tengah malam</h4>
+            <p class="cs" data-i18n="c3_s">Pesan tamu per jam (WITA). Puncak jam 16.00; 1 dari 5 pesan masuk saat staf biasanya sudah tidak memegang HP.</p>
             <div class="hours" id="hours"></div>
             <div class="legend"><span><i style="background:var(--blue)"></i><span data-i18n="lg_1">22.00–06.00 (luar jam kerja)</span></span><span><i style="background:rgba(163,171,189,.5)"></i><span data-i18n="lg_2">jam kerja</span></span></div>
           </div>
         </div>
-        <div class="term-foot" data-i18n="term_foot">Sumber: log chat WhatsApp di n8n, 80 pesan tamu (pesan tes tidak dihitung). Topik dikelompokkan dari isi percakapan.</div>
+        <div class="term-foot" data-i18n="term_foot">Sumber: log chat WhatsApp di n8n sejak 21 Nov 2026, pesan tes tidak dihitung. Waktu balas dari laporan mingguan bot. Topik dikelompokkan dari isi percakapan.</div>
       </div>
     </div>
   </section>
@@ -582,9 +583,7 @@
     .plan h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin-top: 18px; line-height: 1.1; }
     .plan .ps { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
     .price { margin: 28px 0 6px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .price .amt { font-family: var(--sans); font-weight: 700; font-size: clamp(44px, 5vw, 60px); line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
-    .price .amt .rp { font-size: .5em; font-weight: 600; letter-spacing: 0; color: var(--ink2); margin-right: 6px; vertical-align: .55em; }
-    .price .amt .u { font-size: .5em; font-weight: 600; letter-spacing: -0.01em; margin-left: 4px; }
+    .price .amt { font-family: var(--serif); font-size: clamp(44px, 5.2vw, 64px); line-height: 1; white-space: nowrap; }
     .price s { color: var(--ink3); font-size: 18px; white-space: nowrap; }
     .per { color: var(--ink2); font-size: 14px; }
     .intro { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--gold2); }
@@ -607,7 +606,7 @@
           <span class="tag" data-i18n="pl1_tag">Garansi uang kembali 2 bulan</span>
           <h3 data-i18n="pl1_t">AI Chatbot Hotel</h3>
           <p class="ps" data-i18n="pl1_s">WhatsApp + website, siap jalan</p>
-          <div class="price"><span class="amt" data-i18n="pl1_p"><span class="rp">Rp</span>1,5<span class="u">juta</span></span><s data-i18n="pl1_was">Rp 2 juta</s></div>
+          <div class="price"><span class="amt" data-i18n="pl1_p">Rp 1.500.000</span><s data-i18n="pl1_was">Rp 2.000.000</s></div>
           <div class="per" data-i18n="pl1_per">per bulan per hotel · tanpa biaya setup</div>
           <div class="intro"><i class="ti ti-sparkles"></i><span data-i18n="pl1_intro">Harga perkenalan untuk 5 hotel pertama · normal Rp 2 juta</span></div>
           <ul class="feats">
@@ -626,7 +625,7 @@
           <span class="tag new" data-i18n="pl2_tag">Baru</span>
           <h3>Lokmana Direct</h3>
           <p class="ps" data-i18n="pl2_s">Website hotel + booking engine</p>
-          <div class="price"><span class="amt" data-i18n="pl2_p"><span class="rp">Rp</span>3,5<span class="u">juta</span></span></div>
+          <div class="price"><span class="amt" data-i18n="pl2_p">Rp 3.500.000</span></div>
           <div class="per" data-i18n="pl2_per">mulai, sekali bayar · + Rp 250rb/bulan domain, hosting &amp; update</div>
           <ul class="feats">
             <li><i class="ti ti-check"></i><span data-i18n="pd1">Website hotel yang cepat dan nyaman di HP</span></li>
@@ -746,33 +745,38 @@
   {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ---------- Charts data (Avira Hotel, 30 Nov–6 Des 2026) ----------
-    var DAYS = [['Sen','Mon',13],['Sel','Tue',1],['Rab','Wed',5],['Kam','Thu',16],['Jum','Fri',25],['Sab','Sat',16],['Min','Sun',4]];
-    var TOPICS = [
-      ['Harga & tipe kamar','Room rates & types',8],
-      ['Cek tanggal / ketersediaan','Dates / availability',6],
-      ['Early check-in / jam datang','Early check-in / arrival',3],
-      ['Fasilitas (WiFi, extra bed, foto)','Facilities (WiFi, extra bed, photos)',3],
-      ['Lainnya (ultah, sewa per jam)','Other (birthday, hourly)',3],
-      ['Pesanan grup / agen travel','Group / travel agent',2]
-    ];
-    var HOURS = [0,0,0,0,2,0,11,3,0,0,9,6,7,1,0,0,15,7,4,6,0,3,2,4];
+    // ---------- Bot data (Avira Hotel). Update these numbers monthly from the n8n "Log Chat WhatsApp" table ----------
+    var DATA = {
+      updated: { id: '9 Des 2026', en: '9 Dec 2026' },
+      msgs: 113, reply: 9, night: 23, answered: 100,
+      weeks: [['16–22 Nov', '16–22 Nov', 2, true], ['23–29 Nov', '23–29 Nov', 19], ['30 Nov–6 Des', '30 Nov–6 Dec', 80], ['7–13 Des', '7–13 Dec', 12, true]],
+      topics: [
+        ['Harga & tipe kamar', 'Room rates & types', 10],
+        ['Cek tanggal / ketersediaan', 'Dates / availability', 7],
+        ['Fasilitas (sarapan, WiFi, extra bed)', 'Facilities (breakfast, WiFi, extra bed)', 6],
+        ['Lainnya (ultah, lokasi, sewa per jam)', 'Other (birthday, location, hourly)', 6],
+        ['Early check-in / jam datang', 'Early check-in / arrival', 4],
+        ['Pesanan grup / agen travel', 'Group / travel agent', 2]
+      ],
+      hours: [3,4,0,0,5,5,11,8,0,0,9,6,7,1,0,0,15,7,12,7,4,3,2,4]
+    };
     var lang = 'id';
 
     function renderCharts() {
-      var dp = Math.max.apply(null, DAYS.map(function (d) { return d[2]; }));
-      document.getElementById('days').innerHTML = DAYS.map(function (d, i) {
-        return '<div class="vb' + (d[2] === dp ? ' hi' : '') + '"><span class="n">' + d[2] + '</span><div class="bar" style="--h:' + (d[2] / dp * 100) + '%;--d:' + (i * 70) + 'ms"></div><span class="x">' + (lang === 'id' ? d[0] : d[1]) + ' ' + (i === 0 ? '30' : i) + '</span></div>';
+      var W = DATA.weeks, wp = Math.max.apply(null, W.map(function (d) { return d[2]; }));
+      document.getElementById('days').innerHTML = W.map(function (d, i) {
+        return '<div class="vb' + (d[2] === wp ? ' hi' : '') + (d[3] ? ' part' : '') + '"><span class="n">' + d[2] + '</span><div class="bar" style="--h:' + (d[2] / wp * 100) + '%;--d:' + (i * 90) + 'ms"></div><span class="x">' + (lang === 'id' ? d[0] : d[1]) + '</span></div>';
       }).join('');
-      var tp = TOPICS[0][2];
+      var TOPICS = DATA.topics, tp = TOPICS[0][2];
       document.getElementById('topics').innerHTML = TOPICS.map(function (t, i) {
         return '<div class="hb' + (i === 0 ? ' hi' : '') + '"><span>' + (lang === 'id' ? t[0] : t[1]) + '</span><div class="track2"><div class="fill" style="--w:' + (t[2] / tp * 100) + '%;--d:' + (i * 90) + 'ms"></div></div><span class="k">' + t[2] + '</span></div>';
       }).join('');
-      var hp = Math.max.apply(null, HOURS);
+      var HOURS = DATA.hours, hp = Math.max.apply(null, HOURS);
       document.getElementById('hours').innerHTML = HOURS.map(function (v, h) {
         var night = h >= 22 || h < 6;
         return '<div class="hr' + (night ? ' night' : '') + '" title="' + String(h).padStart(2, '0') + '.00: ' + v + '"><div class="bar" style="--h:' + (v / hp * 100) + '%;--d:' + (h * 30) + 'ms"></div><span class="x">' + String(h).padStart(2, '0') + '</span></div>';
       }).join('');
+      document.getElementById('upd').textContent = DATA.updated[lang];
     }
 
     // ---------- Hero chat animation ----------
@@ -843,7 +847,7 @@
 
     // ---------- Count up ----------
     function countUp(el) {
-      var end = parseFloat(el.dataset.count), dec = Number(el.dataset.dec || 0), dur = 1400, t0 = null;
+      var end = DATA[el.dataset.k], dec = 0, dur = 1400, t0 = null;
       function fmt(v) { return dec ? v.toFixed(dec).replace('.', lang === 'id' ? ',' : '.') : String(Math.round(v)); }
       if (reduce) { el.textContent = fmt(end); return; }
       function step(ts) { if (!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); el.textContent = fmt(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
@@ -854,13 +858,13 @@
     var rv = document.querySelectorAll('[data-rv]');
     if (!('IntersectionObserver' in window) || reduce) {
       rv.forEach(function (el) { el.classList.add('in'); });
-      document.querySelectorAll('[data-count]').forEach(countUp);
+      document.querySelectorAll('[data-k]').forEach(countUp);
     } else {
       var io = new IntersectionObserver(function (ents) {
         ents.forEach(function (e) {
           if (!e.isIntersecting) return;
           e.target.classList.add('in');
-          if (e.target.id === 'term') e.target.querySelectorAll('[data-count]').forEach(countUp);
+          if (e.target.id === 'term') e.target.querySelectorAll('[data-k]').forEach(countUp);
           io.unobserve(e.target);
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -882,7 +886,7 @@
       hero_title: 'A lighter front office. Let <em class="g">AI</em> answer guests, 24/7.',
       hero_sub: 'AI chatbots on WhatsApp and your hotel website that answer guests within seconds, summarise reservations, and alert your front office instantly. Built for hotels in Indonesia.',
       cta_demo: 'Get a free demo', hero_data: 'See real data', u_sec: 'sec',
-      hm_v: '8.9', hm_1: 'average reply time', hm_2: 'including 4 a.m.', hm_3: 'errors in 319 runs',
+      hm_1: 'average reply time', hm_2: 'including 4 a.m.', hm_3: 'guest messages answered since Nov',
       wa_status: 'AI assistant · online', wa_type: 'Type a message',
       f1_t: 'Replied in 9 seconds', f1_d: 'Message at 9:27 p.m., while staff were busy at the desk.',
       f2_t: 'Email to front office', f2_d: 'New WhatsApp reservation: Deluxe, 21–23 Dec, 2 guests.',
@@ -910,16 +914,16 @@
       uc4_p2: 'Fits how hotels work', uc4_p2d: 'OTA bookings arrive by email too, so the flow is the same.',
       uc4_p3: 'Weekly report', uc4_p3d: 'What guests asked, busy hours, and what to improve.',
       uc_note: 'Sample conversations above follow the bot running at Avira Hotel; guest names are examples.',
-      data_eye: 'Real data, not promises', data_title: 'One week of the bot at <em class="g">Avira Hotel</em> Makassar.',
-      data_lede: 'These numbers come straight from the conversation log of Avira Hotel\'s WhatsApp bot, 30 November to 6 December 2026. Guest names and numbers are not shown.',
+      data_eye: 'Real data, not promises', data_title: 'The <em class="g">Avira Hotel</em> bot since day one.',
+      data_lede: 'Totals for every guest chat since Avira Hotel\'s WhatsApp bot went live on the new system on 21 November 2026, taken straight from the conversation log. Guest names and numbers are not shown.', term_upd: 'updated',
       term_live: 'Running since Nov 2026',
-      k1: 'guest messages in 7 days, from 15 contacts', k1d: '4× the week before', k2: 'average reply time, day and night',
-      k3: 'of messages answered · 0 errors in 319 runs', k4: 'days with guest chats, weekends included',
-      c1_t: 'Friday was busiest: 25 messages', c1_s: 'Guest messages per day',
-      c2_t: 'Room rates are asked most', c2_s: 'Contacts per topic, out of 15 (one contact can ask about several)',
-      c3_t: 'Guests message from 4 a.m. to nearly midnight', c3_s: 'Guest messages per hour (WITA). Peak at 4 p.m.; 8 messages came in when staff usually aren\'t on the phone.',
+      k1: 'guest messages answered, from 22 contacts', k1d: 'since 21 Nov 2026', k2: 'average reply time, day and night',
+      k3: 'messages arrived between 10 p.m. and 6 a.m. and were still answered in seconds', k4: 'of messages answered, no errors logged',
+      c1_t: 'Guest messages per week', c1_s: 'Mon–Sun. Striped bars: the first week and the current week, not yet complete.',
+      c2_t: 'Room rates are asked most', c2_s: 'Guests per topic, out of 20 guests and prospects (one guest can ask about several)',
+      c3_t: 'Guests message at almost every hour, even midnight', c3_s: 'Guest messages per hour (WITA). Peak at 4 p.m.; 1 in 5 messages came in when staff usually aren\'t on the phone.',
       lg_1: '22:00–06:00 (after hours)', lg_2: 'working hours',
-      term_foot: 'Source: WhatsApp chat log in n8n, 80 guest messages (test messages excluded). Topics grouped from conversation content.',
+      term_foot: 'Source: WhatsApp chat log in n8n since 21 Nov 2026, test messages excluded. Reply time from the bot\'s weekly reports. Topics grouped from conversation content.',
       cs_eye: 'Case study', cs_title: 'From question to <em class="g">confirmation</em>, in one chat.',
       cs_lede: 'Avira Hotel Makassar runs two AI chatbots: one on WhatsApp, one on its website. Watch the full flow in 81 seconds.',
       st1: 'The guest asks', st1d: 'AI answers rates, breakfast and payment from the hotel\'s own info.',
@@ -934,11 +938,11 @@
       w4_t: 'Talk to the builder', w4_d: 'Support comes straight from the person who built your system, over WhatsApp.',
       pr_eye: 'Pricing', pr_title: 'Clear pricing. <em class="g">No</em> 6-month contract.',
       pl1_tag: '2-month money-back guarantee', pl1_t: 'Hotel AI Chatbot', pl1_s: 'WhatsApp + website, ready to run',
-      pl1_p: '<span class="rp">IDR</span>1.5<span class="u">M</span>', pl1_was: 'IDR 2M', pl1_per: 'per month per hotel · no setup fee', pl1_intro: 'Intro price for the first 5 hotels · normally IDR 2 million',
+      pl1_p: 'IDR 1,500,000', pl1_was: 'IDR 2,000,000', pl1_per: 'per month per hotel · no setup fee', pl1_intro: 'Intro price for the first 5 hotels · normally IDR 2 million',
       pf1: 'WhatsApp AI chatbot on a dedicated number for your hotel', pf2: 'AI chatbot on your hotel website', pf3: 'Reservations saved automatically to Google Sheets',
       pf4: 'Instant email alerts to front office', pf5: 'Guests handed to your staff when needed', pf6: 'Rate &amp; promo updates anytime, at no extra cost',
       pf7: 'Weekly report &amp; support over WhatsApp', pf8: 'Additional branches: IDR 1 million/month each',
-      pl2_tag: 'New', pl2_s: 'Hotel website + booking engine', pl2_p: '<span class="rp">IDR</span>3.5<span class="u">M</span>', pl2_per: 'from, one-time · + IDR 250k/month domain, hosting &amp; updates',
+      pl2_tag: 'New', pl2_s: 'Hotel website + booking engine', pl2_p: 'IDR 3,500,000', pl2_per: 'from, one-time · + IDR 250k/month domain, hosting &amp; updates',
       pd1: 'Fast, mobile-friendly hotel website', pd2: 'Booking engine so guests book directly with you', pd3: 'Less reliance on OTAs and their commission',
       pd4: 'Pairs with the Lokmana AI chatbot', pd5: 'Booking engine subscription paid directly to the provider', pl2_cta: 'Ask about Lokmana Direct',
       guar: 'Pay monthly, no long-term contract. If you\'re not happy within the first 2 months, we refund you in full.',
@@ -968,7 +972,7 @@
       document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = href; });
       var term = document.getElementById('term');
       renderCharts();
-      if (term.classList.contains('in')) term.querySelectorAll('[data-count]').forEach(function (el) { var v = parseFloat(el.dataset.count), d = Number(el.dataset.dec || 0); el.textContent = d ? v.toFixed(d).replace('.', l === 'id' ? ',' : '.') : String(v); });
+      if (term.classList.contains('in')) term.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = String(DATA[el.dataset.k]); });
       try { localStorage.setItem('lokmana_lang', l); } catch (e) {}
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }); });
