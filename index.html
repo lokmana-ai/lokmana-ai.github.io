@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Automation for Hotels & Businesses | Lokmana AI</title>
-  <meta name="description" content="AI chatbots for WhatsApp and websites, automated booking capture, and instant email alerts — built for hotels, restaurants, and service businesses in Indonesia and Australia." />
+  <title>AI Chatbot untuk Hotel | Lokmana AI</title>
+  <meta name="description" content="AI chatbot WhatsApp & website untuk hotel di Indonesia: jawab tamu 24/7, reservasi tercatat otomatis, notifikasi instan ke front office. Rp 1,4 juta/bulan, garansi uang kembali 2 bulan." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta property="og:title" content="Lokmana AI — AI automation for hospitality" />
-  <meta property="og:description" content="AI chatbots for WhatsApp and websites, built for hotels, restaurants, and service businesses." />
+  <meta property="og:title" content="Lokmana AI — AI chatbot untuk hotel" />
+  <meta property="og:description" content="AI chatbot WhatsApp & website untuk hotel. Bayar bulanan, tanpa biaya setup, garansi uang kembali 2 bulan." />
   <meta property="og:image" content="https://lokmana-ai.github.io/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
@@ -563,6 +563,30 @@
       font-style: italic;
     }
 
+    .cap-grid.four { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 560px) { .cap-grid.four { grid-template-columns: 1fr; } }
+    .packages.two { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .pkg .pkg-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .pkg .price strong { font-size: 1.6rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+    .pkg-badge.new { background: var(--success-bg); color: var(--success-text); }
+    .guarantee {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .guarantee i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
     /* CASE STUDY */
     .case-study-card {
       background: var(--bg-secondary);
@@ -905,12 +929,12 @@
     <div class="hero">
       <div class="badge">
         <i class="ti ti-robot" aria-hidden="true"></i>
-        <span data-i18n="hero_badge">AI automation service</span>
+        <span data-i18n="hero_badge">AI automation for hotels</span>
       </div>
-      <h1 data-i18n="hero_title">Stop losing leads.<br>Let <em>AI work</em> 24/7.</h1>
-      <p class="lead" data-i18n="hero_lead">AI chatbots on WhatsApp and your website, automated booking capture, and instant alerts for your team — built for hotels, restaurants, and service businesses in Indonesia and Australia.</p>
+      <h1 data-i18n="hero_title">A lighter front office.<br>Let <em>AI answer</em> guests 24/7.</h1>
+      <p class="lead" data-i18n="hero_lead">AI chatbots on WhatsApp and your hotel website that answer guest questions, take reservations, and alert your front office instantly — built for hotels in Indonesia.</p>
       <div class="hero-actions">
-        <a href="https://wa.me/628114447990" data-wa class="btn-primary" target="_blank" rel="noopener" data-i18n="cta_btn">Get a free consultation ↗</a>
+        <a href="https://wa.me/628114447990" data-wa class="btn-primary" target="_blank" rel="noopener" data-i18n="cta_btn">Get a free demo for your hotel ↗</a>
         <a href="#case-study" class="btn-ghost"><span data-i18n="hero_example">See live example</span> <i class="ti ti-arrow-down" aria-hidden="true"></i></a>
       </div>
     </div>
@@ -920,20 +944,20 @@
       <div class="section-label" data-i18n="problem_label">The problem</div>
       <div class="problem-grid">
         <div class="problem-card">
-          <i class="ti ti-clock-off icon" aria-hidden="true"></i>
-          <p data-i18n="problem_1">Guests inquire at 2AM — nobody replies — they book elsewhere</p>
-        </div>
-        <div class="problem-card">
           <i class="ti ti-message-off icon" aria-hidden="true"></i>
-          <p data-i18n="problem_2">Staff spend hours answering the same questions repeatedly</p>
+          <p data-i18n="problem_1">Front office answers the same questions every day — rates, check-in time, breakfast, parking — while serving guests at the desk</p>
         </div>
         <div class="problem-card">
-          <i class="ti ti-table-off icon" aria-hidden="true"></i>
-          <p data-i18n="problem_3">Lead data scattered across WhatsApp, email, and sticky notes</p>
+          <i class="ti ti-clock-off icon" aria-hidden="true"></i>
+          <p data-i18n="problem_2">Chats that come in at night or during a busy lobby wait too long — and the guest books through an OTA instead</p>
+        </div>
+        <div class="problem-card">
+          <i class="ti ti-receipt-off icon" aria-hidden="true"></i>
+          <p data-i18n="problem_3">Every OTA booking costs you commission — even when the guest could have booked with you directly</p>
         </div>
         <div class="problem-card">
           <i class="ti ti-alert-circle icon" aria-hidden="true"></i>
-          <p data-i18n="problem_4">No system to follow up — hot leads go cold fast</p>
+          <p data-i18n="problem_4">WhatsApp reservations are copied by hand — easy to get a rate wrong or overbook a room</p>
         </div>
       </div>
     </section>
@@ -960,7 +984,12 @@
         <div class="cap">
           <div class="cap-top"><i class="ti ti-mail-bolt" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
           <h3 data-i18n="cap4_t">Instant email alerts</h3>
-          <p data-i18n="cap4_d">Your team gets an email the moment a new booking comes in, so nothing slips through.</p>
+          <p data-i18n="cap4_d">Your front office gets an email the moment a booking comes in, so they can close OTA allotment before it overbooks.</p>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><i class="ti ti-user-share" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
+          <h3 data-i18n="cap6_t">Handoff to your staff</h3>
+          <p data-i18n="cap6_d">When a question needs a person, the bot points the guest to your staff's WhatsApp — no extra work for your team.</p>
         </div>
         <div class="cap soon">
           <div class="cap-top"><i class="ti ti-building-skyscraper" aria-hidden="true"></i><span class="pill soon" data-i18n="pill_soon">Coming soon</span></div>
@@ -981,103 +1010,81 @@
       </div>
       <p class="tools-note">
         <i class="ti ti-settings" aria-hidden="true"></i>
-        <span data-i18n="tools_note">Built with Botpress · WhatsApp Business API · Make.com · Google Sheets · Airtable</span>
+        <span data-i18n="tools_note">Built with n8n · official WhatsApp Business API · Botpress · Google Sheets · Airtable</span>
       </p>
     </section>
 
-    <!-- PACKAGES -->
+    <!-- WHY -->
     <section>
-      <div class="section-label" data-i18n="pkg_label">Packages</div>
-      <div class="tabs">
-        <button class="tab active" onclick="showPricing('idr', this)">IDR — Indonesia</button>
-        <button class="tab" onclick="showPricing('aud', this)">AUD — Australia</button>
-      </div>
-
-      <div id="idr-pricing" class="packages">
-        <div class="pkg">
-          <h3>Starter</h3>
-          <div class="price">
-            <strong>Rp 3–5 juta</strong>
-            <span data-i18n="idr_starter_m">+ Rp 500k/month</span>
-          </div>
-          <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_web_chatbot">AI chatbot on your website</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_inquiry">Booking inquiry form</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_email">Automated email notifications</span></li>
-          </ul>
+      <div class="section-label" data-i18n="why_label">Why Lokmana AI</div>
+      <div class="cap-grid four">
+        <div class="cap">
+          <div class="cap-top"><i class="ti ti-building-community" aria-hidden="true"></i></div>
+          <h3 data-i18n="why1_t">We know hotel operations</h3>
+          <p data-i18n="why1_d">Built by a Hotel Management student at BMIHMS working in an international hotel in Sydney, from a Makassar family that runs its own hotel.</p>
         </div>
+        <div class="cap">
+          <div class="cap-top"><i class="ti ti-calendar-repeat" aria-hidden="true"></i></div>
+          <h3 data-i18n="why2_t">No long contract</h3>
+          <p data-i18n="why2_d">Pay monthly and stop anytime — no 6-month upfront commitment.</p>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+          <h3 data-i18n="why3_t">2-month money-back guarantee</h3>
+          <p data-i18n="why3_d">Not happy in the first 2 months? You get your money back in full.</p>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+          <h3 data-i18n="why4_t">Talk to the builder</h3>
+          <p data-i18n="why4_d">Support comes straight from the person who built your system, over WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="pricing">
+      <div class="section-label" data-i18n="pkg_label">Pricing</div>
+      <div class="packages two">
         <div class="pkg featured">
-          <div class="pkg-badge" data-i18n="most_popular">Most popular</div>
-          <h3>Growth</h3>
+          <div class="pkg-badge" data-i18n="pkg1_badge">2-month guarantee</div>
+          <h3 data-i18n="pkg1_t">Hotel AI Chatbot</h3>
+          <div class="pkg-sub" data-i18n="pkg1_sub">WhatsApp + website, ready to run</div>
           <div class="price">
-            <strong>Rp 7–10 juta</strong>
-            <span data-i18n="idr_growth_m">+ Rp 1–1.5 million/month</span>
+            <strong data-i18n="pkg1_price">IDR 1.4 million</strong>
+            <span data-i18n="pkg1_m">per month per hotel · no setup fee</span>
           </div>
           <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_all_starter">Everything in Starter</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_airtable">Airtable CRM automation</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_n8n">n8n workflow integration</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_scoring">Lead scoring &amp; status tracking</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f1">WhatsApp AI chatbot on a dedicated number for your hotel</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f2">AI chatbot on your hotel website</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f3">Reservations saved automatically to Google Sheets</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f4">Instant email alerts to front office</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f5">Guests handed to your staff when needed</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f6">Rate &amp; promo updates anytime, at no extra cost</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p1_f7">Maintenance &amp; support over WhatsApp</span></li>
           </ul>
         </div>
         <div class="pkg">
-          <h3>Pro</h3>
+          <div class="pkg-badge new" data-i18n="pkg2_badge">New</div>
+          <h3>Lokmana Direct</h3>
+          <div class="pkg-sub" data-i18n="pkg2_sub">Hotel website + booking engine</div>
           <div class="price">
-            <strong>Rp 12–18 juta</strong>
-            <span data-i18n="idr_pro_m">+ Rp 2 million/month</span>
+            <strong data-i18n="pkg2_price">Custom quote</strong>
+            <span data-i18n="pkg2_m">priced to your hotel's needs</span>
           </div>
           <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_all_growth">Everything in Growth</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_custom">Custom automation flows</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_onboarding">Onboarding &amp; team training</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_support">1 month full support</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p2_f1">Fast, mobile-friendly hotel website</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p2_f2">Booking engine so guests book directly with you</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p2_f3">Less reliance on OTAs and their commission</span></li>
+            <li><i class="ti ti-check"></i> <span data-i18n="p2_f4">Pairs with the Lokmana AI chatbot</span></li>
           </ul>
         </div>
       </div>
 
-      <div id="aud-pricing" class="packages" style="display:none;">
-        <div class="pkg">
-          <h3>Starter</h3>
-          <div class="price">
-            <strong>AUD 300–500</strong>
-            <span data-i18n="aud_starter_m">+ AUD 80–100/month</span>
-          </div>
-          <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_web_chatbot">AI chatbot on your website</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_inquiry">Booking inquiry form</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_email">Automated email notifications</span></li>
-          </ul>
-        </div>
-        <div class="pkg featured">
-          <div class="pkg-badge" data-i18n="most_popular">Most popular</div>
-          <h3>Growth</h3>
-          <div class="price">
-            <strong>AUD 700–1,200</strong>
-            <span data-i18n="aud_growth_m">+ AUD 150–200/month</span>
-          </div>
-          <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_all_starter">Everything in Starter</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_airtable">Airtable CRM automation</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_n8n">n8n workflow integration</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_scoring">Lead scoring &amp; status tracking</span></li>
-          </ul>
-        </div>
-        <div class="pkg">
-          <h3>Pro</h3>
-          <div class="price">
-            <strong>AUD 1,500–2,000</strong>
-            <span data-i18n="aud_pro_m">+ AUD 300/month</span>
-          </div>
-          <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_all_growth">Everything in Growth</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_custom">Custom automation flows</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_onboarding">Onboarding &amp; team training</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="f_support">1 month full support</span></li>
-          </ul>
-        </div>
+      <div class="guarantee">
+        <i class="ti ti-shield-check" aria-hidden="true"></i>
+        <span data-i18n="guarantee">Pay monthly, no long-term contract. If you're not happy within the first 2 months, we refund you in full.</span>
       </div>
-
-      <p class="pricing-note" data-i18n="pricing_note">All packages include setup, testing, and handover documentation. Monthly retainer covers maintenance and minor updates.</p>
+      <p class="pricing-note" data-i18n="pricing_note">More than one property? Contact us for multi-property pricing.</p>
     </section>
 
     <!-- CASE STUDIES -->
@@ -1118,7 +1125,20 @@
         </div>
       </div>
 
-      <div class="subhead" data-i18n="demo_label">Demo projects</div>
+      <div class="subhead" data-i18n="demo_label">Hotel demo</div>
+      <div class="demo-grid">
+
+        <div class="demo">
+          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
+          <h3>Grand Citihub Hotel Panakkukang</h3>
+          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Makassar</div>
+          <p data-i18n="d_citihub">AI chatbot demo for a city hotel, answering questions about rooms, facilities and reservations.</p>
+          <div class="tags"><span class="tag">Hotel</span><span class="tag">AI chatbot</span></div>
+        </div>
+
+      </div>
+
+      <div class="subhead" data-i18n="demo_other_label">Also built for other businesses</div>
       <div class="demo-grid">
 
         <div class="demo">
@@ -1159,14 +1179,6 @@
 
         <div class="demo">
           <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
-          <h3>Grand Citihub Hotel Panakkukang</h3>
-          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Makassar</div>
-          <p data-i18n="d_citihub">AI chatbot demo for a city hotel, answering questions about rooms, facilities and reservations.</p>
-          <div class="tags"><span class="tag">Hotel</span><span class="tag">AI chatbot</span></div>
-        </div>
-
-        <div class="demo">
-          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
           <h3>Kita Dental</h3>
           <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Mascot, Sydney</div>
           <p data-i18n="d_kita">Website chatbot demo for a dental clinic, answering patient questions about services and appointments.</p>
@@ -1178,10 +1190,10 @@
 
     <!-- CTA -->
     <div class="cta-section">
-      <h2 data-i18n="cta_title">Ready to automate your business?</h2>
-      <p data-i18n="cta_text">Chat with me directly on WhatsApp — I'll get back to you within 24 hours. No commitment required.</p>
+      <h2 data-i18n="cta_title">Ready to lighten your front office?</h2>
+      <p data-i18n="cta_text">Chat with me directly on WhatsApp — I'll reply within 24 hours and can build a free demo chatbot using your hotel's own information.</p>
       <a href="https://wa.me/628114447990" data-wa class="btn-primary" target="_blank" rel="noopener" data-i18n="cta_btn">Get a free consultation ↗</a>
-      <p class="cta-note" data-i18n="cta_note">I'll explain exactly what's possible for your specific business.</p>
+      <p class="cta-note" data-i18n="cta_note">No commitment. You see the demo first, then decide.</p>
     </div>
 
   </div>
@@ -1199,15 +1211,6 @@
   </footer>
 
   <script>
-    function showPricing(type, btn) {
-      document.getElementById('idr-pricing').style.display = type === 'idr' ? 'grid' : 'none';
-      document.getElementById('aud-pricing').style.display = type === 'aud' ? 'grid' : 'none';
-      var shown = document.getElementById(type + '-pricing');
-      shown.classList.remove('swap'); void shown.offsetWidth; shown.classList.add('swap');
-      shown.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-    }
 
     // ---------- YouTube: click to play ----------
     document.querySelectorAll('.video[data-yt]').forEach(function (el) {
@@ -1227,61 +1230,75 @@
     // ---------- Language toggle (EN / ID) ----------
     var WA_NUMBER = '628114447990';
     var WA_TEXT = {
-      en: "Hi Lokmana AI, I'd like a free consultation about a chatbot for my business.",
-      id: 'Halo Lokmana AI, saya mau konsultasi gratis soal chatbot untuk bisnis saya.'
+      en: "Hi Lokmana AI, I'd like a free demo of the AI chatbot for my hotel.",
+      id: 'Halo Lokmana AI, saya mau demo gratis AI chatbot untuk hotel saya.'
     };
 
     var ID = {
       nav_cta: 'Mulai ↗',
-      hero_badge: 'Layanan otomasi AI',
-      hero_title: 'Jangan lewatkan calon tamu.<br>Biar <em>AI kerja</em> 24/7.',
-      hero_lead: 'AI chatbot di WhatsApp dan website, reservasi yang tercatat otomatis, dan notifikasi instan untuk tim kamu — dibuat khusus untuk hotel, restoran, dan bisnis jasa di Indonesia dan Australia.',
-      cta_btn: 'Konsultasi gratis ↗',
+      hero_badge: 'Otomasi AI untuk hotel',
+      hero_title: 'Front office lebih ringan.<br>Biar <em>AI jawab</em> tamu 24/7.',
+      hero_lead: 'AI chatbot di WhatsApp dan website hotel yang menjawab pertanyaan tamu, menerima reservasi, dan langsung memberi tahu front office — dibuat khusus untuk hotel di Indonesia.',
+      cta_btn: 'Minta demo gratis ↗',
       hero_example: 'Lihat contoh nyata',
       problem_label: 'Masalahnya',
-      problem_1: 'Tamu tanya jam 2 pagi — tidak ada yang balas — akhirnya booking di tempat lain',
-      problem_2: 'Staf menghabiskan berjam-jam menjawab pertanyaan yang sama berulang kali',
-      problem_3: 'Data calon tamu tercecer di WhatsApp, email, dan catatan tempel',
-      problem_4: 'Tidak ada sistem follow-up — calon tamu yang tertarik cepat hilang',
+      problem_1: 'Front office menjawab pertanyaan yang sama setiap hari — harga, jam check-in, sarapan, parkir — sambil melayani tamu di lobi',
+      problem_2: 'Chat yang masuk malam hari atau saat lobi ramai lama dibalas — tamu akhirnya booking lewat OTA',
+      problem_3: 'Setiap booking lewat OTA dipotong komisi — padahal tamunya bisa booking langsung ke hotel',
+      problem_4: 'Reservasi dari WhatsApp dicatat manual — rawan salah harga dan overbooking',
       cap_label: 'Yang bisa dikerjakan Lokmana AI',
       pill_live: 'Aktif',
       pill_soon: 'Segera hadir',
       cap1_t: 'AI chatbot WhatsApp',
       cap1_d: 'Menjawab pertanyaan tamu 24/7 dan menerima reservasi langsung di chat.',
       cap2_t: 'AI chatbot website',
-      cap2_d: 'Menjawab FAQ di website dan mengarahkan pengunjung yang siap booking langsung ke tim kamu.',
+      cap2_d: 'Menjawab FAQ di website hotel dan mengarahkan tamu yang siap booking langsung ke tim Anda.',
       cap3_t: 'Reservasi tercatat otomatis',
       cap3_d: 'Setiap reservasi otomatis masuk ke Google Sheets atau Airtable. Tanpa input data manual.',
       cap4_t: 'Notifikasi email instan',
-      cap4_d: 'Tim kamu langsung dapat email begitu ada reservasi baru, jadi tidak ada yang terlewat.',
+      cap4_d: 'Front office langsung dapat email begitu ada reservasi, sehingga bisa menutup allotment OTA sebelum overbooking.',
+      cap6_t: 'Alihkan ke staf',
+      cap6_d: 'Kalau pertanyaan perlu dijawab manusia, bot mengarahkan tamu ke WhatsApp staf Anda — tanpa menambah kerjaan tim.',
       cap5_t: 'Integrasi PMS',
       cap5_d: 'Ketersediaan kamar real-time dari PMS hotel, jadi chatbot selalu menawarkan kamar yang benar-benar tersedia.',
       how_label: 'Cara kerjanya',
       flow_1: 'Tamu chat lewat WhatsApp atau website',
       flow_2: 'AI menjawab &amp; menerima booking',
       flow_3: 'Tersimpan di Google Sheets',
-      flow_4: 'Tim dapat notifikasi email',
-      tools_note: 'Dibangun dengan Botpress · WhatsApp Business API · Make.com · Google Sheets · Airtable',
-      pkg_label: 'Paket',
-      idr_starter_m: '+ Rp 500rb/bulan',
-      idr_growth_m: '+ Rp 1–1,5 juta/bulan',
-      idr_pro_m: '+ Rp 2 juta/bulan',
-      aud_starter_m: '+ AUD 80–100/bulan',
-      aud_growth_m: '+ AUD 150–200/bulan',
-      aud_pro_m: '+ AUD 300/bulan',
-      f_web_chatbot: 'AI chatbot di website',
-      f_inquiry: 'Booking inquiry form',
-      f_email: 'Notifikasi email otomatis',
-      most_popular: 'Paling populer',
-      f_all_starter: 'Semua di Starter',
-      f_airtable: 'Airtable CRM otomatis',
-      f_n8n: 'n8n automation workflow',
-      f_scoring: 'Lead scoring &amp; status',
-      f_all_growth: 'Semua di Growth',
-      f_custom: 'Custom automation flow',
-      f_onboarding: 'Onboarding &amp; training tim',
-      f_support: '1 bulan support penuh',
-      pricing_note: 'Semua paket sudah termasuk setup, testing, dan dokumentasi serah terima. Biaya bulanan mencakup maintenance dan update kecil.',
+      flow_4: 'Front office dapat notifikasi email',
+      tools_note: 'Dibangun dengan n8n · WhatsApp Business API resmi · Botpress · Google Sheets · Airtable',
+      why_label: 'Kenapa Lokmana AI',
+      why1_t: 'Paham operasional hotel',
+      why1_d: 'Dibangun oleh mahasiswa Hotel Management di BMIHMS yang bekerja di hotel internasional di Sydney, dari keluarga Makassar yang menjalankan hotel sendiri.',
+      why2_t: 'Tanpa kontrak panjang',
+      why2_d: 'Bayar bulanan, berhenti kapan saja — tidak ada komitmen 6 bulan di muka.',
+      why3_t: 'Garansi uang kembali 2 bulan',
+      why3_d: 'Tidak puas dalam 2 bulan pertama? Uang Anda kembali penuh.',
+      why4_t: 'Langsung dengan pembuatnya',
+      why4_d: 'Support langsung dari orang yang membangun sistem Anda, lewat WhatsApp.',
+      pkg_label: 'Harga',
+      pkg1_badge: 'Garansi 2 bulan',
+      pkg1_t: 'AI Chatbot Hotel',
+      pkg1_sub: 'WhatsApp + website, siap jalan',
+      pkg1_price: 'Rp 1,4 juta',
+      pkg1_m: 'per bulan per hotel · tanpa biaya setup',
+      p1_f1: 'AI chatbot WhatsApp dengan nomor khusus untuk hotel Anda',
+      p1_f2: 'AI chatbot di website hotel',
+      p1_f3: 'Reservasi otomatis tercatat di Google Sheets',
+      p1_f4: 'Notifikasi email instan ke front office',
+      p1_f5: 'Tamu dialihkan ke staf saat diperlukan',
+      p1_f6: 'Update harga kamar &amp; promo kapan saja, tanpa biaya tambahan',
+      p1_f7: 'Maintenance &amp; support lewat WhatsApp',
+      pkg2_badge: 'Baru',
+      pkg2_sub: 'Website hotel + booking engine',
+      pkg2_price: 'Via konsultasi',
+      pkg2_m: 'harga menyesuaikan kebutuhan hotel',
+      p2_f1: 'Website hotel yang cepat dan nyaman di HP',
+      p2_f2: 'Booking engine agar tamu bisa pesan langsung ke hotel',
+      p2_f3: 'Kurangi ketergantungan pada OTA dan komisinya',
+      p2_f4: 'Bisa digabung dengan chatbot Lokmana AI',
+      guarantee: 'Bayar bulanan, tanpa kontrak jangka panjang. Kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.',
+      pricing_note: 'Punya lebih dari satu hotel atau cabang? Hubungi kami untuk harga khusus.',
       cs_label: 'Studi kasus',
       cs_live: 'Aktif &amp; berjalan',
       avira_desc: 'Dua AI chatbot untuk satu hotel. Di WhatsApp, bot menjawab pertanyaan tamu dan menerima reservasi kamar langsung di chat — tipe kamar, paket, tanggal check-in dan check-out — lalu menyimpan setiap booking ke Google Sheets. Di website, chatbot kedua menangani pertanyaan tamu dan mencatatnya di Airtable. Dari mana pun asalnya, front office langsung dapat notifikasi email, sehingga bisa menutup allotment OTA sebelum terjadi overbooking.',
@@ -1293,7 +1310,8 @@
       v_avira_full: 'Demo lengkap (81 detik): chat asli tamu — dari bertanya, booking, sampai dikonfirmasi resepsionis',
       v_avira_wa: 'Chatbot WhatsApp → Google Sheets + email',
       v_avira_web: 'Chatbot website → Airtable + email',
-      demo_label: 'Proyek demo',
+      demo_label: 'Demo hotel',
+      demo_other_label: 'Juga pernah dibuat untuk bisnis lain',
       pill_demo: 'Demo',
       loc_collins: 'Makassar · 2 cabang',
       loc_ksy: 'Sydney · 4 lokasi',
@@ -1304,9 +1322,9 @@
       d_kita: 'Demo chatbot website untuk klinik gigi, menjawab pertanyaan pasien seputar layanan dan jadwal appointment.',
       tag_webbot: 'Chatbot website',
       tag_health: 'Kesehatan',
-      cta_title: 'Siap mengotomatisasi bisnis kamu?',
-      cta_text: 'Chat langsung dengan saya di WhatsApp — saya balas dalam 24 jam. Tanpa komitmen.',
-      cta_note: 'Saya jelaskan apa saja yang bisa dibuat untuk bisnis kamu.'
+      cta_title: 'Siap meringankan kerja front office?',
+      cta_text: 'Chat langsung dengan saya di WhatsApp — saya balas dalam 24 jam dan bisa buatkan demo chatbot gratis memakai data hotel Anda sendiri.',
+      cta_note: 'Tanpa komitmen. Lihat demonya dulu, baru putuskan.'
     };
 
     var EN = {};
@@ -1347,14 +1365,14 @@
     (function initLang() {
       var saved = null;
       try { saved = localStorage.getItem('lokmana_lang'); } catch (e) {}
-      var browserId = (navigator.language || '').toLowerCase().indexOf('id') === 0;
-      setLang(saved || (browserId ? 'id' : 'en'));
+      var browserEn = (navigator.language || '').toLowerCase().indexOf('en') === 0;
+      setLang(saved || (browserEn ? 'en' : 'id'));
     })();
 
     // ---------- Scroll reveal ----------
     (function () {
       var groups = [
-        '.section-label', '.subhead', '.tools-note', '.tabs', '.pricing-note',
+        '.section-label', '.subhead', '.tools-note', '.guarantee', '.pricing-note',
         '.case-study-card', '.cta-section > *',
         '.problem-grid > *', '.cap-grid > *', '.flow > *', '.packages > *', '.demo-grid > *'
       ];
