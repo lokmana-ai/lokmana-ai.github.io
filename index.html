@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#06080e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
   <script>document.documentElement.className = "js";</script>
   <style>
@@ -582,7 +582,9 @@
     .plan h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin-top: 18px; line-height: 1.1; }
     .plan .ps { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
     .price { margin: 28px 0 6px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .price .amt { font-family: var(--serif); font-size: clamp(52px, 6vw, 72px); line-height: 1; white-space: nowrap; }
+    .price .amt { font-family: var(--sans); font-weight: 700; font-size: clamp(44px, 5vw, 60px); line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+    .price .amt .rp { font-size: .5em; font-weight: 600; letter-spacing: 0; color: var(--ink2); margin-right: 6px; vertical-align: .55em; }
+    .price .amt .u { font-size: .5em; font-weight: 600; letter-spacing: -0.01em; margin-left: 4px; }
     .price s { color: var(--ink3); font-size: 18px; white-space: nowrap; }
     .per { color: var(--ink2); font-size: 14px; }
     .intro { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--gold2); }
@@ -605,7 +607,7 @@
           <span class="tag" data-i18n="pl1_tag">Garansi uang kembali 2 bulan</span>
           <h3 data-i18n="pl1_t">AI Chatbot Hotel</h3>
           <p class="ps" data-i18n="pl1_s">WhatsApp + website, siap jalan</p>
-          <div class="price"><span class="amt" data-i18n="pl1_p">Rp 1,5 jt</span><s data-i18n="pl1_was">Rp 2 jt</s></div>
+          <div class="price"><span class="amt" data-i18n="pl1_p"><span class="rp">Rp</span>1,5<span class="u">juta</span></span><s data-i18n="pl1_was">Rp 2 juta</s></div>
           <div class="per" data-i18n="pl1_per">per bulan per hotel · tanpa biaya setup</div>
           <div class="intro"><i class="ti ti-sparkles"></i><span data-i18n="pl1_intro">Harga perkenalan untuk 5 hotel pertama · normal Rp 2 juta</span></div>
           <ul class="feats">
@@ -624,7 +626,7 @@
           <span class="tag new" data-i18n="pl2_tag">Baru</span>
           <h3>Lokmana Direct</h3>
           <p class="ps" data-i18n="pl2_s">Website hotel + booking engine</p>
-          <div class="price"><span class="amt" data-i18n="pl2_p">Rp 3,5 jt</span></div>
+          <div class="price"><span class="amt" data-i18n="pl2_p"><span class="rp">Rp</span>3,5<span class="u">juta</span></span></div>
           <div class="per" data-i18n="pl2_per">mulai, sekali bayar · + Rp 250rb/bulan domain, hosting &amp; update</div>
           <ul class="feats">
             <li><i class="ti ti-check"></i><span data-i18n="pd1">Website hotel yang cepat dan nyaman di HP</span></li>
@@ -932,11 +934,11 @@
       w4_t: 'Talk to the builder', w4_d: 'Support comes straight from the person who built your system, over WhatsApp.',
       pr_eye: 'Pricing', pr_title: 'Clear pricing. <em class="g">No</em> 6-month contract.',
       pl1_tag: '2-month money-back guarantee', pl1_t: 'Hotel AI Chatbot', pl1_s: 'WhatsApp + website, ready to run',
-      pl1_p: 'IDR 1.5M', pl1_was: 'IDR 2M', pl1_per: 'per month per hotel · no setup fee', pl1_intro: 'Intro price for the first 5 hotels · normally IDR 2 million',
+      pl1_p: '<span class="rp">IDR</span>1.5<span class="u">M</span>', pl1_was: 'IDR 2M', pl1_per: 'per month per hotel · no setup fee', pl1_intro: 'Intro price for the first 5 hotels · normally IDR 2 million',
       pf1: 'WhatsApp AI chatbot on a dedicated number for your hotel', pf2: 'AI chatbot on your hotel website', pf3: 'Reservations saved automatically to Google Sheets',
       pf4: 'Instant email alerts to front office', pf5: 'Guests handed to your staff when needed', pf6: 'Rate &amp; promo updates anytime, at no extra cost',
       pf7: 'Weekly report &amp; support over WhatsApp', pf8: 'Additional branches: IDR 1 million/month each',
-      pl2_tag: 'New', pl2_s: 'Hotel website + booking engine', pl2_p: 'IDR 3.5M', pl2_per: 'from, one-time · + IDR 250k/month domain, hosting &amp; updates',
+      pl2_tag: 'New', pl2_s: 'Hotel website + booking engine', pl2_p: '<span class="rp">IDR</span>3.5<span class="u">M</span>', pl2_per: 'from, one-time · + IDR 250k/month domain, hosting &amp; updates',
       pd1: 'Fast, mobile-friendly hotel website', pd2: 'Booking engine so guests book directly with you', pd3: 'Less reliance on OTAs and their commission',
       pd4: 'Pairs with the Lokmana AI chatbot', pd5: 'Booking engine subscription paid directly to the provider', pl2_cta: 'Ask about Lokmana Direct',
       guar: 'Pay monthly, no long-term contract. If you\'re not happy within the first 2 months, we refund you in full.',
