@@ -572,6 +572,8 @@
       margin-bottom: 10px;
     }
     .pkg .price strong { font-size: 1.6rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+    .pkg .price .intro { display: block; margin-top: 4px; font-size: 12px; color: var(--success-text); font-weight: 500; }
+    .pkg .price .intro s { color: var(--text-tertiary); font-weight: 400; }
     .pkg-badge.new { background: var(--success-bg); color: var(--success-text); }
     .guarantee {
       display: flex;
@@ -1052,6 +1054,7 @@
           <div class="price">
             <strong data-i18n="pkg1_price">IDR 1.5 million</strong>
             <span data-i18n="pkg1_m">per month per hotel · no setup fee</span>
+            <span class="intro" data-i18n="pkg1_intro">Intro price for the first 5 hotels · normally <s>IDR 2 million</s></span>
           </div>
           <ul>
             <li><i class="ti ti-check"></i> <span data-i18n="p1_f1">WhatsApp AI chatbot on a dedicated number for your hotel</span></li>
@@ -1068,14 +1071,15 @@
           <h3>Lokmana Direct</h3>
           <div class="pkg-sub" data-i18n="pkg2_sub">Hotel website + booking engine</div>
           <div class="price">
-            <strong data-i18n="pkg2_price">Custom quote</strong>
-            <span data-i18n="pkg2_m">priced to your hotel's needs</span>
+            <strong data-i18n="pkg2_price">From IDR 7.5 million</strong>
+            <span data-i18n="pkg2_m">one-time · + IDR 500k/month hosting &amp; maintenance</span>
           </div>
           <ul>
             <li><i class="ti ti-check"></i> <span data-i18n="p2_f1">Fast, mobile-friendly hotel website</span></li>
             <li><i class="ti ti-check"></i> <span data-i18n="p2_f2">Booking engine so guests book directly with you</span></li>
             <li><i class="ti ti-check"></i> <span data-i18n="p2_f3">Less reliance on OTAs and their commission</span></li>
             <li><i class="ti ti-check"></i> <span data-i18n="p2_f4">Pairs with the Lokmana AI chatbot</span></li>
+            <li><i class="ti ti-info-circle"></i> <span data-i18n="p2_f5">Booking engine subscription paid directly to the provider</span></li>
           </ul>
         </div>
       </div>
@@ -1282,6 +1286,7 @@
       pkg1_sub: 'WhatsApp + website, siap jalan',
       pkg1_price: 'Rp 1,5 juta',
       pkg1_m: 'per bulan per hotel · tanpa biaya setup',
+      pkg1_intro: 'Harga perkenalan untuk 5 hotel pertama · normal <s>Rp 2 juta</s>',
       p1_f1: 'AI chatbot WhatsApp dengan nomor khusus untuk hotel Anda',
       p1_f2: 'AI chatbot di website hotel',
       p1_f3: 'Reservasi otomatis tercatat di Google Sheets',
@@ -1291,12 +1296,13 @@
       p1_f7: 'Maintenance &amp; support lewat WhatsApp',
       pkg2_badge: 'Baru',
       pkg2_sub: 'Website hotel + booking engine',
-      pkg2_price: 'Via konsultasi',
-      pkg2_m: 'harga menyesuaikan kebutuhan hotel',
+      pkg2_price: 'Mulai Rp 7,5 juta',
+      pkg2_m: 'sekali bayar · + Rp 500rb/bulan hosting &amp; maintenance',
       p2_f1: 'Website hotel yang cepat dan nyaman di HP',
       p2_f2: 'Booking engine agar tamu bisa pesan langsung ke hotel',
       p2_f3: 'Kurangi ketergantungan pada OTA dan komisinya',
       p2_f4: 'Bisa digabung dengan chatbot Lokmana AI',
+      p2_f5: 'Biaya langganan booking engine dibayar langsung ke provider',
       guarantee: 'Bayar bulanan, tanpa kontrak jangka panjang. Kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.',
       pricing_note: 'Cabang tambahan: Rp 1 juta/bulan per cabang.',
       cs_label: 'Studi kasus',
