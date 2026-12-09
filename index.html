@@ -1,1438 +1,983 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="id" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Chatbot untuk Hotel | Lokmana AI</title>
-  <meta name="description" content="AI chatbot WhatsApp & website untuk hotel di Indonesia: jawab tamu 24/7, reservasi tercatat otomatis, notifikasi instan ke front office. Rp 1,5 juta/bulan, garansi uang kembali 2 bulan." />
+  <meta name="description" content="AI chatbot WhatsApp & website untuk hotel di Indonesia: jawab tamu 24/7, reservasi tercatat otomatis, notifikasi instan ke front office. Mulai Rp 1,5 juta/bulan, garansi uang kembali 2 bulan." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:title" content="Lokmana AI — AI chatbot untuk hotel" />
   <meta property="og:description" content="AI chatbot WhatsApp & website untuk hotel. Bayar bulanan, tanpa biaya setup, garansi uang kembali 2 bulan." />
   <meta property="og:image" content="https://lokmana-ai.github.io/logo.png" />
+  <meta name="theme-color" content="#06080e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
   <script>document.documentElement.className = "js";</script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    /*
+      VOICE: calm, premium, hospitality — like a five-star lobby at night.
+      IDEA: the hotel's night shift — a front desk that never sleeps, lit by gold.
+      PICTURE: a tilted WhatsApp conversation answering a guest live, with FO alerts floating out.
+      COLOUR/TYPE: Lokmana navy-black + logo gold; Instrument Serif display, DM Sans text.
+      LAYOUT: full-bleed dark bands, 1200px content, editorial headings left, proof on the right.
+    */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
     :root {
-      --bg: #ffffff;
-      --bg-secondary: #f5f5f3;
-      --text: #1a1a1a;
-      --text-secondary: #5a5a5a;
-      --text-tertiary: #999;
-      --border: rgba(0,0,0,0.1);
-      --border-strong: rgba(0,0,0,0.2);
-      --accent: #1a1a1a;
-      --accent-text: #ffffff;
-      --info-bg: #e6f1fb;
-      --info-text: #185fa5;
-      --success-bg: #eaf3de;
-      --success-text: #3b6d11;
-      --danger-text: #a32d2d;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1a1a1a;
-        --bg-secondary: #242424;
-        --text: #f0f0ee;
-        --text-secondary: #aaa;
-        --text-tertiary: #666;
-        --border: rgba(255,255,255,0.1);
-        --border-strong: rgba(255,255,255,0.2);
-        --accent: #f0f0ee;
-        --accent-text: #1a1a1a;
-        --info-bg: #0c447c22;
-        --info-text: #85b7eb;
-        --success-bg: #27500a22;
-        --success-text: #97c459;
-        --danger-text: #f09595;
-      }
-    }
-
-    html { scroll-behavior: smooth; overflow-x: clip; }
-    body { overflow-x: clip; }
-    section, #case-study { scroll-margin-top: 80px; }
-
-    :root {
-      --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
-      --nav-bg: rgba(255,255,255,0.72);
-      --glow-1: rgba(24, 95, 165, 0.16);
-      --glow-2: rgba(201, 162, 83, 0.14);
-      --shadow-hover: 0 10px 30px -12px rgba(0,0,0,0.18);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --nav-bg: rgba(26,26,26,0.72);
-        --glow-1: rgba(133, 183, 235, 0.13);
-        --glow-2: rgba(201, 162, 83, 0.10);
-        --shadow-hover: 0 12px 34px -14px rgba(0,0,0,0.7);
-      }
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 16px;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* NAV */
-    nav {
-      border-bottom: 0.5px solid var(--border);
-      padding: 0.85rem 0;
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 100;
-      transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
-    }
-
-    @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-      nav {
-        background: var(--nav-bg);
-        -webkit-backdrop-filter: saturate(1.6) blur(14px);
-        backdrop-filter: saturate(1.6) blur(14px);
-      }
-    }
-
-    nav.scrolled { box-shadow: 0 6px 24px -18px rgba(0,0,0,0.5); }
-
-    #progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--info-text), #c9a253);
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      z-index: 200;
-      pointer-events: none;
-    }
-
-    nav .inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    nav .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    nav .logo img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: block;
-      transition: transform 0.4s var(--ease);
-    }
-
-    nav .logo:hover img { transform: rotate(-6deg) scale(1.05); }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      border: 0.5px solid var(--border-strong);
-      border-radius: 99px;
-      padding: 2px;
-    }
-
-    .lang-toggle button {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      border: none;
-      background: transparent;
-      color: var(--text-tertiary);
-      padding: 4px 10px;
-      border-radius: 99px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .lang-toggle button.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    nav a.cta {
-      font-size: 13px;
-      font-weight: 500;
-      background: var(--accent);
-      color: var(--accent-text);
-      padding: 8px 18px;
-      border-radius: 99px;
-      text-decoration: none;
-      transition: opacity 0.15s;
-      white-space: nowrap;
-    }
-
-    nav a.cta:hover { opacity: 0.8; }
-
-    /* HERO */
-    .hero {
-      padding: 4.5rem 0 3.5rem;
-      border-bottom: 0.5px solid var(--border);
-      position: relative;
-      isolation: isolate;
-    }
-
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      border-radius: 50%;
-      filter: blur(60px);
-      pointer-events: none;
-    }
-
-    .hero::before {
-      width: 420px; height: 420px;
-      top: -80px; right: -120px;
-      background: radial-gradient(circle, var(--glow-1), transparent 70%);
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-
-    .hero::after {
-      width: 300px; height: 300px;
-      top: 140px; right: 60px;
-      background: radial-gradient(circle, var(--glow-2), transparent 70%);
-      animation: drift 22s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(-40px, 30px) scale(1.08); }
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--info-text);
-      background: var(--info-bg);
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2.3rem, 6vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      margin-bottom: 1.25rem;
-      color: var(--text);
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--info-text);
-    }
-
-    .hero .lead {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      font-weight: 300;
-      max-width: 520px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 12px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: opacity 0.15s;
-    }
-
-    .btn-primary {
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.15s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); opacity: 1; }
-    .btn-primary:active, nav a.cta:active { transform: translateY(0) scale(0.98); }
-    nav a.cta { transition: transform 0.25s var(--ease), opacity 0.15s; }
-    nav a.cta:hover { transform: translateY(-1px); }
-    .btn-ghost i { transition: transform 0.3s var(--ease); }
-    .btn-ghost:hover i { transform: translateY(3px); }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .btn-ghost:hover { color: var(--text); }
-
-    /* SECTIONS */
-    section {
-      padding: 3rem 0;
-      border-bottom: 0.5px solid var(--border);
-    }
-
-    .section-label, .subhead {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-tertiary);
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-    }
-
-    .subhead { margin: 2rem 0 1rem; }
-
-    /* PROBLEM */
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .problem-card {
-      background: var(--bg-secondary);
-      border-radius: 10px;
-      padding: 1.1rem;
-    }
-
-    .problem-card .icon {
-      font-size: 20px;
-      color: var(--danger-text);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .problem-card p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* CAPABILITIES */
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    .cap {
-      border: 0.5px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .cap.soon {
-      border-style: dashed;
-      border-color: var(--border-strong);
-    }
-
-    .cap-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .cap-top i {
-      font-size: 22px;
-      color: var(--info-text);
-    }
-
-    .cap h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .cap p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .pill {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      line-height: 1.5;
-      padding: 3px 10px;
-      border-radius: 99px;
-      white-space: nowrap;
-    }
-
-    .pill.live { background: var(--success-bg); color: var(--success-text); }
-    .pill.soon { background: var(--bg-secondary); color: var(--text-tertiary); }
-    .pill.is-demo { background: var(--info-bg); color: var(--info-text); align-self: flex-start; }
-
-    /* HOW IT WORKS */
-    .flow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .flow-step {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-secondary);
-      border: 0.5px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .flow-step i {
-      font-size: 16px;
-      color: var(--info-text);
-    }
-
-    .arrow {
-      color: var(--text-tertiary);
-      font-size: 16px;
-    }
-
-    .tools-note {
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--text-tertiary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* PACKAGES */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .tab {
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 16px;
-      border-radius: 99px;
-      border: 0.5px solid var(--border-strong);
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      transition: all 0.15s;
-    }
-
-    .tab.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-
-    .packages {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-
-    .pkg {
-      background: var(--bg);
-      border: 0.5px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .pkg.featured {
-      border: 2px solid var(--info-text);
-    }
-
-    .pkg-badge {
-      font-size: 11px;
-      background: var(--info-bg);
-      color: var(--info-text);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-weight: 500;
-      display: inline-block;
-      margin-bottom: 12px;
-    }
-
-    .pkg h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-
-    .pkg .price {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-      line-height: 1.6;
-    }
-
-    .pkg .price strong {
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: var(--text);
-      display: block;
-    }
-
-    .pkg ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pkg ul li {
-      font-size: 13px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.4;
-    }
-
-    .pkg ul li i {
-      font-size: 14px;
-      color: var(--success-text);
-      margin-top: 1px;
-      flex-shrink: 0;
-    }
-
-    .pricing-note {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      margin-top: 14px;
-      font-style: italic;
-    }
-
-    .cap-grid.four { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 560px) { .cap-grid.four { grid-template-columns: 1fr; } }
-    .packages.two { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .pkg .pkg-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-    }
-    .pkg .price strong { font-size: 1.6rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
-    .pkg .price .intro { display: block; margin-top: 4px; font-size: 12px; color: var(--success-text); font-weight: 500; }
-    .pkg .price .intro s { color: var(--text-tertiary); font-weight: 400; }
-    .pkg-badge.new { background: var(--success-bg); color: var(--success-text); }
-    .guarantee {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--success-bg);
-      color: var(--success-text);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .guarantee i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-
-    /* CASE STUDY */
-    .case-study-card {
-      background: var(--bg-secondary);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .cs-badge {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--success-text);
-      background: var(--success-bg);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-weight: 500;
-      display: inline-block;
-      margin-bottom: 10px;
-    }
-
-    .case-study-card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
-    }
-
-    .case-study-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-    }
-
-    .stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .stat {
-      background: var(--bg);
-      border: 0.5px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 18px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.4rem;
-      font-weight: 500;
-    }
-
-    .stat span {
-      font-size: 11px;
-      color: var(--text-tertiary);
-    }
-
-    .video-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 1.25rem;
-    }
-
-    .video-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* VIDEO (click to play) */
-    .video {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #000;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      display: block;
-    }
-
-    .video img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0.85;
-      transition: opacity 0.2s, transform 0.3s;
-    }
-
-    .video:hover img { opacity: 1; transform: scale(1.02); }
-
-    .video .play {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .video .play span {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.92);
-      color: #1a1a1a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-      padding-left: 3px;
-    }
-
-    .video iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* FEATURED VERTICAL DEMO */
-    .feature-video {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .feature-video video {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 9 / 16;
-      border-radius: 14px;
-      background: #000;
-      display: block;
-      box-shadow: var(--shadow-hover);
-    }
-    .feature-video .video-label { justify-content: center; text-align: center; }
-
-    /* DEMO PROJECTS */
-    .demo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .demo {
-      background: var(--bg-secondary);
-      border-radius: 12px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .demo h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-    }
-
-    .demo .loc {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: -4px;
-    }
-
-    .demo p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .demo .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .demo .tag {
-      font-size: 11px;
-      color: var(--text-secondary);
-      border: 0.5px solid var(--border-strong);
-      border-radius: 99px;
-      padding: 2px 10px;
-    }
-
-    /* HOVER */
-    .problem-card, .cap, .pkg, .demo, .stat, .flow-step {
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
-    }
-    @media (hover: hover) {
-      .problem-card:hover, .cap:hover, .pkg:hover, .demo:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-hover);
-      }
-      .cap:hover { border-color: var(--border-strong); }
-      .cap:hover .cap-top i { transform: scale(1.12) rotate(-4deg); }
-      .flow-step:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    }
-    .cap-top i { transition: transform 0.35s var(--ease); }
-    .tab:hover:not(.active) { border-color: var(--text-secondary); color: var(--text); }
-    .lang-toggle button:hover:not(.active) { color: var(--text); }
-
-    /* SCROLL REVEAL (only when JS is on) */
-    .js [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-      transition-delay: var(--d, 0ms);
-    }
-    .js [data-reveal].in { opacity: 1; transform: none; }
-    .js [data-reveal].in.pkg:hover, .js [data-reveal].in.demo:hover,
-    .js [data-reveal].in.cap:hover, .js [data-reveal].in.problem-card:hover {
-      transform: translateY(-4px);
-      transition-delay: 0ms;
-    }
-
-    /* HERO ENTRANCE */
-    .js .hero > * {
-      opacity: 0;
-      animation: rise 0.9s var(--ease) forwards;
-    }
-    .js .hero > *:nth-child(1) { animation-delay: 0.05s; }
-    .js .hero > *:nth-child(2) { animation-delay: 0.15s; }
-    .js .hero > *:nth-child(3) { animation-delay: 0.28s; }
-    .js .hero > *:nth-child(4) { animation-delay: 0.4s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: none; }
-    }
-
-    .packages.swap { animation: rise 0.45s var(--ease); }
-    [data-i18n] { transition: opacity 0.18s ease; }
-    body.lang-fading [data-i18n] { opacity: 0; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js [data-reveal], .js .hero > * { opacity: 1 !important; transform: none !important; }
-    }
-
-    /* CTA */
-    .cta-section {
-      padding: 3rem 0;
-      text-align: center;
-    }
-
-    .cta-section h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
-    }
-
-    .cta-section p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      margin-bottom: 1.75rem;
-      font-weight: 300;
-    }
-
-    .cta-note {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      margin-top: 14px;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 2rem 0;
-      border-top: 0.5px solid var(--border);
-      text-align: center;
-    }
-
-    footer p {
-      font-size: 13px;
-      color: var(--text-tertiary);
-    }
-
-    footer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--text);
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 480px) {
-      .flow-step { font-size: 12px; padding: 8px 12px; }
-      .arrow { display: none; }
-      .flow { gap: 8px; }
-      nav .logo span { display: none; }
-      nav a.cta { padding: 7px 14px; }
-    }
+      --bg: #06080e;
+      --bg2: #0b0f1a;
+      --panel: rgba(255,255,255,0.035);
+      --panel2: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.08);
+      --line2: rgba(255,255,255,0.14);
+      --ink: #eef1f7;
+      --ink2: #a3abbd;
+      --ink3: #6c7487;
+      --gold: #d9b46c;
+      --gold2: #f1d9a2;
+      --navy: #1b2c5e;
+      --blue: #4a6cf0;
+      --green: #4ade80;
+      --wa: #0b141a;
+      --wa-in: #1f2c33;
+      --wa-out: #005c4b;
+      --ease: cubic-bezier(.2,.7,.2,1);
+      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(5vw, 20px); }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+    em.g { font-style: italic; color: var(--gold); }
+    .eyebrow { font-size: 13px; color: var(--gold); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--gold); }
+    .h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+    .lede { color: var(--ink2); font-size: 17px; max-width: 60ch; margin-top: 18px; }
+    section { position: relative; padding: clamp(72px, 10vw, 130px) 0; }
+    .divider { border-top: 1px solid var(--line); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 12px; font-weight: 500; font-size: 15px; transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s; white-space: nowrap; }
+    .btn-gold { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #1a1406; box-shadow: 0 8px 30px -8px rgba(217,180,108,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -8px rgba(217,180,108,.7), inset 0 1px 0 rgba(255,255,255,.5); }
+    .btn-line { border: 1px solid var(--line2); color: var(--ink); }
+    .btn-line:hover { background: var(--panel2); }
+    .btn i { font-size: 19px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+    /* reveal */
+    .js [data-rv] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+    .js [data-rv].in { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
-  <div id="progress" aria-hidden="true"></div>
 
-  <nav>
-    <div class="container inner">
-      <a href="#" class="logo">
-        <img src="logo.png" alt="Lokmana AI logo" width="32" height="32" />
-        <span>Lokmana AI</span>
-      </a>
-      <div class="nav-right">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" data-lang="en" class="active">EN</button>
-          <button type="button" data-lang="id">ID</button>
+  <!-- NAV -->
+  <style>
+    #progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold2)); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+    nav.top { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s, backdrop-filter .3s; border-bottom: 1px solid transparent; }
+    nav.top.scrolled { background: rgba(6,8,14,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+    nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .navlinks { display: flex; gap: 26px; font-size: 14px; color: var(--ink2); margin-left: 12px; }
+    .navlinks a:hover { color: var(--ink); }
+    .nav-r { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .lang { display: flex; border: 1px solid var(--line2); border-radius: 99px; padding: 3px; }
+    .lang button { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; color: var(--ink3); }
+    .lang button.active { background: var(--ink); color: var(--bg); }
+    .nav-cta { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
+    @media (max-width: 900px) { .navlinks { display: none; } }
+    @media (max-width: 480px) { .nav-cta span { display: none; } .nav-cta { padding: 0 12px; } }
+  </style>
+  <div id="progress" aria-hidden="true"></div>
+  <nav class="top">
+    <div class="wrap">
+      <a href="#" class="brand"><img src="logo.png" alt="" width="30" height="30" /><span>Lokmana AI</span></a>
+      <div class="navlinks">
+        <a href="#fitur" data-i18n="nav_1">Fitur</a>
+        <a href="#data" data-i18n="nav_2">Data nyata</a>
+        <a href="#harga" data-i18n="nav_3">Harga</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-r">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="id" class="active">ID</button>
+          <button type="button" data-lang="en">EN</button>
         </div>
-        <a href="https://wa.me/628114447990" data-wa class="cta" target="_blank" rel="noopener" data-i18n="nav_cta">Get started ↗</a>
+        <a href="https://wa.me/628114447990" data-wa class="btn btn-gold nav-cta" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="nav_cta">Demo gratis</span></a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <!-- HERO -->
+  <style>
+    .hero { padding: 150px 0 90px; overflow: hidden; }
+    .hero .bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; }
+    .orb.a { width: 620px; height: 620px; background: radial-gradient(circle, #2a47b8 0%, transparent 65%); right: -140px; top: -120px; animation: drift 16s ease-in-out infinite alternate; }
+    .orb.b { width: 460px; height: 460px; background: radial-gradient(circle, rgba(217,180,108,.55) 0%, transparent 65%); left: -180px; bottom: -200px; opacity: .3; animation: drift 20s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { to { transform: translate(-60px, 50px) scale(1.08); } }
+    .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%); opacity: .55; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+    .proof { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink2); border: 1px solid var(--line2); background: var(--panel); padding: 7px 14px 7px 10px; border-radius: 99px; margin-bottom: 28px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: ping 2s infinite; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.6vw, 84px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+    .hero .sub { color: var(--ink2); font-size: 18px; max-width: 50ch; margin: 26px 0 36px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-meta { display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
+    .hero-meta div { font-size: 13px; color: var(--ink3); }
+    .hero-meta strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--ink); line-height: 1.1; }
+    .js .hero-copy > * { opacity: 0; transform: translateY(24px); animation: up 1s var(--ease) forwards; }
+    .js .hero-copy > *:nth-child(2) { animation-delay: .1s; } .js .hero-copy > *:nth-child(3) { animation-delay: .2s; } .js .hero-copy > *:nth-child(4) { animation-delay: .3s; } .js .hero-copy > *:nth-child(5) { animation-delay: .45s; }
+    @keyframes up { to { opacity: 1; transform: none; } }
 
-    <!-- HERO -->
-    <div class="hero">
-      <div class="badge">
-        <i class="ti ti-robot" aria-hidden="true"></i>
-        <span data-i18n="hero_badge">AI automation for hotels</span>
+    /* stage + phone */
+    .stage { position: relative; perspective: 1600px; min-height: 600px; }
+    .tilt { transform: rotateY(-12deg) rotateX(5deg) rotateZ(1deg); transform-style: preserve-3d; transition: transform 1.2s var(--ease); }
+    .stage:hover .tilt { transform: rotateY(-6deg) rotateX(3deg); }
+    .js .stage { opacity: 0; animation: up 1.2s .35s var(--ease) forwards; }
+    .phone { width: 340px; margin: 0 auto; border-radius: 34px; padding: 10px; background: linear-gradient(160deg, #2b3245, #11151f); box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08), 0 0 80px -10px rgba(74,108,240,.35); }
+    .screen { border-radius: 26px; overflow: hidden; background: var(--wa); height: 560px; display: flex; flex-direction: column; }
+    .wa-head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; background: #1f2c33; font-size: 14px; }
+    .wa-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), #2f4ba3); display: grid; place-items: center; font-family: var(--serif); font-size: 17px; color: var(--gold2); }
+    .wa-head small { display: block; font-size: 11px; color: #8fa1ab; }
+    .wa-head .ti { margin-left: auto; color: #8fa1ab; font-size: 18px; }
+    .chat { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; justify-content: flex-end; background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.03), transparent 40%), var(--wa); }
+    .msg { max-width: 84%; font-size: 13px; line-height: 1.45; padding: 7px 10px 5px; border-radius: 10px; position: relative; animation: pop .45s var(--ease) both; color: #e9edef; }
+    .msg.g { align-self: flex-end; background: var(--wa-out); border-top-right-radius: 3px; }
+    .msg.b { align-self: flex-start; background: var(--wa-in); border-top-left-radius: 3px; }
+    .msg .t { display: block; text-align: right; font-size: 10px; color: rgba(233,237,239,.55); margin-top: 2px; }
+    .msg ul { list-style: none; margin: 4px 0; }
+    .msg li::before { content: "• "; color: var(--gold); }
+    .msg .card { margin-top: 6px; border: 1px solid rgba(217,180,108,.5); border-radius: 8px; padding: 8px; background: rgba(217,180,108,.06); }
+    .msg .wa-btn { margin-top: 7px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #53bdeb; font-size: 13px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 7px; }
+    .typing { align-self: flex-start; background: var(--wa-in); padding: 10px 12px; border-radius: 10px; display: flex; gap: 4px; animation: pop .3s var(--ease) both; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: #8fa1ab; animation: blink 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .15s; } .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes blink { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+    .wa-input { display: flex; align-items: center; gap: 8px; padding: 10px; background: #1f2c33; }
+    .wa-input div { flex: 1; height: 34px; border-radius: 99px; background: #2a3942; font-size: 12px; color: #8696a0; display: flex; align-items: center; padding: 0 14px; }
+    .wa-input i { width: 34px; height: 34px; border-radius: 50%; background: #00a884; display: grid; place-items: center; font-size: 17px; }
+
+    .float { position: absolute; z-index: 3; background: rgba(16,20,32,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line2); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); opacity: 0; transform: translateY(16px) scale(.96); transition: opacity .6s var(--ease), transform .6s var(--ease); width: 236px; }
+    .float.on { opacity: 1; transform: none; }
+    .float .fh { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 4px; }
+    .float .fh i { font-size: 16px; color: var(--gold); }
+    .float p { color: var(--ink2); line-height: 1.45; }
+    .float.f1 { right: -8px; top: 70px; }
+    .float.f2 { left: -18px; bottom: 120px; }
+    .float.f3 { right: 6px; bottom: 26px; }
+    .float.f1.on { animation: bob 5s ease-in-out infinite; } .float.f2.on { animation: bob 6s 1s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-8px); } }
+    .sheet-row { display: grid; grid-template-columns: 1.1fr .9fr .8fr; gap: 6px; font-size: 11px; color: var(--ink2); padding: 5px 0; border-top: 1px solid var(--line); }
+    .sheet-row.new { color: var(--ink); background: linear-gradient(90deg, rgba(74,222,128,.14), transparent); border-radius: 4px; padding-left: 4px; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .stage { min-height: 0; }
+      .tilt, .stage:hover .tilt { transform: none; }
+      .float.f1 { right: 0; } .float.f2 { left: 0; } .float.f3 { display: none; }
+    }
+    @media (max-width: 420px) { .phone { width: 100%; } .screen { height: 520px; } .float { width: 200px; } }
+  </style>
+  <header class="hero">
+    <div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="grid-lines"></div></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="proof"><span class="live-dot"></span><span data-i18n="hero_proof">Sudah berjalan di Avira Hotel Makassar</span></div>
+        <h1 data-i18n="hero_title">Front office lebih ringan. Biar <em class="g">AI</em> yang jawab tamu, 24/7.</h1>
+        <p class="sub" data-i18n="hero_sub">AI chatbot di WhatsApp dan website hotel yang menjawab pertanyaan tamu dalam hitungan detik, merangkum reservasi, dan langsung memberi tahu front office. Dibuat khusus untuk hotel di Indonesia.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/628114447990" data-wa class="btn btn-gold" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="cta_demo">Minta demo gratis</span></a>
+          <a href="#data" class="btn btn-line"><span data-i18n="hero_data">Lihat data nyata</span><i class="ti ti-arrow-down"></i></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong><span data-i18n="hm_v">8,9</span> <span data-i18n="u_sec">detik</span></strong><span data-i18n="hm_1">rata-rata waktu balas</span></div>
+          <div><strong>24/7</strong><span data-i18n="hm_2">termasuk jam 4 pagi</span></div>
+          <div><strong>0</strong><span data-i18n="hm_3">error dari 319 proses</span></div>
+        </div>
       </div>
-      <h1 data-i18n="hero_title">A lighter front office.<br>Let <em>AI answer</em> guests 24/7.</h1>
-      <p class="lead" data-i18n="hero_lead">AI chatbots on WhatsApp and your hotel website that answer guest questions, take reservations, and alert your front office instantly — built for hotels in Indonesia.</p>
-      <div class="hero-actions">
-        <a href="https://wa.me/628114447990" data-wa class="btn-primary" target="_blank" rel="noopener" data-i18n="cta_btn">Get a free demo for your hotel ↗</a>
-        <a href="#case-study" class="btn-ghost"><span data-i18n="hero_example">See live example</span> <i class="ti ti-arrow-down" aria-hidden="true"></i></a>
+
+      <div class="stage" aria-label="Contoh percakapan tamu dengan AI chatbot hotel di WhatsApp">
+        <div class="tilt">
+          <div class="phone">
+            <div class="screen">
+              <div class="wa-head">
+                <div class="wa-av">A</div>
+                <div>Avira Hotel<small data-i18n="wa_status">Asisten AI · online</small></div>
+                <i class="ti ti-dots-vertical"></i>
+              </div>
+              <div class="chat" id="chat"></div>
+              <div class="wa-input"><div data-i18n="wa_type">Ketik pesan</div><i class="ti ti-microphone"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="float f1" id="f1">
+          <div class="fh"><i class="ti ti-bolt"></i><span data-i18n="f1_t">Dibalas dalam 9 detik</span></div>
+          <p data-i18n="f1_d">Pesan jam 21.27, staf sedang sibuk di lobi.</p>
+        </div>
+        <div class="float f2" id="f2">
+          <div class="fh"><i class="ti ti-mail"></i><span data-i18n="f2_t">Email ke front office</span></div>
+          <p data-i18n="f2_d">Reservasi baru dari WhatsApp: Deluxe, 21–23 Des, 2 tamu.</p>
+        </div>
+        <div class="float f3" id="f3">
+          <div class="fh"><i class="ti ti-table"></i>Google Sheets</div>
+          <div class="sheet-row"><span>Superior</span><span>18–19 Des</span><span>Walk In</span></div>
+          <div class="sheet-row new"><span>Deluxe</span><span>21–23 Des</span><span>2 Nights</span></div>
+        </div>
       </div>
     </div>
+  </header>
 
-    <!-- PROBLEM -->
-    <section>
-      <div class="section-label" data-i18n="problem_label">The problem</div>
-      <div class="problem-grid">
-        <div class="problem-card">
-          <i class="ti ti-message-off icon" aria-hidden="true"></i>
-          <p data-i18n="problem_1">Front office answers the same questions every day — rates, check-in time, breakfast, parking — while serving guests at the desk</p>
-        </div>
-        <div class="problem-card">
-          <i class="ti ti-clock-off icon" aria-hidden="true"></i>
-          <p data-i18n="problem_2">Chats that come in at night or during a busy lobby wait too long — and the guest books through an OTA instead</p>
-        </div>
-        <div class="problem-card">
-          <i class="ti ti-receipt-off icon" aria-hidden="true"></i>
-          <p data-i18n="problem_3">Every OTA booking costs you commission — even when the guest could have booked with you directly</p>
-        </div>
-        <div class="problem-card">
-          <i class="ti ti-alert-circle icon" aria-hidden="true"></i>
-          <p data-i18n="problem_4">WhatsApp reservations are copied by hand — easy to get a rate wrong or overbook a room</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHAT WE BUILD -->
-    <section>
-      <div class="section-label" data-i18n="cap_label">What Lokmana AI can do</div>
-      <div class="cap-grid">
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
-          <h3 data-i18n="cap1_t">WhatsApp AI chatbot</h3>
-          <p data-i18n="cap1_d">Answers guest questions 24/7 and takes reservations directly in the chat.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-message-chatbot" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
-          <h3 data-i18n="cap2_t">Website AI chatbot</h3>
-          <p data-i18n="cap2_d">Handles FAQs on your website and sends ready-to-book visitors straight to your team.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-table" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
-          <h3 data-i18n="cap3_t">Auto-saved bookings</h3>
-          <p data-i18n="cap3_d">Every reservation lands in Google Sheets or Airtable automatically. No manual data entry.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-mail-bolt" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
-          <h3 data-i18n="cap4_t">Instant email alerts</h3>
-          <p data-i18n="cap4_d">Your front office gets an email the moment a booking comes in, so they can close OTA allotment before it overbooks.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-user-share" aria-hidden="true"></i><span class="pill live" data-i18n="pill_live">Live</span></div>
-          <h3 data-i18n="cap6_t">Handoff to your staff</h3>
-          <p data-i18n="cap6_d">When a question needs a person, the bot points the guest to your staff's WhatsApp — no extra work for your team.</p>
-        </div>
-        <div class="cap soon">
-          <div class="cap-top"><i class="ti ti-building-skyscraper" aria-hidden="true"></i><span class="pill soon" data-i18n="pill_soon">Coming soon</span></div>
-          <h3 data-i18n="cap5_t">PMS integration</h3>
-          <p data-i18n="cap5_d">Real-time room availability from your hotel's PMS, so the chatbot always quotes what's actually open.</p>
-        </div>
-      </div>
-
-      <div class="subhead" data-i18n="how_label">How it works</div>
-      <div class="flow">
-        <div class="flow-step"><i class="ti ti-message-circle" aria-hidden="true"></i> <span data-i18n="flow_1">Guest chats on WhatsApp or website</span></div>
-        <span class="arrow">→</span>
-        <div class="flow-step"><i class="ti ti-robot" aria-hidden="true"></i> <span data-i18n="flow_2">AI answers &amp; takes the booking</span></div>
-        <span class="arrow">→</span>
-        <div class="flow-step"><i class="ti ti-database" aria-hidden="true"></i> <span data-i18n="flow_3">Saved to Google Sheets</span></div>
-        <span class="arrow">→</span>
-        <div class="flow-step"><i class="ti ti-mail" aria-hidden="true"></i> <span data-i18n="flow_4">Team gets an email alert</span></div>
-      </div>
-      <p class="tools-note">
-        <i class="ti ti-settings" aria-hidden="true"></i>
-        <span data-i18n="tools_note">Built with n8n · official WhatsApp Business API · Botpress · Google Sheets · Airtable</span>
-      </p>
-    </section>
-
-    <!-- WHY -->
-    <section>
-      <div class="section-label" data-i18n="why_label">Why Lokmana AI</div>
-      <div class="cap-grid four">
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-building-community" aria-hidden="true"></i></div>
-          <h3 data-i18n="why1_t">We know hotel operations</h3>
-          <p data-i18n="why1_d">Built by a Hotel Management student at BMIHMS working in an international hotel in Sydney, from a Makassar family that runs its own hotel.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-calendar-repeat" aria-hidden="true"></i></div>
-          <h3 data-i18n="why2_t">No long contract</h3>
-          <p data-i18n="why2_d">Pay monthly and stop anytime — no 6-month upfront commitment.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
-          <h3 data-i18n="why3_t">2-month money-back guarantee</h3>
-          <p data-i18n="why3_d">Not happy in the first 2 months? You get your money back in full.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-top"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
-          <h3 data-i18n="why4_t">Talk to the builder</h3>
-          <p data-i18n="why4_d">Support comes straight from the person who built your system, over WhatsApp.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PACKAGES -->
-    <section id="pricing">
-      <div class="section-label" data-i18n="pkg_label">Pricing</div>
-      <div class="packages two">
-        <div class="pkg featured">
-          <div class="pkg-badge" data-i18n="pkg1_badge">2-month guarantee</div>
-          <h3 data-i18n="pkg1_t">Hotel AI Chatbot</h3>
-          <div class="pkg-sub" data-i18n="pkg1_sub">WhatsApp + website, ready to run</div>
-          <div class="price">
-            <strong data-i18n="pkg1_price">IDR 1.5 million</strong>
-            <span data-i18n="pkg1_m">per month per hotel · no setup fee</span>
-            <span class="intro" data-i18n="pkg1_intro">Intro price for the first 5 hotels · normally <s>IDR 2 million</s></span>
-          </div>
-          <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f1">WhatsApp AI chatbot on a dedicated number for your hotel</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f2">AI chatbot on your hotel website</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f3">Reservations saved automatically to Google Sheets</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f4">Instant email alerts to front office</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f5">Guests handed to your staff when needed</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f6">Rate &amp; promo updates anytime, at no extra cost</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p1_f7">Maintenance &amp; support over WhatsApp</span></li>
-          </ul>
-        </div>
-        <div class="pkg">
-          <div class="pkg-badge new" data-i18n="pkg2_badge">New</div>
-          <h3>Lokmana Direct</h3>
-          <div class="pkg-sub" data-i18n="pkg2_sub">Hotel website + booking engine</div>
-          <div class="price">
-            <strong data-i18n="pkg2_price">From IDR 7.5 million</strong>
-            <span data-i18n="pkg2_m">one-time · + IDR 500k/month hosting &amp; maintenance</span>
-          </div>
-          <ul>
-            <li><i class="ti ti-check"></i> <span data-i18n="p2_f1">Fast, mobile-friendly hotel website</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p2_f2">Booking engine so guests book directly with you</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p2_f3">Less reliance on OTAs and their commission</span></li>
-            <li><i class="ti ti-check"></i> <span data-i18n="p2_f4">Pairs with the Lokmana AI chatbot</span></li>
-            <li><i class="ti ti-info-circle"></i> <span data-i18n="p2_f5">Booking engine subscription paid directly to the provider</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="guarantee">
-        <i class="ti ti-shield-check" aria-hidden="true"></i>
-        <span data-i18n="guarantee">Pay monthly, no long-term contract. If you're not happy within the first 2 months, we refund you in full.</span>
-      </div>
-      <p class="pricing-note" data-i18n="pricing_note">Additional branches: IDR 1 million/month each.</p>
-    </section>
-
-    <!-- CASE STUDIES -->
-    <section id="case-study">
-      <div class="section-label" data-i18n="cs_label">Case studies</div>
-
-      <!-- Avira Hotel -->
-      <div class="case-study-card">
-        <div class="cs-badge" data-i18n="cs_live">Live &amp; working</div>
-        <h3>Avira Hotel Makassar</h3>
-        <p data-i18n="avira_desc">Two AI chatbots for one hotel. On WhatsApp, the bot answers guest questions and takes room reservations in the chat — room type, package, check-in and check-out dates — saving every booking to Google Sheets. On the website, a second chatbot handles guest enquiries and logs them in Airtable. Either way, the front office gets an instant email alert, so they can close OTA allotment before it overbooks.</p>
-        <div class="stats">
-          <div class="stat"><strong>24/7</strong><span data-i18n="st_avail">Availability</span></div>
-          <div class="stat"><strong>0s</strong><span data-i18n="st_resp">Response time</span></div>
-          <div class="stat"><strong>Auto</strong><span data-i18n="st_capture">Booking capture</span></div>
-          <div class="stat"><strong data-i18n="st_instant">Instant</strong><span data-i18n="st_fo">Email alert to FO</span></div>
-        </div>
-        <div class="feature-video">
-          <video src="avira-demo.mp4" poster="avira-demo-poster.jpg" controls playsinline preload="none"
-                 aria-label="Full demo: Avira Hotel guest chat to reception confirmation"></video>
-          <div class="video-label"><i class="ti ti-device-mobile" aria-hidden="true"></i> <span data-i18n="v_avira_full">Full demo (81s): a real guest chat — from question to booking to reception confirmation</span></div>
-        </div>
-        <div class="video-row">
-          <div>
-            <button type="button" class="video" data-yt="sKYv25lRIzY" aria-label="Play Avira Hotel WhatsApp chatbot demo">
-              <img src="https://i.ytimg.com/vi/sKYv25lRIzY/hqdefault.jpg" alt="" loading="lazy" />
-              <span class="play"><span><i class="ti ti-player-play-filled"></i></span></span>
-            </button>
-            <div class="video-label"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> <span data-i18n="v_avira_wa">WhatsApp chatbot → Google Sheets + email</span></div>
-          </div>
-          <div>
-            <button type="button" class="video" data-yt="1y04vEt2dLo" aria-label="Play Avira Hotel website chatbot demo">
-              <img src="https://i.ytimg.com/vi/1y04vEt2dLo/hqdefault.jpg" alt="" loading="lazy" />
-              <span class="play"><span><i class="ti ti-player-play-filled"></i></span></span>
-            </button>
-            <div class="video-label"><i class="ti ti-world" aria-hidden="true"></i> <span data-i18n="v_avira_web">Website chatbot → Airtable + email</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="subhead" data-i18n="demo_label">Hotel demo</div>
-      <div class="demo-grid">
-
-        <div class="demo">
-          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
-          <h3>Grand Citihub Hotel Panakkukang</h3>
-          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Makassar</div>
-          <p data-i18n="d_citihub">AI chatbot demo for a city hotel, answering questions about rooms, facilities and reservations.</p>
-          <div class="tags"><span class="tag">Hotel</span><span class="tag">AI chatbot</span></div>
-        </div>
-
-      </div>
-
-      <div class="subhead" data-i18n="demo_other_label">Also built for other businesses</div>
-      <div class="demo-grid">
-
-        <div class="demo">
-          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
-          <h3>Collins Barbershop</h3>
-          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> <span data-i18n="loc_collins">Makassar · 2 branches</span></div>
-          <button type="button" class="video" data-yt="8MtiRrZDm00" aria-label="Play Collins Barbershop demo">
-            <img src="https://i.ytimg.com/vi/8MtiRrZDm00/hqdefault.jpg" alt="" loading="lazy" />
-            <span class="play"><span><i class="ti ti-player-play-filled"></i></span></span>
-          </button>
-          <p data-i18n="d_collins">WhatsApp chatbot that books haircuts by branch, stylist, date and time, with every booking saved to Google Sheets.</p>
-          <div class="tags"><span class="tag">WhatsApp</span><span class="tag">Google Sheets</span></div>
-        </div>
-
-        <div class="demo">
-          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
-          <h3>Emerge Martial Arts</h3>
-          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Mascot, Sydney</div>
-          <button type="button" class="video" data-yt="u0s0157a81g" aria-label="Play Emerge Martial Arts demo">
-            <img src="https://i.ytimg.com/vi/u0s0157a81g/hqdefault.jpg" alt="" loading="lazy" />
-            <span class="play"><span><i class="ti ti-player-play-filled"></i></span></span>
-          </button>
-          <p data-i18n="d_emerge">Class schedules for BJJ, Boxing, MMA and more, plus trial sign-ups captured straight into Google Sheets.</p>
-          <div class="tags"><span class="tag">Gym</span><span class="tag">Google Sheets</span></div>
-        </div>
-
-        <div class="demo">
-          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
-          <h3>Kim Sun Young Salon</h3>
-          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> <span data-i18n="loc_ksy">Sydney · 4 locations</span></div>
-          <button type="button" class="video" data-yt="pHmBTuinM2k" aria-label="Play Kim Sun Young Salon demo">
-            <img src="https://i.ytimg.com/vi/pHmBTuinM2k/hqdefault.jpg" alt="" loading="lazy" />
-            <span class="play"><span><i class="ti ti-player-play-filled"></i></span></span>
-          </button>
-          <p data-i18n="d_ksy">Salon chatbot that explains services and pricing and takes appointment requests by time and service type.</p>
-          <div class="tags"><span class="tag">Salon</span><span class="tag">Booking</span></div>
-        </div>
-
-        <div class="demo">
-          <span class="pill is-demo" data-i18n="pill_demo">Demo</span>
-          <h3>Kita Dental</h3>
-          <div class="loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Mascot, Sydney</div>
-          <p data-i18n="d_kita">Website chatbot demo for a dental clinic, answering patient questions about services and appointments.</p>
-          <div class="tags"><span class="tag" data-i18n="tag_webbot">Website chatbot</span><span class="tag" data-i18n="tag_health">Healthcare</span></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <div class="cta-section">
-      <h2 data-i18n="cta_title">Ready to lighten your front office?</h2>
-      <p data-i18n="cta_text">Chat with me directly on WhatsApp — I'll reply within 24 hours and can build a free demo chatbot using your hotel's own information.</p>
-      <a href="https://wa.me/628114447990" data-wa class="btn-primary" target="_blank" rel="noopener" data-i18n="cta_btn">Get a free consultation ↗</a>
-      <p class="cta-note" data-i18n="cta_note">No commitment. You see the demo first, then decide.</p>
+  <!-- TOOLS MARQUEE -->
+  <style>
+    .marquee { border-block: 1px solid var(--line); padding: 22px 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .track { display: flex; gap: 56px; width: max-content; animation: slide 38s linear infinite; }
+    .track span { display: inline-flex; align-items: center; gap: 10px; color: var(--ink3); font-size: 15px; white-space: nowrap; }
+    .track i { font-size: 20px; color: var(--ink2); }
+    @keyframes slide { to { transform: translateX(-50%); } }
+  </style>
+  <div class="marquee" aria-label="Teknologi yang dipakai">
+    <div class="track">
+      <span><i class="ti ti-brand-whatsapp"></i>WhatsApp Business API</span><span><i class="ti ti-brand-meta"></i>Meta Cloud API</span><span><i class="ti ti-topology-star-3"></i>n8n</span><span><i class="ti ti-brand-openai"></i>OpenAI</span><span><i class="ti ti-table"></i>Google Sheets</span><span><i class="ti ti-database"></i>Airtable</span><span><i class="ti ti-mail"></i>Email</span><span><i class="ti ti-message-chatbot"></i>Website chat</span>
+      <span aria-hidden="true"><i class="ti ti-brand-whatsapp"></i>WhatsApp Business API</span><span aria-hidden="true"><i class="ti ti-brand-meta"></i>Meta Cloud API</span><span aria-hidden="true"><i class="ti ti-topology-star-3"></i>n8n</span><span aria-hidden="true"><i class="ti ti-brand-openai"></i>OpenAI</span><span aria-hidden="true"><i class="ti ti-table"></i>Google Sheets</span><span aria-hidden="true"><i class="ti ti-database"></i>Airtable</span><span aria-hidden="true"><i class="ti ti-mail"></i>Email</span><span aria-hidden="true"><i class="ti ti-message-chatbot"></i>Website chat</span>
     </div>
-
   </div>
 
+  <!-- PROBLEM -->
+  <style>
+    .prob-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-top: 56px; }
+    .prob { background: var(--bg); padding: 30px 26px 34px; transition: background .4s; }
+    .prob:hover { background: var(--bg2); }
+    .prob i { font-size: 26px; color: var(--gold); }
+    .prob h3 { font-size: 18px; font-weight: 600; margin: 22px 0 10px; line-height: 1.3; }
+    .prob p { color: var(--ink2); font-size: 14.5px; }
+    @media (max-width: 980px) { .prob-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .prob-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="prob_eye" data-rv>Masalahnya</div>
+      <h2 class="h2" data-rv data-i18n="prob_title">Tamu chat kapan saja. <em class="g">Staf</em> tidak bisa selalu pegang HP.</h2>
+      <div class="prob-grid">
+        <div class="prob" data-rv><i class="ti ti-repeat"></i><h3 data-i18n="p1_t">Pertanyaan yang sama, setiap hari</h3><p data-i18n="p1_d">Harga, jam check-in, sarapan, parkir. Dijawab berulang sambil melayani tamu di lobi.</p></div>
+        <div class="prob" data-rv style="--d:80ms"><i class="ti ti-clock-pause"></i><h3 data-i18n="p2_t">Chat lama dibalas</h3><p data-i18n="p2_d">Pesan masuk malam hari atau saat lobi ramai. Tamu menunggu, lalu pesan di aplikasi lain.</p></div>
+        <div class="prob" data-rv style="--d:160ms"><i class="ti ti-receipt-tax"></i><h3 data-i18n="p3_t">Komisi OTA</h3><p data-i18n="p3_d">Setiap booking lewat OTA dipotong komisi, padahal tamunya bisa pesan langsung ke hotel.</p></div>
+        <div class="prob" data-rv style="--d:240ms"><i class="ti ti-pencil-exclamation"></i><h3 data-i18n="p4_t">Dicatat manual</h3><p data-i18n="p4_d">Reservasi dari WhatsApp disalin tangan. Rawan salah harga, salah tanggal, dan overbooking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / USE CASES -->
+  <style>
+    .uc-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+    .tabs { display: flex; border-bottom: 1px solid var(--line); margin-top: 48px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 1 0 auto; padding: 16px 20px; font-size: 15px; color: var(--ink3); position: relative; white-space: nowrap; transition: color .3s; min-height: 44px; }
+    .tab::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -1px; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .45s var(--ease); }
+    .tab.active { color: var(--ink); }
+    .tab.active::after { transform: scaleX(1); }
+    .panes { margin-top: 48px; }
+    .pane { display: none; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+    .pane.active { display: grid; animation: up .7s var(--ease) both; }
+    .pane h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.08; }
+    .pane .lede { font-size: 16px; }
+    .pts { list-style: none; margin-top: 28px; display: grid; gap: 18px; }
+    .pts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+    .pts i { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel); display: grid; place-items: center; color: var(--gold); font-size: 18px; }
+    .pts b { display: block; font-weight: 600; font-size: 15px; }
+    .pts span { color: var(--ink2); font-size: 14px; }
+    .viz { position: relative; border-radius: 22px; padding: clamp(24px, 4vw, 44px); min-height: 400px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(120% 90% at 80% 0%, rgba(74,108,240,.42), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(217,180,108,.2), transparent 60%), var(--bg2); }
+    .viz .mini { width: 100%; max-width: 420px; background: var(--wa); border-radius: 16px; border: 1px solid var(--line2); padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+    .pane.active .mini > * { animation: pop .5s var(--ease) both; }
+    .pane.active .mini > *:nth-child(2) { animation-delay: .35s; } .pane.active .mini > *:nth-child(3) { animation-delay: .7s; } .pane.active .mini > *:nth-child(4) { animation-delay: 1.05s; }
+    .mail { width: 100%; max-width: 440px; background: #f6f7fb; color: #1d2333; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); font-size: 13px; }
+    .mail .mh { background: #e9ecf4; padding: 10px 14px; display: flex; gap: 8px; align-items: center; font-weight: 600; }
+    .mail .mh i { color: #c5221f; }
+    .mail .mb { padding: 14px; line-height: 1.55; }
+    .mail .warn { margin-top: 10px; background: #fff4e0; border: 1px solid #f1cf8c; color: #7a4d00; padding: 8px 10px; border-radius: 8px; font-size: 12px; }
+    .mail table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .mail td { padding: 3px 0; border-bottom: 1px solid #e4e7ef; }
+    .mail td:first-child { color: #6b7385; width: 40%; }
+    @media (max-width: 900px) { .pane, .pane.active { grid-template-columns: minmax(0, 1fr); gap: 32px; } .viz { min-height: 0; } }
+  </style>
+  <section id="fitur" class="divider">
+    <div class="wrap">
+      <div class="uc-head">
+        <div>
+          <div class="eyebrow" data-rv data-i18n="uc_eye">Yang dikerjakan Lokmana AI</div>
+          <h2 class="h2" data-rv data-i18n="uc_title">Lebih dari sekadar <em class="g">chatbot</em>.<br>Asisten front office yang tidak pernah tidur.</h2>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" data-rv>
+        <button class="tab active" role="tab" aria-selected="true" data-tab="0" data-i18n="tab_1">Jawab pertanyaan</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="1" data-i18n="tab_2">Rangkum reservasi</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="2" data-i18n="tab_3">Oper ke staf</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="3" data-i18n="tab_4">Notifikasi FO</button>
+      </div>
+      <div class="panes">
+        <div class="pane active" role="tabpanel">
+          <div>
+            <h3 data-i18n="uc1_t">Jawaban instan, sesuai info hotel Anda.</h3>
+            <p class="lede" data-i18n="uc1_d">Bot belajar dari harga kamar, fasilitas, dan aturan hotel Anda. Bukan jawaban umum dari internet.</p>
+            <ul class="pts">
+              <li><i class="ti ti-currency-dollar"></i><div><b data-i18n="uc1_p1">Harga & paket kamar</b><span data-i18n="uc1_p1d">Walk in, 2 malam, room only, semuanya dijelaskan.</span></div></li>
+              <li><i class="ti ti-coffee"></i><div><b data-i18n="uc1_p2">Sarapan, WiFi, early check-in</b><span data-i18n="uc1_p2d">Pertanyaan tamu yang sedang menginap juga terjawab.</span></div></li>
+              <li><i class="ti ti-language"></i><div><b data-i18n="uc1_p3">Bahasa tamu Anda</b><span data-i18n="uc1_p3d">Bahasa Indonesia santai, "kak", sampai bahasa Inggris.</span></div></li>
+            </ul>
+          </div>
+          <div class="viz">
+            <div class="mini">
+              <div class="msg g">Kak, early check-in bisa jam berapa ya?<span class="t">06.14</span></div>
+              <div class="msg b">Early check-in bisa mulai jam 08.00 tanpa biaya tambahan ya Kak, tergantung ketersediaan kamar.<span class="t">06.14</span></div>
+              <div class="msg g">Sarapannya di mana kak?<span class="t">06.15</span></div>
+              <div class="msg b">Sarapan buffet di Lantai 1, jam 06.30–10.00 Kak. Bisa duduk juga di area Janji Jiwa di sebelahnya.<span class="t">06.15</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane" role="tabpanel">
+          <div>
+            <h3 data-i18n="uc2_t">Detail pesanan dikumpulkan, tamu tinggal bilang "iya".</h3>
+            <p class="lede" data-i18n="uc2_d">Bot menanyakan tanggal, tipe kamar, paket, dan jumlah tamu satu per satu, lalu membuat ringkasan yang rapi.</p>
+            <ul class="pts">
+              <li><i class="ti ti-calendar-event"></i><div><b data-i18n="uc2_p1">Paham bahasa sehari-hari</b><span data-i18n="uc2_p1d">"Besok", "2 malam", tanggal dihitung otomatis.</span></div></li>
+              <li><i class="ti ti-list-check"></i><div><b data-i18n="uc2_p2">Ringkasan sebelum dikirim</b><span data-i18n="uc2_p2d">Tamu mengecek ulang, jadi FO menerima data yang benar.</span></div></li>
+              <li><i class="ti ti-table"></i><div><b data-i18n="uc2_p3">Tercatat otomatis</b><span data-i18n="uc2_p3d">Masuk ke Google Sheets atau Airtable. Tanpa salin manual.</span></div></li>
+            </ul>
+          </div>
+          <div class="viz">
+            <div class="mini">
+              <div class="msg g">Deluxe tgl 21 sampai 23 Des, 2 orang kak<span class="t">21.29</span></div>
+              <div class="msg b">Berikut ringkasan reservasi Kakak:<div class="card">Nama: Jonathan<br>Check-in: 21 Des 2026<br>Check-out: 23 Des 2026<br>Kamar: Deluxe · 2 Nights Stay<br>Tamu: 2 orang</div>Apakah sudah benar, Kak?<span class="t">21.29</span></div>
+              <div class="msg g">Iya benar<span class="t">21.30</span></div>
+              <div class="msg b">Terima kasih Kak! Tinggal satu langkah lagi, tap tombol di bawah untuk kirim ke resepsionis.<div class="wa-btn"><i class="ti ti-external-link"></i>Chat Resepsionis</div><span class="t">21.30</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane" role="tabpanel">
+          <div>
+            <h3 data-i18n="uc3_t">Tahu kapan harus memanggil manusia.</h3>
+            <p class="lede" data-i18n="uc3_d">Bot tidak menebak. Pesanan grup, komplain, atau pertanyaan di luar info hotel langsung diarahkan ke WhatsApp staf.</p>
+            <ul class="pts">
+              <li><i class="ti ti-users-group"></i><div><b data-i18n="uc3_p1">Pesanan grup & acara</b><span data-i18n="uc3_p1d">Peluang besar langsung sampai ke tim Anda.</span></div></li>
+              <li><i class="ti ti-shield-check"></i><div><b data-i18n="uc3_p2">Tidak mengarang jawaban</b><span data-i18n="uc3_p2d">Kalau tidak tahu, bot bilang dan mengoper ke staf.</span></div></li>
+              <li><i class="ti ti-mood-smile"></i><div><b data-i18n="uc3_p3">Tanpa menambah kerjaan staf</b><span data-i18n="uc3_p3d">Staf tetap pakai WhatsApp biasa, tidak perlu aplikasi baru.</span></div></li>
+            </ul>
+          </div>
+          <div class="viz">
+            <div class="mini">
+              <div class="msg g">Kak saya mau pesan 10 kamar untuk rombongan kantor bulan depan<span class="t">16.08</span></div>
+              <div class="msg b">Wah, terima kasih Kak! Untuk pesanan grup, saya sambungkan langsung dengan tim kami supaya bisa dibantu harga dan ketersediaannya.<div class="wa-btn"><i class="ti ti-external-link"></i>Chat Resepsionis</div><span class="t">16.08</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane" role="tabpanel">
+          <div>
+            <h3 data-i18n="uc4_t">FO langsung tahu, sebelum terjadi overbooking.</h3>
+            <p class="lede" data-i18n="uc4_d">Setiap reservasi dari bot langsung dikirim ke email front office, lengkap dengan pengingat untuk menutup allotment OTA.</p>
+            <ul class="pts">
+              <li><i class="ti ti-mail-bolt"></i><div><b data-i18n="uc4_p1">Email instan</b><span data-i18n="uc4_p1d">Ke inbox yang memang sudah dicek FO setiap hari.</span></div></li>
+              <li><i class="ti ti-building"></i><div><b data-i18n="uc4_p2">Cocok dengan cara kerja hotel</b><span data-i18n="uc4_p2d">Booking OTA juga datang lewat email, jadi alurnya sama.</span></div></li>
+              <li><i class="ti ti-report-analytics"></i><div><b data-i18n="uc4_p3">Laporan mingguan</b><span data-i18n="uc4_p3d">Apa yang ditanya tamu, jam ramai, dan apa yang perlu diperbaiki.</span></div></li>
+            </ul>
+          </div>
+          <div class="viz">
+            <div class="mail">
+              <div class="mh"><i class="ti ti-mail"></i>Reservasi baru dari WhatsApp</div>
+              <div class="mb">
+                <table>
+                  <tr><td>Nama</td><td>Jonathan</td></tr>
+                  <tr><td>Kamar</td><td>Deluxe · 2 Nights Stay</td></tr>
+                  <tr><td>Tanggal</td><td>21–23 Des 2026</td></tr>
+                  <tr><td>Tamu</td><td>2 orang</td></tr>
+                </table>
+                <div class="warn"><b>Cek ketersediaan</b> dan tutup allotment OTA bila kamar hampir penuh.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:18px;font-size:12.5px;color:var(--ink3)" data-i18n="uc_note">Contoh percakapan di atas berdasarkan alur bot yang berjalan di Avira Hotel; nama tamu adalah contoh.</p>
+    </div>
+  </section>
+
+  <!-- REAL DATA -->
+  <style>
+    #data { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 18%, var(--bg2) 82%, var(--bg) 100%); }
+    .term { margin-top: 56px; border: 1px solid var(--line2); border-radius: 20px; background: rgba(6,8,14,.7); overflow: hidden; box-shadow: 0 60px 120px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(74,108,240,.08); }
+    .term-bar { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink2); flex-wrap: wrap; }
+    .term-bar .dots { display: flex; gap: 6px; } .term-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line2); }
+    .term-bar .live { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; color: var(--green); font-size: 12px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+    .kpi { padding: 26px 24px; border-right: 1px solid var(--line); }
+    .kpi:last-child { border-right: 0; }
+    .kpi .v { font-family: var(--serif); font-size: clamp(40px, 4.6vw, 58px); line-height: 1; white-space: nowrap; }
+    .kpi .v small { font-size: .45em; color: var(--ink2); margin-left: 4px; font-family: var(--sans); }
+    .kpi .l { color: var(--ink2); font-size: 13.5px; margin-top: 10px; }
+    .kpi .d { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--green); background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.25); padding: 2px 8px; border-radius: 99px; }
+    .charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .chart { padding: 26px 24px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .chart:nth-child(2n) { border-right: 0; }
+    .chart.wide { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+    .chart h4 { font-size: 15px; font-weight: 600; }
+    .chart .cs { color: var(--ink3); font-size: 12.5px; margin: 4px 0 22px; }
+    .vbars { display: flex; align-items: flex-end; gap: 10px; height: 190px; }
+    .vb { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+    .vb .n { font-size: 12px; color: var(--ink2); opacity: 0; transition: opacity .5s .6s; }
+    .vb .bar { width: 100%; max-width: 46px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, rgba(163,171,189,.5), rgba(163,171,189,.18)); height: var(--h); transform: scaleY(0); transform-origin: bottom; transition: transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
+    .vb.hi .bar { background: linear-gradient(180deg, var(--gold2), var(--gold)); box-shadow: 0 0 24px -4px rgba(217,180,108,.6); }
+    .vb .x { font-size: 11px; color: var(--ink3); white-space: nowrap; }
+    .in .vb .bar { transform: scaleY(1); } .in .vb .n { opacity: 1; }
+    .hbars { display: grid; gap: 12px; }
+    .hb { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 24px; gap: 12px; align-items: center; font-size: 13.5px; }
+    .hb .track2 { height: 10px; border-radius: 99px; background: var(--panel2); overflow: hidden; }
+    .hb .fill { height: 100%; width: var(--w); border-radius: 99px; background: rgba(163,171,189,.45); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
+    .hb.hi .fill { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+    .hb .k { text-align: right; color: var(--ink2); font-variant-numeric: tabular-nums; }
+    .in .hb .fill { transform: scaleX(1); }
+    .hours { display: flex; align-items: flex-end; gap: 3px; height: 150px; position: relative; }
+    .hr { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; position: relative; }
+    .hr.night::before { content: ""; position: absolute; inset: -8px -1.5px 18px; background: rgba(74,108,240,.1); }
+    .hr .bar { position: relative; width: 100%; border-radius: 3px 3px 1px 1px; background: rgba(163,171,189,.35); height: var(--h); min-height: 2px; transform: scaleY(0); transform-origin: bottom; transition: transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+    .hr.night .bar { background: linear-gradient(180deg, #8ea4ff, var(--blue)); }
+    .hr .x { position: relative; font-size: 10px; color: var(--ink3); }
+    .in .hr .bar { transform: scaleY(1); }
+    .legend { display: flex; gap: 18px; font-size: 12px; color: var(--ink3); margin-top: 14px; flex-wrap: wrap; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .term-foot { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink3); }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi:nth-child(2) { border-right: 0; } .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .charts { grid-template-columns: minmax(0, 1fr); } .chart { border-right: 0; } }
+    @media (max-width: 560px) { .hr .x { display: none; } .hr:nth-child(6n+1) .x { display: block; } .vb .x { font-size: 10px; } .vbars { gap: 5px; } }
+  </style>
+  <section id="data">
+    <div class="wrap">
+      <div class="eyebrow" data-rv data-i18n="data_eye">Data nyata, bukan janji</div>
+      <h2 class="h2" data-rv data-i18n="data_title">Satu minggu bot di <em class="g">Avira Hotel</em> Makassar.</h2>
+      <p class="lede" data-rv data-i18n="data_lede">Angka di bawah diambil langsung dari log percakapan bot WhatsApp Avira Hotel, 30 November sampai 6 Desember 2026. Nama dan nomor tamu tidak ditampilkan.</p>
+
+      <div class="term" data-rv id="term">
+        <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span>avira-hotel · whatsapp-bot · 30 Nov–6 Des 2026</span><span class="live"><span class="live-dot"></span><span data-i18n="term_live">Berjalan sejak Nov 2026</span></span></div>
+        <div class="kpis">
+          <div class="kpi"><div class="v"><span data-count="80">0</span></div><div class="l" data-i18n="k1">pesan tamu dalam 7 hari, dari 15 kontak</div><span class="d" data-i18n="k1d">4× minggu sebelumnya</span></div>
+          <div class="kpi"><div class="v"><span data-count="8.9" data-dec="1">0</span><small data-i18n="u_sec">detik</small></div><div class="l" data-i18n="k2">rata-rata waktu balas, siang maupun malam</div></div>
+          <div class="kpi"><div class="v"><span data-count="100">0</span><small>%</small></div><div class="l" data-i18n="k3">pesan dibalas · 0 error dari 319 proses</div></div>
+          <div class="kpi"><div class="v"><span data-count="7">0</span><small>/ 7</small></div><div class="l" data-i18n="k4">hari ada tamu yang chat, termasuk akhir pekan</div></div>
+        </div>
+        <div class="charts">
+          <div class="chart">
+            <h4 data-i18n="c1_t">Jumat paling ramai: 25 pesan</h4>
+            <p class="cs" data-i18n="c1_s">Pesan tamu per hari</p>
+            <div class="vbars" id="days"></div>
+          </div>
+          <div class="chart">
+            <h4 data-i18n="c2_t">Harga kamar paling sering ditanya</h4>
+            <p class="cs" data-i18n="c2_s">Jumlah kontak per topik, dari 15 kontak (1 kontak bisa lebih dari 1 topik)</p>
+            <div class="hbars" id="topics"></div>
+          </div>
+          <div class="chart wide">
+            <h4 data-i18n="c3_t">Tamu chat dari jam 4 pagi sampai hampir tengah malam</h4>
+            <p class="cs" data-i18n="c3_s">Pesan tamu per jam (WITA). Puncak jam 16.00; 8 pesan masuk saat staf biasanya sudah tidak memegang HP.</p>
+            <div class="hours" id="hours"></div>
+            <div class="legend"><span><i style="background:var(--blue)"></i><span data-i18n="lg_1">22.00–06.00 (luar jam kerja)</span></span><span><i style="background:rgba(163,171,189,.5)"></i><span data-i18n="lg_2">jam kerja</span></span></div>
+          </div>
+        </div>
+        <div class="term-foot" data-i18n="term_foot">Sumber: log chat WhatsApp di n8n, 80 pesan tamu (pesan tes tidak dihitung). Topik dikelompokkan dari isi percakapan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <style>
+    .cs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+    .cs-video { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); background: #000; max-width: 380px; margin: 0 auto; box-shadow: 0 50px 100px -30px rgba(0,0,0,.9), 0 0 80px -20px rgba(217,180,108,.25); }
+    .cs-video video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+    .steps { list-style: none; margin-top: 30px; border-left: 1px solid var(--line2); }
+    .steps li { position: relative; padding: 0 0 22px 26px; }
+    .steps li::before { content: ""; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+    .steps b { display: block; font-weight: 600; }
+    .steps span { color: var(--ink2); font-size: 14.5px; }
+    .yt-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: var(--bg2); }
+    .video img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: opacity .3s, transform .6s var(--ease); }
+    .video:hover img { opacity: 1; transform: scale(1.03); }
+    .video .play { position: absolute; inset: 0; display: grid; place-items: center; }
+    .video .play span { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; display: grid; place-items: center; font-size: 20px; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vlabel { font-size: 12.5px; color: var(--ink2); margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+    @media (max-width: 900px) { .cs-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <section id="case-study" class="divider">
+    <div class="wrap cs-grid">
+      <div>
+        <div class="eyebrow" data-rv data-i18n="cs_eye">Studi kasus</div>
+        <h2 class="h2" data-rv data-i18n="cs_title">Dari pertanyaan sampai <em class="g">konfirmasi</em>, dalam satu chat.</h2>
+        <p class="lede" data-rv data-i18n="cs_lede">Avira Hotel Makassar memakai dua AI chatbot: satu di WhatsApp, satu di website. Tonton alur lengkapnya dalam 81 detik.</p>
+        <ul class="steps" data-rv>
+          <li><b data-i18n="st1">Tamu bertanya</b><span data-i18n="st1d">AI menjawab harga, sarapan, dan cara bayar sesuai info hotel.</span></li>
+          <li><b data-i18n="st2">AI membantu proses booking</b><span data-i18n="st2d">Tanggal, tipe kamar, paket, dan jumlah tamu dirangkum otomatis.</span></li>
+          <li><b data-i18n="st3">Diteruskan ke resepsionis</b><span data-i18n="st3d">Tamu cukup tekan satu tombol untuk mengirim pesanan.</span></li>
+          <li><b data-i18n="st4">Semua tercatat</b><span data-i18n="st4d">Email ke FO dan baris baru di spreadsheet. Staf tinggal konfirmasi.</span></li>
+        </ul>
+        <div class="yt-row" data-rv>
+          <div>
+            <button type="button" class="video" data-yt="sKYv25lRIzY" aria-label="Putar demo chatbot WhatsApp Avira Hotel"><img src="https://i.ytimg.com/vi/sKYv25lRIzY/hqdefault.jpg" alt="" loading="lazy" /><span class="play"><span><i class="ti ti-player-play-filled"></i></span></span></button>
+            <div class="vlabel"><i class="ti ti-brand-whatsapp"></i><span data-i18n="v1">Chatbot WhatsApp → Sheets + email</span></div>
+          </div>
+          <div>
+            <button type="button" class="video" data-yt="1y04vEt2dLo" aria-label="Putar demo chatbot website Avira Hotel"><img src="https://i.ytimg.com/vi/1y04vEt2dLo/hqdefault.jpg" alt="" loading="lazy" /><span class="play"><span><i class="ti ti-player-play-filled"></i></span></span></button>
+            <div class="vlabel"><i class="ti ti-world"></i><span data-i18n="v2">Chatbot website → Airtable + email</span></div>
+          </div>
+        </div>
+      </div>
+      <div data-rv>
+        <div class="cs-video"><video src="avira-demo.mp4" poster="avira-demo-poster.jpg" controls playsinline preload="none" aria-label="Demo lengkap: chat tamu Avira Hotel sampai konfirmasi resepsionis"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <style>
+    .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+    .wcard { position: relative; padding: 28px 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; transition: transform .5s var(--ease), border-color .4s; }
+    .wcard::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(217,180,108,.12), transparent 40%); opacity: 0; transition: opacity .4s; }
+    .wcard:hover { transform: translateY(-4px); border-color: var(--line2); }
+    .wcard:hover::before { opacity: 1; }
+    .wcard i { font-size: 26px; color: var(--gold); }
+    .wcard h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 20px 0 10px; }
+    .wcard p { color: var(--ink2); font-size: 14.5px; position: relative; }
+    @media (max-width: 980px) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .why { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <section class="divider">
+    <div class="wrap">
+      <div class="eyebrow" data-rv data-i18n="why_eye">Kenapa Lokmana AI</div>
+      <h2 class="h2" data-rv data-i18n="why_title">Dibuat oleh orang <em class="g">hotel</em>, untuk hotel.</h2>
+      <div class="why">
+        <div class="wcard" data-rv><i class="ti ti-building-community"></i><h3 data-i18n="w1_t">Paham operasional hotel</h3><p data-i18n="w1_d">Dibangun oleh mahasiswa Hotel Management di BMIHMS yang bekerja di hotel internasional di Sydney, dari keluarga Makassar yang menjalankan hotel sendiri.</p></div>
+        <div class="wcard" data-rv style="--d:80ms"><i class="ti ti-calendar-repeat"></i><h3 data-i18n="w2_t">Tanpa kontrak panjang</h3><p data-i18n="w2_d">Bayar bulanan dan berhenti kapan saja. Tidak ada komitmen 6 bulan di muka.</p></div>
+        <div class="wcard" data-rv style="--d:160ms"><i class="ti ti-shield-check"></i><h3 data-i18n="w3_t">Garansi uang kembali 2 bulan</h3><p data-i18n="w3_d">Tidak puas dalam 2 bulan pertama? Uang Anda kembali penuh.</p></div>
+        <div class="wcard" data-rv style="--d:240ms"><i class="ti ti-brand-whatsapp"></i><h3 data-i18n="w4_t">Langsung dengan pembuatnya</h3><p data-i18n="w4_d">Support langsung dari orang yang membangun sistem Anda, lewat WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <style>
+    #harga { overflow: hidden; }
+    #harga .glow { position: absolute; width: 900px; height: 600px; left: 50%; top: 40%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(74,108,240,.22), transparent); pointer-events: none; }
+    .plans { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; margin-top: 56px; align-items: stretch; }
+    .plan { position: relative; border-radius: 22px; padding: clamp(26px, 3.4vw, 40px); border: 1px solid var(--line2); background: rgba(11,15,26,.8); display: flex; flex-direction: column; }
+    .plan.feat { border: 1px solid transparent; background: linear-gradient(var(--bg2), var(--bg2)) padding-box, linear-gradient(140deg, var(--gold2), rgba(217,180,108,.15) 40%, rgba(74,108,240,.6)) border-box; box-shadow: 0 50px 120px -40px rgba(217,180,108,.25); }
+    .tag { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 99px; background: rgba(217,180,108,.12); color: var(--gold2); border: 1px solid rgba(217,180,108,.3); }
+    .tag.new { background: rgba(74,222,128,.08); color: var(--green); border-color: rgba(74,222,128,.25); }
+    .plan h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin-top: 18px; line-height: 1.1; }
+    .plan .ps { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
+    .price { margin: 28px 0 6px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .price .amt { font-family: var(--serif); font-size: clamp(52px, 6vw, 72px); line-height: 1; white-space: nowrap; }
+    .price s { color: var(--ink3); font-size: 18px; white-space: nowrap; }
+    .per { color: var(--ink2); font-size: 14px; }
+    .intro { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--gold2); }
+    .feats { list-style: none; margin: 28px 0 32px; display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+    .feats li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 14.5px; color: var(--ink); }
+    .feats i { color: var(--gold); font-size: 18px; margin-top: 1px; }
+    .feats li.muted { color: var(--ink2); } .feats li.muted i { color: var(--ink3); }
+    .plan .btn { margin-top: auto; justify-content: center; }
+    .guar { position: relative; margin-top: 20px; display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(74,222,128,.22); background: rgba(74,222,128,.05); color: #c9f3d8; font-size: 14.5px; }
+    .guar i { font-size: 24px; color: var(--green); flex-shrink: 0; }
+    @media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <section id="harga" class="divider">
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="eyebrow" data-rv data-i18n="pr_eye">Harga</div>
+      <h2 class="h2" data-rv data-i18n="pr_title">Harga jelas. <em class="g">Tanpa</em> kontrak 6 bulan.</h2>
+      <div class="plans">
+        <div class="plan feat" data-rv>
+          <span class="tag" data-i18n="pl1_tag">Garansi uang kembali 2 bulan</span>
+          <h3 data-i18n="pl1_t">AI Chatbot Hotel</h3>
+          <p class="ps" data-i18n="pl1_s">WhatsApp + website, siap jalan</p>
+          <div class="price"><span class="amt" data-i18n="pl1_p">Rp 1,5 jt</span><s data-i18n="pl1_was">Rp 2 jt</s></div>
+          <div class="per" data-i18n="pl1_per">per bulan per hotel · tanpa biaya setup</div>
+          <div class="intro"><i class="ti ti-sparkles"></i><span data-i18n="pl1_intro">Harga perkenalan untuk 5 hotel pertama · normal Rp 2 juta</span></div>
+          <ul class="feats">
+            <li><i class="ti ti-check"></i><span data-i18n="pf1">AI chatbot WhatsApp dengan nomor khusus untuk hotel Anda</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pf2">AI chatbot di website hotel</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pf3">Reservasi otomatis tercatat di Google Sheets</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pf4">Notifikasi email instan ke front office</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pf5">Tamu dialihkan ke staf saat diperlukan</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pf6">Update harga kamar &amp; promo kapan saja, tanpa biaya tambahan</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pf7">Laporan mingguan &amp; support lewat WhatsApp</span></li>
+            <li class="muted"><i class="ti ti-plus"></i><span data-i18n="pf8">Cabang tambahan: Rp 1 juta/bulan per cabang</span></li>
+          </ul>
+          <a href="https://wa.me/628114447990" data-wa class="btn btn-gold" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="cta_demo">Minta demo gratis</span></a>
+        </div>
+        <div class="plan" data-rv style="--d:120ms">
+          <span class="tag new" data-i18n="pl2_tag">Baru</span>
+          <h3>Lokmana Direct</h3>
+          <p class="ps" data-i18n="pl2_s">Website hotel + booking engine</p>
+          <div class="price"><span class="amt" data-i18n="pl2_p">Rp 3,5 jt</span></div>
+          <div class="per" data-i18n="pl2_per">mulai, sekali bayar · + Rp 250rb/bulan domain, hosting &amp; update</div>
+          <ul class="feats">
+            <li><i class="ti ti-check"></i><span data-i18n="pd1">Website hotel yang cepat dan nyaman di HP</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pd2">Booking engine agar tamu bisa pesan langsung ke hotel</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pd3">Kurangi ketergantungan pada OTA dan komisinya</span></li>
+            <li><i class="ti ti-check"></i><span data-i18n="pd4">Bisa digabung dengan chatbot Lokmana AI</span></li>
+            <li class="muted"><i class="ti ti-info-circle"></i><span data-i18n="pd5">Langganan booking engine dibayar langsung ke provider</span></li>
+          </ul>
+          <a href="https://wa.me/628114447990" data-wa class="btn btn-line" target="_blank" rel="noopener"><span data-i18n="pl2_cta">Tanya Lokmana Direct</span><i class="ti ti-arrow-up-right"></i></a>
+        </div>
+      </div>
+      <div class="guar" data-rv><i class="ti ti-shield-check"></i><span data-i18n="guar">Bayar bulanan, tanpa kontrak jangka panjang. Kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.</span></div>
+    </div>
+  </section>
+
+  <!-- OTHER DEMOS -->
+  <style>
+    .demos { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-top: 40px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+    .demo { flex: 0 0 300px; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
+    .demo h4 { font-size: 16px; font-weight: 600; }
+    .demo .loc { font-size: 12.5px; color: var(--ink3); display: flex; gap: 4px; align-items: center; }
+    .demo p { font-size: 13.5px; color: var(--ink2); }
+    .demo .ph { aspect-ratio: 16 / 9; border-radius: 12px; border: 1px dashed var(--line2); display: grid; place-items: center; color: var(--ink3); font-size: 34px; background: radial-gradient(circle at 70% 20%, rgba(74,108,240,.2), transparent 60%); }
+    .pill { align-self: flex-start; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: rgba(74,108,240,.14); color: #a9b9ff; }
+    .scroll-hint { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+    .arrows { display: flex; gap: 8px; }
+    .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; font-size: 18px; }
+    .arrows button:hover { background: var(--panel2); }
+  </style>
+  <section class="divider">
+    <div class="wrap">
+      <div class="scroll-hint">
+        <div>
+          <div class="eyebrow" data-rv data-i18n="dm_eye">Demo lainnya</div>
+          <h2 class="h2" data-rv style="font-size:clamp(32px,4vw,46px)" data-i18n="dm_title">Juga pernah dibuat untuk bisnis lain.</h2>
+        </div>
+        <div class="arrows"><button type="button" aria-label="Sebelumnya" data-dir="-1"><i class="ti ti-arrow-left"></i></button><button type="button" aria-label="Berikutnya" data-dir="1"><i class="ti ti-arrow-right"></i></button></div>
+      </div>
+      <div class="demos" id="demos" tabindex="0">
+        <div class="demo"><span class="pill">Demo</span><div class="ph"><i class="ti ti-building-skyscraper"></i></div><h4>Grand Citihub Hotel Panakkukang</h4><div class="loc"><i class="ti ti-map-pin"></i>Makassar</div><p data-i18n="d_cit">Demo AI chatbot untuk hotel bisnis: kamar, fasilitas, dan reservasi.</p></div>
+        <div class="demo"><span class="pill">Demo</span><button type="button" class="video" data-yt="8MtiRrZDm00" aria-label="Putar demo Collins Barbershop"><img src="https://i.ytimg.com/vi/8MtiRrZDm00/hqdefault.jpg" alt="" loading="lazy" /><span class="play"><span><i class="ti ti-player-play-filled"></i></span></span></button><h4>Collins Barbershop</h4><div class="loc"><i class="ti ti-map-pin"></i><span data-i18n="loc_col">Makassar · 2 cabang</span></div><p data-i18n="d_col">Booking potong rambut per cabang, stylist, tanggal, dan jam, tersimpan di Google Sheets.</p></div>
+        <div class="demo"><span class="pill">Demo</span><button type="button" class="video" data-yt="u0s0157a81g" aria-label="Putar demo Emerge Martial Arts"><img src="https://i.ytimg.com/vi/u0s0157a81g/hqdefault.jpg" alt="" loading="lazy" /><span class="play"><span><i class="ti ti-player-play-filled"></i></span></span></button><h4>Emerge Martial Arts</h4><div class="loc"><i class="ti ti-map-pin"></i>Mascot, Sydney</div><p data-i18n="d_em">Jadwal kelas BJJ, Boxing, MMA, dan pendaftaran kelas trial.</p></div>
+        <div class="demo"><span class="pill">Demo</span><button type="button" class="video" data-yt="pHmBTuinM2k" aria-label="Putar demo Kim Sun Young Salon"><img src="https://i.ytimg.com/vi/pHmBTuinM2k/hqdefault.jpg" alt="" loading="lazy" /><span class="play"><span><i class="ti ti-player-play-filled"></i></span></span></button><h4>Kim Sun Young Salon</h4><div class="loc"><i class="ti ti-map-pin"></i><span data-i18n="loc_ksy">Sydney · 4 lokasi</span></div><p data-i18n="d_ksy">Menjelaskan layanan dan harga, serta menerima permintaan appointment.</p></div>
+        <div class="demo"><span class="pill">Demo</span><div class="ph"><i class="ti ti-dental"></i></div><h4>Kita Dental</h4><div class="loc"><i class="ti ti-map-pin"></i>Mascot, Sydney</div><p data-i18n="d_kita">Chatbot website klinik gigi untuk pertanyaan pasien dan jadwal appointment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <style>
+    .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-of-type { border-top: 1px solid var(--line); }
+    summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; gap: 20px; font-size: 17px; font-weight: 500; min-height: 44px; }
+    summary::-webkit-details-marker { display: none; }
+    summary i { color: var(--gold); transition: transform .4s var(--ease); font-size: 20px; flex-shrink: 0; }
+    details[open] summary i { transform: rotate(45deg); }
+    details p { color: var(--ink2); padding: 0 40px 24px 0; font-size: 15px; animation: up .5s var(--ease) both; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+  </style>
+  <section id="faq" class="divider">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="eyebrow" data-rv>FAQ</div>
+        <h2 class="h2" data-rv data-i18n="faq_title">Pertanyaan yang sering <em class="g">ditanyakan</em> owner hotel.</h2>
+      </div>
+      <div data-rv>
+        <details><summary><span data-i18n="q1">Apakah staf saya harus belajar aplikasi baru?</span><i class="ti ti-plus"></i></summary><p data-i18n="a1">Tidak. Reservasi masuk ke email dan Google Sheets yang sudah biasa dipakai. Kalau tamu perlu dibantu manusia, bot mengarahkan mereka ke WhatsApp staf seperti biasa.</p></details>
+        <details><summary><span data-i18n="q2">Bagaimana kalau bot tidak tahu jawabannya?</span><i class="ti ti-plus"></i></summary><p data-i18n="a2">Bot tidak menebak. Pertanyaan di luar info hotel langsung dioper ke staf, lalu infonya kami tambahkan ke bot supaya berikutnya bisa dijawab sendiri.</p></details>
+        <details><summary><span data-i18n="q3">Nomor WhatsApp mana yang dipakai?</span><i class="ti ti-plus"></i></summary><p data-i18n="a3">Nomor baru khusus untuk bot, terdaftar resmi di WhatsApp Business API. Nomor staf yang lama tetap jalan sebagai cadangan.</p></details>
+        <details><summary><span data-i18n="q4">Harga kamar kami sering berubah. Bagaimana?</span><i class="ti ti-plus"></i></summary><p data-i18n="a4">Kirim harga atau promo baru lewat WhatsApp, kami update di bot tanpa biaya tambahan.</p></details>
+        <details><summary><span data-i18n="q5">Apakah ada kontrak?</span><i class="ti ti-plus"></i></summary><p data-i18n="a5">Tidak ada kontrak jangka panjang. Bayar bulanan, berhenti kapan saja, dan kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <style>
+    .cta { text-align: center; overflow: hidden; }
+    .cta .ring { position: absolute; left: 50%; top: 55%; width: 760px; height: 760px; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(from 0deg, transparent, rgba(217,180,108,.35), transparent 30%, rgba(74,108,240,.4), transparent 60%); filter: blur(60px); opacity: .5; animation: spin 18s linear infinite; pointer-events: none; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .cta .h2 { font-size: clamp(42px, 6vw, 76px); max-width: 16ch; margin: 0 auto; position: relative; }
+    .cta p { position: relative; color: var(--ink2); max-width: 54ch; margin: 22px auto 36px; font-size: 17px; }
+    .cta .btn { position: relative; }
+    .cta small { position: relative; display: block; margin-top: 16px; color: var(--ink3); font-size: 13px; }
+  </style>
+  <section class="cta divider">
+    <div class="ring"></div>
+    <div class="wrap">
+      <h2 class="h2" data-rv data-i18n="cta_title">Siap meringankan kerja <em class="g">front office</em>?</h2>
+      <p data-rv data-i18n="cta_text">Chat langsung dengan saya di WhatsApp. Saya balas dalam 24 jam dan bisa buatkan demo chatbot gratis memakai data hotel Anda sendiri.</p>
+      <a href="https://wa.me/628114447990" data-wa class="btn btn-gold" target="_blank" rel="noopener" data-rv><i class="ti ti-brand-whatsapp"></i><span data-i18n="cta_demo">Minta demo gratis</span></a>
+      <small data-i18n="cta_note">Tanpa komitmen. Lihat demonya dulu, baru putuskan.</small>
+    </div>
+  </section>
+
   <!-- FOOTER -->
+  <style>
+    footer { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 13.5px; color: var(--ink3); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+    footer a:hover { color: var(--ink); }
+  </style>
   <footer>
-    <div class="container">
-      <p>Lokmana AI &nbsp;·&nbsp;
+    <div class="wrap">
+      <a href="#" class="brand"><img src="logo.png" alt="" width="26" height="26" /><span>Lokmana AI</span></a>
+      <div class="links">
         <a href="mailto:lokmana.agency@gmail.com">lokmana.agency@gmail.com</a>
-        &nbsp;·&nbsp; <a href="https://wa.me/628114447990" data-wa target="_blank" rel="noopener">WhatsApp +62 811-4447-990</a>
-        &nbsp;·&nbsp; <a href="https://instagram.com/lokmana.ai" target="_blank" rel="noopener">@lokmana.ai</a>
-        &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a>
-      </p>
+        <a href="https://wa.me/628114447990" data-wa target="_blank" rel="noopener">WhatsApp +62 811-4447-990</a>
+        <a href="https://instagram.com/lokmana.ai" target="_blank" rel="noopener">@lokmana.ai</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
     </div>
   </footer>
 
   <script>
+  {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ---------- YouTube: click to play ----------
+    // ---------- Charts data (Avira Hotel, 30 Nov–6 Des 2026) ----------
+    var DAYS = [['Sen','Mon',13],['Sel','Tue',1],['Rab','Wed',5],['Kam','Thu',16],['Jum','Fri',25],['Sab','Sat',16],['Min','Sun',4]];
+    var TOPICS = [
+      ['Harga & tipe kamar','Room rates & types',8],
+      ['Cek tanggal / ketersediaan','Dates / availability',6],
+      ['Early check-in / jam datang','Early check-in / arrival',3],
+      ['Fasilitas (WiFi, extra bed, foto)','Facilities (WiFi, extra bed, photos)',3],
+      ['Lainnya (ultah, sewa per jam)','Other (birthday, hourly)',3],
+      ['Pesanan grup / agen travel','Group / travel agent',2]
+    ];
+    var HOURS = [0,0,0,0,2,0,11,3,0,0,9,6,7,1,0,0,15,7,4,6,0,3,2,4];
+    var lang = 'id';
+
+    function renderCharts() {
+      var dp = Math.max.apply(null, DAYS.map(function (d) { return d[2]; }));
+      document.getElementById('days').innerHTML = DAYS.map(function (d, i) {
+        return '<div class="vb' + (d[2] === dp ? ' hi' : '') + '"><span class="n">' + d[2] + '</span><div class="bar" style="--h:' + (d[2] / dp * 100) + '%;--d:' + (i * 70) + 'ms"></div><span class="x">' + (lang === 'id' ? d[0] : d[1]) + ' ' + (i === 0 ? '30' : i) + '</span></div>';
+      }).join('');
+      var tp = TOPICS[0][2];
+      document.getElementById('topics').innerHTML = TOPICS.map(function (t, i) {
+        return '<div class="hb' + (i === 0 ? ' hi' : '') + '"><span>' + (lang === 'id' ? t[0] : t[1]) + '</span><div class="track2"><div class="fill" style="--w:' + (t[2] / tp * 100) + '%;--d:' + (i * 90) + 'ms"></div></div><span class="k">' + t[2] + '</span></div>';
+      }).join('');
+      var hp = Math.max.apply(null, HOURS);
+      document.getElementById('hours').innerHTML = HOURS.map(function (v, h) {
+        var night = h >= 22 || h < 6;
+        return '<div class="hr' + (night ? ' night' : '') + '" title="' + String(h).padStart(2, '0') + '.00: ' + v + '"><div class="bar" style="--h:' + (v / hp * 100) + '%;--d:' + (h * 30) + 'ms"></div><span class="x">' + String(h).padStart(2, '0') + '</span></div>';
+      }).join('');
+    }
+
+    // ---------- Hero chat animation ----------
+    var chat = document.getElementById('chat');
+    var floats = [document.getElementById('f1'), document.getElementById('f2'), document.getElementById('f3')];
+    var SCRIPT = [
+      { w: 'g', t: '21.27', h: 'Malam kak, harga kamarnya berapa ya?' },
+      { w: 'b', t: '21.27', h: 'Malam Kak! Harga kamar Avira Hotel per malam, sudah termasuk pajak &amp; service:<ul><li>Superior Rp350.000</li><li>Deluxe Rp385.000</li><li>Suite Rp420.000</li></ul>Semua termasuk breakfast untuk 2 orang.', f: 0 },
+      { w: 'g', t: '21.28', h: 'Deluxe tgl 21–23 Des, 2 orang bisa kak?' },
+      { w: 'b', t: '21.28', h: 'Bisa Kak. Ini ringkasannya:<div class="card">Deluxe · 2 Nights Stay<br>21–23 Des 2026 · 2 tamu</div>Sudah benar, Kak?' },
+      { w: 'g', t: '21.29', h: 'Iya benar' },
+      { w: 'b', t: '21.29', h: 'Terima kasih Kak! Tap tombol di bawah untuk kirim ke resepsionis.<div class="wa-btn">Chat Resepsionis</div>', f: 1 }
+    ];
+    var timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function add(node) { chat.appendChild(node); while (chat.scrollHeight > chat.clientHeight + 4 && chat.children.length > 2) chat.removeChild(chat.firstChild); }
+    function bubble(m) { var d = document.createElement('div'); d.className = 'msg ' + m.w; d.innerHTML = m.h + '<span class="t">' + m.t + '</span>'; return d; }
+    function play() {
+      chat.innerHTML = ''; floats.forEach(function (f) { f.classList.remove('on'); });
+      var t = 500;
+      SCRIPT.forEach(function (m) {
+        if (m.w === 'b') {
+          var ty; later(function () { ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<span></span><span></span><span></span>'; add(ty); }, t);
+          t += 1500;
+          later(function () { if (ty && ty.parentNode) ty.remove(); add(bubble(m)); if (m.f !== undefined) floats[m.f].classList.add('on'); if (m.f === 1) later(function () { floats[2].classList.add('on'); }, 900); }, t);
+          t += 1700;
+        } else {
+          later(function () { add(bubble(m)); }, t);
+          t += 1300;
+        }
+      });
+      later(play, t + 5000);
+    }
+    if (reduce) { SCRIPT.slice(-4).forEach(function (m) { add(bubble(m)); }); floats.forEach(function (f) { f.classList.add('on'); }); } else { play(); }
+
+    // ---------- Tabs ----------
+    var tabs = document.querySelectorAll('.tab'), panes = document.querySelectorAll('.pane');
+    tabs.forEach(function (tb, i) {
+      tb.addEventListener('click', function () {
+        tabs.forEach(function (x, j) { x.classList.toggle('active', i === j); x.setAttribute('aria-selected', i === j); });
+        panes.forEach(function (p, j) { p.classList.toggle('active', i === j); });
+      });
+    });
+
+    // ---------- Demo scroller ----------
+    var demos = document.getElementById('demos');
+    document.querySelectorAll('.arrows button').forEach(function (b) {
+      b.addEventListener('click', function () { demos.scrollBy({ left: Number(b.dataset.dir) * 316, behavior: 'smooth' }); });
+    });
+    demos.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') demos.scrollBy({ left: 316, behavior: 'smooth' }); if (e.key === 'ArrowLeft') demos.scrollBy({ left: -316, behavior: 'smooth' }); });
+
+    // ---------- YouTube click to play ----------
     document.querySelectorAll('.video[data-yt]').forEach(function (el) {
       el.addEventListener('click', function () {
-        var id = el.getAttribute('data-yt');
         var iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-        iframe.title = el.getAttribute('aria-label') || 'Demo video';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + el.getAttribute('data-yt') + '?autoplay=1&rel=0';
+        iframe.title = el.getAttribute('aria-label') || 'Demo';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
         iframe.allowFullscreen = true;
-        el.innerHTML = '';
-        el.appendChild(iframe);
-        el.style.cursor = 'default';
+        el.innerHTML = ''; el.appendChild(iframe);
       }, { once: true });
     });
 
-    // ---------- Language toggle (EN / ID) ----------
-    var WA_NUMBER = '628114447990';
-    var WA_TEXT = {
-      en: "Hi Lokmana AI, I'd like a free demo of the AI chatbot for my hotel.",
-      id: 'Halo Lokmana AI, saya mau demo gratis AI chatbot untuk hotel saya.'
-    };
-
-    var ID = {
-      nav_cta: 'Mulai ↗',
-      hero_badge: 'Otomasi AI untuk hotel',
-      hero_title: 'Front office lebih ringan.<br>Biar <em>AI jawab</em> tamu 24/7.',
-      hero_lead: 'AI chatbot di WhatsApp dan website hotel yang menjawab pertanyaan tamu, menerima reservasi, dan langsung memberi tahu front office — dibuat khusus untuk hotel di Indonesia.',
-      cta_btn: 'Minta demo gratis ↗',
-      hero_example: 'Lihat contoh nyata',
-      problem_label: 'Masalahnya',
-      problem_1: 'Front office menjawab pertanyaan yang sama setiap hari — harga, jam check-in, sarapan, parkir — sambil melayani tamu di lobi',
-      problem_2: 'Chat yang masuk malam hari atau saat lobi ramai lama dibalas — tamu akhirnya booking lewat OTA',
-      problem_3: 'Setiap booking lewat OTA dipotong komisi — padahal tamunya bisa booking langsung ke hotel',
-      problem_4: 'Reservasi dari WhatsApp dicatat manual — rawan salah harga dan overbooking',
-      cap_label: 'Yang bisa dikerjakan Lokmana AI',
-      pill_live: 'Aktif',
-      pill_soon: 'Segera hadir',
-      cap1_t: 'AI chatbot WhatsApp',
-      cap1_d: 'Menjawab pertanyaan tamu 24/7 dan menerima reservasi langsung di chat.',
-      cap2_t: 'AI chatbot website',
-      cap2_d: 'Menjawab FAQ di website hotel dan mengarahkan tamu yang siap booking langsung ke tim Anda.',
-      cap3_t: 'Reservasi tercatat otomatis',
-      cap3_d: 'Setiap reservasi otomatis masuk ke Google Sheets atau Airtable. Tanpa input data manual.',
-      cap4_t: 'Notifikasi email instan',
-      cap4_d: 'Front office langsung dapat email begitu ada reservasi, sehingga bisa menutup allotment OTA sebelum overbooking.',
-      cap6_t: 'Alihkan ke staf',
-      cap6_d: 'Kalau pertanyaan perlu dijawab manusia, bot mengarahkan tamu ke WhatsApp staf Anda — tanpa menambah kerjaan tim.',
-      cap5_t: 'Integrasi PMS',
-      cap5_d: 'Ketersediaan kamar real-time dari PMS hotel, jadi chatbot selalu menawarkan kamar yang benar-benar tersedia.',
-      how_label: 'Cara kerjanya',
-      flow_1: 'Tamu chat lewat WhatsApp atau website',
-      flow_2: 'AI menjawab &amp; menerima booking',
-      flow_3: 'Tersimpan di Google Sheets',
-      flow_4: 'Front office dapat notifikasi email',
-      tools_note: 'Dibangun dengan n8n · WhatsApp Business API resmi · Botpress · Google Sheets · Airtable',
-      why_label: 'Kenapa Lokmana AI',
-      why1_t: 'Paham operasional hotel',
-      why1_d: 'Dibangun oleh mahasiswa Hotel Management di BMIHMS yang bekerja di hotel internasional di Sydney, dari keluarga Makassar yang menjalankan hotel sendiri.',
-      why2_t: 'Tanpa kontrak panjang',
-      why2_d: 'Bayar bulanan, berhenti kapan saja — tidak ada komitmen 6 bulan di muka.',
-      why3_t: 'Garansi uang kembali 2 bulan',
-      why3_d: 'Tidak puas dalam 2 bulan pertama? Uang Anda kembali penuh.',
-      why4_t: 'Langsung dengan pembuatnya',
-      why4_d: 'Support langsung dari orang yang membangun sistem Anda, lewat WhatsApp.',
-      pkg_label: 'Harga',
-      pkg1_badge: 'Garansi 2 bulan',
-      pkg1_t: 'AI Chatbot Hotel',
-      pkg1_sub: 'WhatsApp + website, siap jalan',
-      pkg1_price: 'Rp 1,5 juta',
-      pkg1_m: 'per bulan per hotel · tanpa biaya setup',
-      pkg1_intro: 'Harga perkenalan untuk 5 hotel pertama · normal <s>Rp 2 juta</s>',
-      p1_f1: 'AI chatbot WhatsApp dengan nomor khusus untuk hotel Anda',
-      p1_f2: 'AI chatbot di website hotel',
-      p1_f3: 'Reservasi otomatis tercatat di Google Sheets',
-      p1_f4: 'Notifikasi email instan ke front office',
-      p1_f5: 'Tamu dialihkan ke staf saat diperlukan',
-      p1_f6: 'Update harga kamar &amp; promo kapan saja, tanpa biaya tambahan',
-      p1_f7: 'Maintenance &amp; support lewat WhatsApp',
-      pkg2_badge: 'Baru',
-      pkg2_sub: 'Website hotel + booking engine',
-      pkg2_price: 'Mulai Rp 7,5 juta',
-      pkg2_m: 'sekali bayar · + Rp 500rb/bulan hosting &amp; maintenance',
-      p2_f1: 'Website hotel yang cepat dan nyaman di HP',
-      p2_f2: 'Booking engine agar tamu bisa pesan langsung ke hotel',
-      p2_f3: 'Kurangi ketergantungan pada OTA dan komisinya',
-      p2_f4: 'Bisa digabung dengan chatbot Lokmana AI',
-      p2_f5: 'Biaya langganan booking engine dibayar langsung ke provider',
-      guarantee: 'Bayar bulanan, tanpa kontrak jangka panjang. Kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.',
-      pricing_note: 'Cabang tambahan: Rp 1 juta/bulan per cabang.',
-      cs_label: 'Studi kasus',
-      cs_live: 'Aktif &amp; berjalan',
-      avira_desc: 'Dua AI chatbot untuk satu hotel. Di WhatsApp, bot menjawab pertanyaan tamu dan menerima reservasi kamar langsung di chat — tipe kamar, paket, tanggal check-in dan check-out — lalu menyimpan setiap booking ke Google Sheets. Di website, chatbot kedua menangani pertanyaan tamu dan mencatatnya di Airtable. Dari mana pun asalnya, front office langsung dapat notifikasi email, sehingga bisa menutup allotment OTA sebelum terjadi overbooking.',
-      st_avail: 'Selalu siap',
-      st_resp: 'Waktu respons',
-      st_capture: 'Booking tercatat',
-      st_instant: 'Instan',
-      st_fo: 'Notifikasi email ke FO',
-      v_avira_full: 'Demo lengkap (81 detik): chat asli tamu — dari bertanya, booking, sampai dikonfirmasi resepsionis',
-      v_avira_wa: 'Chatbot WhatsApp → Google Sheets + email',
-      v_avira_web: 'Chatbot website → Airtable + email',
-      demo_label: 'Demo hotel',
-      demo_other_label: 'Juga pernah dibuat untuk bisnis lain',
-      pill_demo: 'Demo',
-      loc_collins: 'Makassar · 2 cabang',
-      loc_ksy: 'Sydney · 4 lokasi',
-      d_collins: 'Chatbot WhatsApp untuk reservasi potong rambut per cabang, stylist, tanggal, dan jam, dengan setiap booking tersimpan di Google Sheets.',
-      d_emerge: 'Info jadwal kelas BJJ, Boxing, MMA, dan lainnya, plus pendaftaran kelas trial yang langsung tercatat di Google Sheets.',
-      d_ksy: 'Chatbot salon yang menjelaskan layanan dan harga, serta menerima permintaan appointment sesuai jam dan jenis layanan.',
-      d_citihub: 'Demo AI chatbot untuk hotel bisnis, menjawab pertanyaan seputar kamar, fasilitas, dan reservasi.',
-      d_kita: 'Demo chatbot website untuk klinik gigi, menjawab pertanyaan pasien seputar layanan dan jadwal appointment.',
-      tag_webbot: 'Chatbot website',
-      tag_health: 'Kesehatan',
-      cta_title: 'Siap meringankan kerja front office?',
-      cta_text: 'Chat langsung dengan saya di WhatsApp — saya balas dalam 24 jam dan bisa buatkan demo chatbot gratis memakai data hotel Anda sendiri.',
-      cta_note: 'Tanpa komitmen. Lihat demonya dulu, baru putuskan.'
-    };
-
-    var EN = {};
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var k = el.getAttribute('data-i18n');
-      if (!(k in EN)) EN[k] = el.innerHTML;
+    // ---------- Card glow follows cursor ----------
+    document.querySelectorAll('.wcard').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
     });
 
-    function setLang(lang) {
-      var dict = lang === 'id' ? ID : EN;
-      document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var k = el.getAttribute('data-i18n');
-        if (dict[k] !== undefined) el.innerHTML = dict[k];
-      });
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.lang-toggle button').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-      });
-      var waHref = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT[lang]);
-      document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = waHref; });
-      try { localStorage.setItem('lokmana_lang', lang); } catch (e) {}
+    // ---------- Count up ----------
+    function countUp(el) {
+      var end = parseFloat(el.dataset.count), dec = Number(el.dataset.dec || 0), dur = 1400, t0 = null;
+      function fmt(v) { return dec ? v.toFixed(dec).replace('.', lang === 'id' ? ',' : '.') : String(Math.round(v)); }
+      if (reduce) { el.textContent = fmt(end); return; }
+      function step(ts) { if (!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); el.textContent = fmt(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
     }
 
-    document.querySelectorAll('.lang-toggle button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var lang = b.getAttribute('data-lang');
-        if (document.documentElement.lang === lang) return;
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) { setLang(lang); return; }
-        document.body.classList.add('lang-fading');
-        setTimeout(function () {
-          setLang(lang);
-          document.body.classList.remove('lang-fading');
-        }, 180);
-      });
-    });
-
-    (function initLang() {
-      var saved = null;
-      try { saved = localStorage.getItem('lokmana_lang'); } catch (e) {}
-      var browserEn = (navigator.language || '').toLowerCase().indexOf('en') === 0;
-      setLang(saved || (browserEn ? 'en' : 'id'));
-    })();
-
-    // ---------- Scroll reveal ----------
-    (function () {
-      var groups = [
-        '.section-label', '.subhead', '.tools-note', '.guarantee', '.pricing-note',
-        '.case-study-card', '.cta-section > *',
-        '.problem-grid > *', '.cap-grid > *', '.flow > *', '.packages > *', '.demo-grid > *'
-      ];
-      var els = [];
-      groups.forEach(function (sel) {
-        document.querySelectorAll(sel).forEach(function (el) {
-          if (el.hasAttribute('data-reveal')) return;
-          el.setAttribute('data-reveal', '');
-          var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-          var stagger = /grid|flow|packages|cta-section/.test(el.parentNode.className) ? Math.min(idx, 6) * 80 : 0;
-          el.style.setProperty('--d', stagger + 'ms');
-          els.push(el);
-        });
-      });
-
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(function (el) { el.classList.add('in'); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-            // clear delay after it has appeared so hover feels instant
-            setTimeout(function () { e.target.style.setProperty('--d', '0ms'); }, 1400);
-          }
+    // ---------- Reveal ----------
+    var rv = document.querySelectorAll('[data-rv]');
+    if (!('IntersectionObserver' in window) || reduce) {
+      rv.forEach(function (el) { el.classList.add('in'); });
+      document.querySelectorAll('[data-count]').forEach(countUp);
+    } else {
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          if (e.target.id === 'term') e.target.querySelectorAll('[data-count]').forEach(countUp);
+          io.unobserve(e.target);
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      els.forEach(function (el) { io.observe(el); });
-    })();
+      rv.forEach(function (el) { io.observe(el); });
+    }
 
-    // ---------- Nav shadow + scroll progress ----------
-    (function () {
-      var nav = document.querySelector('nav');
-      var bar = document.getElementById('progress');
-      var ticking = false;
-      function update() {
-        var y = window.scrollY;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        nav.classList.toggle('scrolled', y > 8);
-        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
-        ticking = false;
-      }
-      window.addEventListener('scroll', function () {
-        if (!ticking) { requestAnimationFrame(update); ticking = true; }
-      }, { passive: true });
-      update();
-    })();
+    // ---------- Nav + progress ----------
+    var nav = document.querySelector('nav.top'), bar = document.getElementById('progress'), ticking = false;
+    function onScroll() { var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight; nav.classList.toggle('scrolled', y > 10); bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')'; ticking = false; }
+    window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    onScroll();
+
+    // ---------- Language (ID default in HTML, EN dictionary) ----------
+    var WA_NUMBER = '628114447990';
+    var WA_TEXT = { id: 'Halo Lokmana AI, saya mau demo gratis AI chatbot untuk hotel saya.', en: "Hi Lokmana AI, I'd like a free demo of the AI chatbot for my hotel." };
+    var EN = {
+      nav_1: 'Features', nav_2: 'Real data', nav_3: 'Pricing', nav_cta: 'Free demo',
+      hero_proof: 'Live at Avira Hotel Makassar',
+      hero_title: 'A lighter front office. Let <em class="g">AI</em> answer guests, 24/7.',
+      hero_sub: 'AI chatbots on WhatsApp and your hotel website that answer guests within seconds, summarise reservations, and alert your front office instantly. Built for hotels in Indonesia.',
+      cta_demo: 'Get a free demo', hero_data: 'See real data', u_sec: 'sec',
+      hm_v: '8.9', hm_1: 'average reply time', hm_2: 'including 4 a.m.', hm_3: 'errors in 319 runs',
+      wa_status: 'AI assistant · online', wa_type: 'Type a message',
+      f1_t: 'Replied in 9 seconds', f1_d: 'Message at 9:27 p.m., while staff were busy at the desk.',
+      f2_t: 'Email to front office', f2_d: 'New WhatsApp reservation: Deluxe, 21–23 Dec, 2 guests.',
+      prob_eye: 'The problem', prob_title: 'Guests message any time. <em class="g">Staff</em> can\'t always hold the phone.',
+      p1_t: 'The same questions, every day', p1_d: 'Rates, check-in time, breakfast, parking. Answered again and again while serving guests at the desk.',
+      p2_t: 'Slow replies', p2_d: 'Messages arrive at night or when the lobby is busy. Guests wait, then book on another app.',
+      p3_t: 'OTA commission', p3_d: 'Every OTA booking costs commission, even when the guest could have booked with you directly.',
+      p4_t: 'Copied by hand', p4_d: 'WhatsApp reservations are typed up manually. Easy to get a rate, a date or the room count wrong.',
+      uc_eye: 'What Lokmana AI does', uc_title: 'More than a <em class="g">chatbot</em>.<br>A front-office assistant that never sleeps.',
+      tab_1: 'Answer questions', tab_2: 'Summarise bookings', tab_3: 'Hand off to staff', tab_4: 'Alert the FO',
+      uc1_t: 'Instant answers, from your hotel\'s own info.', uc1_d: 'The bot learns your room rates, facilities and policies. Not generic answers from the internet.',
+      uc1_p1: 'Rates & room packages', uc1_p1d: 'Walk-in, 2-night and room-only rates, all explained.',
+      uc1_p2: 'Breakfast, WiFi, early check-in', uc1_p2d: 'In-house guests get answers too.',
+      uc1_p3: 'Your guests\' language', uc1_p3d: 'Casual Indonesian, "kak" and all, or English.',
+      uc2_t: 'Booking details collected. The guest just says "yes".', uc2_d: 'The bot asks for dates, room type, package and guests one by one, then writes a clean summary.',
+      uc2_p1: 'Understands everyday language', uc2_p1d: '"Tomorrow", "2 nights": dates are worked out automatically.',
+      uc2_p2: 'Summary before sending', uc2_p2d: 'Guests double-check, so the FO receives correct data.',
+      uc2_p3: 'Saved automatically', uc2_p3d: 'Into Google Sheets or Airtable. No copying by hand.',
+      uc3_t: 'Knows when to call a human.', uc3_d: 'The bot doesn\'t guess. Group bookings, complaints and anything outside your hotel info go straight to your staff\'s WhatsApp.',
+      uc3_p1: 'Group & event bookings', uc3_p1d: 'Big opportunities reach your team right away.',
+      uc3_p2: 'No made-up answers', uc3_p2d: 'If it doesn\'t know, it says so and hands over.',
+      uc3_p3: 'No extra work for staff', uc3_p3d: 'Staff keep using regular WhatsApp. No new app to learn.',
+      uc4_t: 'The FO knows right away, before an overbooking.', uc4_d: 'Every bot reservation is emailed to the front office, with a reminder to close OTA allotment.',
+      uc4_p1: 'Instant email', uc4_p1d: 'To the inbox your FO already checks every day.',
+      uc4_p2: 'Fits how hotels work', uc4_p2d: 'OTA bookings arrive by email too, so the flow is the same.',
+      uc4_p3: 'Weekly report', uc4_p3d: 'What guests asked, busy hours, and what to improve.',
+      uc_note: 'Sample conversations above follow the bot running at Avira Hotel; guest names are examples.',
+      data_eye: 'Real data, not promises', data_title: 'One week of the bot at <em class="g">Avira Hotel</em> Makassar.',
+      data_lede: 'These numbers come straight from the conversation log of Avira Hotel\'s WhatsApp bot, 30 November to 6 December 2026. Guest names and numbers are not shown.',
+      term_live: 'Running since Nov 2026',
+      k1: 'guest messages in 7 days, from 15 contacts', k1d: '4× the week before', k2: 'average reply time, day and night',
+      k3: 'of messages answered · 0 errors in 319 runs', k4: 'days with guest chats, weekends included',
+      c1_t: 'Friday was busiest: 25 messages', c1_s: 'Guest messages per day',
+      c2_t: 'Room rates are asked most', c2_s: 'Contacts per topic, out of 15 (one contact can ask about several)',
+      c3_t: 'Guests message from 4 a.m. to nearly midnight', c3_s: 'Guest messages per hour (WITA). Peak at 4 p.m.; 8 messages came in when staff usually aren\'t on the phone.',
+      lg_1: '22:00–06:00 (after hours)', lg_2: 'working hours',
+      term_foot: 'Source: WhatsApp chat log in n8n, 80 guest messages (test messages excluded). Topics grouped from conversation content.',
+      cs_eye: 'Case study', cs_title: 'From question to <em class="g">confirmation</em>, in one chat.',
+      cs_lede: 'Avira Hotel Makassar runs two AI chatbots: one on WhatsApp, one on its website. Watch the full flow in 81 seconds.',
+      st1: 'The guest asks', st1d: 'AI answers rates, breakfast and payment from the hotel\'s own info.',
+      st2: 'AI helps with the booking', st2d: 'Dates, room type, package and guests are summarised automatically.',
+      st3: 'Passed to reception', st3d: 'One tap sends the booking to the front desk.',
+      st4: 'Everything is logged', st4d: 'An email to the FO and a new spreadsheet row. Staff just confirm.',
+      v1: 'WhatsApp chatbot → Sheets + email', v2: 'Website chatbot → Airtable + email',
+      why_eye: 'Why Lokmana AI', why_title: 'Built by <em class="g">hotel</em> people, for hotels.',
+      w1_t: 'We know hotel operations', w1_d: 'Built by a Hotel Management student at BMIHMS working in an international hotel in Sydney, from a Makassar family that runs its own hotel.',
+      w2_t: 'No long contract', w2_d: 'Pay monthly and stop anytime. No 6-month upfront commitment.',
+      w3_t: '2-month money-back guarantee', w3_d: 'Not happy in the first 2 months? You get your money back in full.',
+      w4_t: 'Talk to the builder', w4_d: 'Support comes straight from the person who built your system, over WhatsApp.',
+      pr_eye: 'Pricing', pr_title: 'Clear pricing. <em class="g">No</em> 6-month contract.',
+      pl1_tag: '2-month money-back guarantee', pl1_t: 'Hotel AI Chatbot', pl1_s: 'WhatsApp + website, ready to run',
+      pl1_p: 'IDR 1.5M', pl1_was: 'IDR 2M', pl1_per: 'per month per hotel · no setup fee', pl1_intro: 'Intro price for the first 5 hotels · normally IDR 2 million',
+      pf1: 'WhatsApp AI chatbot on a dedicated number for your hotel', pf2: 'AI chatbot on your hotel website', pf3: 'Reservations saved automatically to Google Sheets',
+      pf4: 'Instant email alerts to front office', pf5: 'Guests handed to your staff when needed', pf6: 'Rate &amp; promo updates anytime, at no extra cost',
+      pf7: 'Weekly report &amp; support over WhatsApp', pf8: 'Additional branches: IDR 1 million/month each',
+      pl2_tag: 'New', pl2_s: 'Hotel website + booking engine', pl2_p: 'IDR 3.5M', pl2_per: 'from, one-time · + IDR 250k/month domain, hosting &amp; updates',
+      pd1: 'Fast, mobile-friendly hotel website', pd2: 'Booking engine so guests book directly with you', pd3: 'Less reliance on OTAs and their commission',
+      pd4: 'Pairs with the Lokmana AI chatbot', pd5: 'Booking engine subscription paid directly to the provider', pl2_cta: 'Ask about Lokmana Direct',
+      guar: 'Pay monthly, no long-term contract. If you\'re not happy within the first 2 months, we refund you in full.',
+      dm_eye: 'More demos', dm_title: 'Also built for other businesses.',
+      d_cit: 'AI chatbot demo for a business hotel: rooms, facilities and reservations.', loc_col: 'Makassar · 2 branches',
+      d_col: 'Haircut booking by branch, stylist, date and time, saved to Google Sheets.', d_em: 'BJJ, Boxing and MMA class schedules plus trial sign-ups.',
+      loc_ksy: 'Sydney · 4 locations', d_ksy: 'Explains services and prices and takes appointment requests.', d_kita: 'Dental clinic website chatbot for patient questions and appointments.',
+      faq_title: 'Questions hotel owners <em class="g">often</em> ask.',
+      q1: 'Does my staff need to learn a new app?', a1: 'No. Reservations arrive in the email and Google Sheets your team already uses. When a guest needs a person, the bot points them to your staff\'s WhatsApp as usual.',
+      q2: 'What if the bot doesn\'t know the answer?', a2: 'It doesn\'t guess. Anything outside your hotel info goes to your staff, and we add that info to the bot so it can answer next time.',
+      q3: 'Which WhatsApp number is used?', a3: 'A new number just for the bot, officially registered on the WhatsApp Business API. Your staff\'s existing number keeps working as a backup.',
+      q4: 'Our room rates change often. What then?', a4: 'Send the new rates or promos over WhatsApp and we update the bot at no extra cost.',
+      q5: 'Is there a contract?', a5: 'No long-term contract. Pay monthly, stop anytime, and if you\'re not happy within the first 2 months you get a full refund.',
+      cta_title: 'Ready to lighten your <em class="g">front office</em>?',
+      cta_text: 'Chat with me directly on WhatsApp. I reply within 24 hours and can build a free demo chatbot using your hotel\'s own information.',
+      cta_note: 'No commitment. See the demo first, then decide.'
+    };
+    var ID = {};
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (!(k in ID)) ID[k] = el.innerHTML; });
+    function setLang(l) {
+      lang = l;
+      var dict = l === 'en' ? EN : ID;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (dict[k] !== undefined) el.innerHTML = dict[k]; });
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === l); });
+      var href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT[l]);
+      document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = href; });
+      var term = document.getElementById('term');
+      renderCharts();
+      if (term.classList.contains('in')) term.querySelectorAll('[data-count]').forEach(function (el) { var v = parseFloat(el.dataset.count), d = Number(el.dataset.dec || 0); el.textContent = d ? v.toFixed(d).replace('.', l === 'id' ? ',' : '.') : String(v); });
+      try { localStorage.setItem('lokmana_lang', l); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }); });
+    var saved = null;
+    try { saved = localStorage.getItem('lokmana_lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'id'));
+  }
   </script>
 
   <!-- Botpress chatbot -->
   <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
   <script src="https://files.bpcontent.cloud/2026/09/30/03/20260930035923-IF3AS67U.js" defer></script>
-
 </body>
 </html>
