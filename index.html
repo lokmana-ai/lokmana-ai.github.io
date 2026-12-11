@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Chatbot untuk Hotel | Lokmana AI</title>
-  <meta name="description" content="AI chatbot WhatsApp & website untuk hotel di Indonesia: jawab tamu 24/7, reservasi tercatat otomatis, notifikasi instan ke front office. Mulai Rp 1,5 juta/bulan, garansi uang kembali 2 bulan." />
+  <meta name="description" content="AI chatbot WhatsApp & website untuk hotel di Indonesia: jawab tamu 24/7, reservasi tercatat otomatis, notifikasi instan ke front office. Mulai Rp 1.500.000/bulan, paket chatbot + website tersedia, garansi uang kembali 2 bulan." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:title" content="Lokmana AI — AI chatbot untuk hotel" />
@@ -595,6 +595,51 @@
     .guar { position: relative; margin-top: 20px; display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(74,222,128,.22); background: rgba(74,222,128,.05); color: #c9f3d8; font-size: 14.5px; }
     .guar i { font-size: 24px; color: var(--green); flex-shrink: 0; }
     @media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+
+    /* bundle */
+    @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    .bundle { position: relative; margin-top: 20px; border-radius: 24px; padding: 1.5px; background: conic-gradient(from var(--ang), rgba(217,180,108,.15), var(--gold2) 12%, rgba(217,180,108,.15) 30%, rgba(74,108,240,.75) 55%, rgba(217,180,108,.15) 75%); animation: spinb 7s linear infinite; box-shadow: 0 50px 140px -50px rgba(217,180,108,.35); }
+    @keyframes spinb { to { --ang: 360deg; } }
+    .bundle-in { position: relative; border-radius: 23px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); padding: clamp(26px, 4vw, 48px); background: radial-gradient(70% 90% at 0% 0%, rgba(217,180,108,.13), transparent 60%), radial-gradient(60% 80% at 100% 100%, rgba(74,108,240,.22), transparent 60%), #0a0e19; }
+    .bundle-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.05) 50%, transparent 60%); transform: translateX(-100%); animation: sheen 6s ease-in-out infinite; pointer-events: none; }
+    @keyframes sheen { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    .tag.gold { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #1a1406; border: 0; }
+    .bundle h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 54px); line-height: 1.02; margin-top: 18px; letter-spacing: -0.015em; }
+    .bundle .bl p { color: var(--ink2); margin-top: 14px; font-size: 15.5px; max-width: 46ch; }
+    .combo { margin-top: 28px; display: grid; gap: 12px; justify-items: start; }
+    .combo-row, .combo-eq { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .eq-note { font-size: 13px; color: var(--ink3); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel2); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .chip i { color: var(--gold); font-size: 18px; }
+    .chip.res { border-color: rgba(217,180,108,.5); background: rgba(217,180,108,.1); color: var(--gold2); }
+    .op { color: var(--gold); font-size: 22px; font-weight: 300; width: 22px; text-align: center; }
+    .op.plus { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.35); text-shadow: 0 0 18px rgba(217,180,108,.8); } }
+    .calc { border: 1px solid var(--line2); border-radius: 18px; background: rgba(6,8,14,.55); padding: 6px 20px; }
+    .crow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+    .crow:last-child { border-bottom: 0; }
+    .crow .k { color: var(--ink2); }
+    .crow .k small { display: block; font-size: 12px; color: var(--ink3); margin-top: 2px; }
+    .crow .v { text-align: right; white-space: nowrap; font-weight: 500; }
+    .crow .v s { color: var(--ink3); font-weight: 400; margin-right: 8px; }
+    .free { color: var(--green); font-weight: 600; }
+    .crow.total { align-items: center; padding: 18px 0; }
+    .crow.total .k { color: var(--ink); font-weight: 600; font-size: 15px; }
+    .crow.total .v { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.6vw, 44px); line-height: 1; }
+    .crow.total .v small { display: block; font-family: var(--sans); font-size: 12.5px; color: var(--ink3); margin-top: 6px; }
+    .crow.total .v small s { margin: 0; }
+    .save { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0; padding: 12px; border-radius: 14px; background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.3); color: #c9f3d8; font-size: 15px; }
+    .save b { color: var(--green); font-weight: 700; white-space: nowrap; }
+    .bundle .btn { width: 100%; justify-content: center; }
+    .fine { display: block; margin-top: 12px; font-size: 12px; color: var(--ink3); line-height: 1.5; }
+    @media (max-width: 900px) { .bundle-in { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) {
+      .calc { padding: 4px 16px; }
+      .crow.total, .crow:last-child { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .crow.total .v, .crow:last-child .v { text-align: left; }
+      .crow:not(.total) .v s { display: block; margin: 0 0 2px; }
+    }
+    @media (max-width: 420px) { .chip { font-size: 13px; padding: 9px 11px; } .crow { font-size: 13.5px; } }
   </style>
   <section id="harga" class="divider">
     <div class="glow"></div>
@@ -633,8 +678,41 @@
             <li><i class="ti ti-check"></i><span data-i18n="pd3">Kurangi ketergantungan pada OTA dan komisinya</span></li>
             <li><i class="ti ti-check"></i><span data-i18n="pd4">Bisa digabung dengan chatbot Lokmana AI</span></li>
             <li class="muted"><i class="ti ti-info-circle"></i><span data-i18n="pd5">Langganan booking engine dibayar langsung ke provider</span></li>
+            <li><i class="ti ti-gift"></i><a href="#paket" style="color:var(--gold2);text-decoration:underline;text-underline-offset:3px" data-i18n="pd6">Ambil bersama chatbot: biaya bulanan Rp 250rb gratis</a></li>
           </ul>
           <a href="https://wa.me/628114447990" data-wa class="btn btn-line" target="_blank" rel="noopener"><span data-i18n="pl2_cta">Tanya Lokmana Direct</span><i class="ti ti-arrow-up-right"></i></a>
+        </div>
+      </div>
+      <div class="bundle" id="paket" data-rv>
+        <div class="bundle-in">
+          <div class="bl">
+            <span class="tag gold" data-i18n="bu_tag">Paket Lengkap · paling hemat</span>
+            <h3 data-i18n="bu_t">Chatbot + website.<br>Satu paket.</h3>
+            <p data-i18n="bu_d">Ambil AI Chatbot Hotel dan Lokmana Direct sekaligus. Biaya bulanan website kami gratiskan selama chatbot aktif. Tamu menemukan hotel Anda di website, AI menjawab pertanyaannya, lalu tamu pesan langsung ke hotel.</p>
+            <div class="combo">
+              <div class="combo-row">
+                <span class="chip"><i class="ti ti-message-chatbot"></i>AI Chatbot Hotel</span>
+                <span class="op plus">+</span>
+                <span class="chip"><i class="ti ti-world-www"></i>Lokmana Direct</span>
+              </div>
+              <div class="combo-eq">
+                <span class="op">=</span>
+                <span class="chip res"><i class="ti ti-sparkles"></i><span data-i18n="bu_chip">Paket Lengkap</span></span>
+                <span class="eq-note" data-i18n="bu_eqn">website tanpa biaya bulanan</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="calc">
+              <div class="crow"><span class="k">AI Chatbot Hotel<small data-i18n="bu_r1s">WhatsApp + website</small></span><span class="v"><span data-i18n="bu_r1v">Rp 1.500.000</span><small style="display:block;font-size:12px;color:var(--ink3);font-weight:400" data-i18n="u_mo">/bulan</small></span></div>
+              <div class="crow"><span class="k"><span data-i18n="bu_r2">Website Lokmana Direct</span><small data-i18n="bu_r2s">domain, hosting &amp; update</small></span><span class="v"><s data-i18n="bu_r2was">Rp 250.000</s><span class="free" data-i18n="bu_free">GRATIS</span></span></div>
+              <div class="crow total"><span class="k" data-i18n="bu_tot">Total per bulan</span><span class="v"><span data-i18n="bu_totv">Rp 1.500.000</span><small><span data-i18n="bu_norm">biasanya</span> <s data-i18n="bu_totwas">Rp 1.750.000</s></small></span></div>
+              <div class="crow"><span class="k"><span data-i18n="bu_r3">Pembuatan website + booking engine</span><small data-i18n="bu_r3s">sekali bayar di awal</small></span><span class="v" data-i18n="bu_r3v">mulai Rp 3.500.000</span></div>
+            </div>
+            <div class="save"><i class="ti ti-pig-money"></i><span data-i18n="bu_save">Hemat <b>Rp 3.000.000</b> per tahun</span></div>
+            <a href="https://wa.me/628114447990" data-wa="bundle" class="btn btn-gold" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="bu_cta">Ambil Paket Lengkap</span></a>
+            <span class="fine" data-i18n="bu_fine">Rp 1.500.000/bulan adalah harga perkenalan chatbot untuk 5 hotel pertama (normal Rp 2.000.000). Langganan booking engine dibayar hotel langsung ke provider. Garansi uang kembali 2 bulan tetap berlaku.</span>
+          </div>
         </div>
       </div>
       <div class="guar" data-rv><i class="ti ti-shield-check"></i><span data-i18n="guar">Bayar bulanan, tanpa kontrak jangka panjang. Kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.</span></div>
@@ -697,6 +775,7 @@
         <details><summary><span data-i18n="q2">Bagaimana kalau bot tidak tahu jawabannya?</span><i class="ti ti-plus"></i></summary><p data-i18n="a2">Bot tidak menebak. Pertanyaan di luar info hotel langsung dioper ke staf, lalu infonya kami tambahkan ke bot supaya berikutnya bisa dijawab sendiri.</p></details>
         <details><summary><span data-i18n="q3">Nomor WhatsApp mana yang dipakai?</span><i class="ti ti-plus"></i></summary><p data-i18n="a3">Nomor baru khusus untuk bot, terdaftar resmi di WhatsApp Business API. Nomor staf yang lama tetap jalan sebagai cadangan.</p></details>
         <details><summary><span data-i18n="q4">Harga kamar kami sering berubah. Bagaimana?</span><i class="ti ti-plus"></i></summary><p data-i18n="a4">Kirim harga atau promo baru lewat WhatsApp, kami update di bot tanpa biaya tambahan.</p></details>
+        <details><summary><span data-i18n="q6">Bisa ambil chatbot dan website sekaligus?</span><i class="ti ti-plus"></i></summary><p data-i18n="a6">Bisa, namanya Paket Lengkap. Pembuatan website + booking engine mulai Rp 3.500.000 sekali bayar, lalu cukup Rp 1.500.000/bulan. Biaya bulanan website Rp 250.000 kami gratiskan selama chatbot aktif, jadi hemat Rp 3.000.000 per tahun.</p></details>
         <details><summary><span data-i18n="q5">Apakah ada kontrak?</span><i class="ti ti-plus"></i></summary><p data-i18n="a5">Tidak ada kontrak jangka panjang. Bayar bulanan, berhenti kapan saja, dan kalau dalam 2 bulan pertama Anda tidak puas, uang dikembalikan penuh.</p></details>
       </div>
     </div>
@@ -880,6 +959,7 @@
     // ---------- Language (ID default in HTML, EN dictionary) ----------
     var WA_NUMBER = '628114447990';
     var WA_TEXT = { id: 'Halo Lokmana AI, saya mau demo gratis AI chatbot untuk hotel saya.', en: "Hi Lokmana AI, I'd like a free demo of the AI chatbot for my hotel." };
+    var WA_BUNDLE = { id: 'Halo Lokmana AI, saya tertarik Paket Lengkap (chatbot + website) untuk hotel saya.', en: "Hi Lokmana AI, I'm interested in the Complete Package (chatbot + website) for my hotel." };
     var EN = {
       nav_1: 'Features', nav_2: 'Real data', nav_3: 'Pricing', nav_cta: 'Free demo',
       hero_proof: 'Live at Avira Hotel Makassar',
@@ -944,7 +1024,14 @@
       pf7: 'Weekly report &amp; support over WhatsApp', pf8: 'Additional branches: IDR 1 million/month each',
       pl2_tag: 'New', pl2_s: 'Hotel website + booking engine', pl2_p: 'IDR 3,500,000', pl2_per: 'from, one-time · + IDR 250k/month domain, hosting &amp; updates',
       pd1: 'Fast, mobile-friendly hotel website', pd2: 'Booking engine so guests book directly with you', pd3: 'Less reliance on OTAs and their commission',
-      pd4: 'Pairs with the Lokmana AI chatbot', pd5: 'Booking engine subscription paid directly to the provider', pl2_cta: 'Ask about Lokmana Direct',
+      pd4: 'Pairs with the Lokmana AI chatbot', pd6: 'Take it with the chatbot: no IDR 250k monthly fee', pd5: 'Booking engine subscription paid directly to the provider', pl2_cta: 'Ask about Lokmana Direct',
+      bu_tag: 'Complete Package · best value', bu_t: 'Chatbot + website.<br>One package.',
+      bu_d: 'Get the Hotel AI Chatbot and Lokmana Direct together. We waive the website\'s monthly fee while the chatbot is active. Guests find your hotel on your website, AI answers their questions, and they book directly with you.',
+      bu_chip: 'Complete Package', bu_eqn: 'website with no monthly fee', bu_r1s: 'WhatsApp + website', bu_r1v: 'IDR 1,500,000', u_mo: '/month', bu_r2: 'Lokmana Direct website', bu_r2s: 'domain, hosting &amp; updates',
+      bu_r2was: 'IDR 250,000', bu_free: 'FREE', bu_tot: 'Total per month', bu_totv: 'IDR 1,500,000', bu_norm: 'usually', bu_totwas: 'IDR 1,750,000',
+      bu_r3: 'Website + booking engine build', bu_r3s: 'one-time, upfront', bu_r3v: 'from IDR 3,500,000', bu_save: 'Save <b>IDR 3,000,000</b> a year', bu_cta: 'Get the Complete Package',
+      bu_fine: 'IDR 1,500,000/month is the chatbot\'s intro price for the first 5 hotels (normally IDR 2,000,000). The booking engine subscription is paid by the hotel directly to the provider. The 2-month money-back guarantee still applies.',
+      q6: 'Can we get the chatbot and the website together?', a6: 'Yes, that\'s the Complete Package. The website + booking engine build starts at IDR 3,500,000 one-time, then just IDR 1,500,000/month. We waive the IDR 250,000 monthly website fee while the chatbot is active, saving you IDR 3,000,000 a year.',
       guar: 'Pay monthly, no long-term contract. If you\'re not happy within the first 2 months, we refund you in full.',
       dm_eye: 'More demos', dm_title: 'Also built for other businesses.',
       d_cit: 'AI chatbot demo for a business hotel: rooms, facilities and reservations.', loc_col: 'Makassar · 2 branches',
@@ -969,7 +1056,8 @@
       document.documentElement.lang = l;
       document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === l); });
       var href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT[l]);
-      document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = href; });
+      var hrefB = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_BUNDLE[l]);
+      document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = a.getAttribute('data-wa') === 'bundle' ? hrefB : href; });
       var term = document.getElementById('term');
       renderCharts();
       if (term.classList.contains('in')) term.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = String(DATA[el.dataset.k]); });
