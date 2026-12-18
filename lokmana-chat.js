@@ -20,14 +20,14 @@
   /* ---------------- UI text ---------------- */
   var UI = {
     id: {
-      title: 'Lokmana AI', sub: 'Asisten online · jawaban instan', open: 'Buka chat', close: 'Tutup chat',
+      title: 'Lokmana AI <em>Chatbot</em>', sub: 'Online · jawaban instan, 24/7', open: 'Buka chat', close: 'Tutup chat',
       reset: 'Mulai ulang', ph: 'Tulis pertanyaan Anda…', send: 'Kirim', waTop: 'Chat Jonathan di WhatsApp',
       foot: 'Bot ini tidak menebak. Pertanyaan di luar info kami diteruskan ke Jonathan.',
       nudge: 'Mau tahu harga chatbot untuk hotel Anda? Tanya di sini.', you: 'Anda', bot: 'Lokmana AI',
       waBtn: 'Lanjut chat dengan Jonathan', see: 'Lihat di halaman', skip: 'Lewati'
     },
     en: {
-      title: 'Lokmana AI', sub: 'Online assistant · instant answers', open: 'Open chat', close: 'Close chat',
+      title: 'Lokmana AI <em>Chatbot</em>', sub: 'Online · instant answers, 24/7', open: 'Open chat', close: 'Close chat',
       reset: 'Start over', ph: 'Type your question…', send: 'Send', waTop: 'Chat with Jonathan on WhatsApp',
       foot: "This bot doesn't guess. Anything outside our info goes to Jonathan.",
       nudge: 'Want chatbot pricing for your hotel? Ask here.', you: 'You', bot: 'Lokmana AI',
@@ -577,7 +577,8 @@
     '.lk-av img{width:100%;height:100%;display:block}',
     '.lk-av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #0e1322}',
     '.lk-ht{flex:1;min-width:0}',
-    '.lk-ht b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:21px;line-height:1.1;letter-spacing:-.01em}',
+    '.lk-ht b{display:block;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:16.5px;line-height:1.2;letter-spacing:-.015em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.lk-ht b em{font-style:normal;font-weight:700;background:linear-gradient(120deg,var(--lk-gold2),var(--lk-gold));-webkit-background-clip:text;background-clip:text;color:transparent}',
     '.lk-ht span{display:block;font-size:12px;color:var(--lk-ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.lk-ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--lk-ink2);transition:background .2s,color .2s}',
     '.lk-ib:hover{background:rgba(255,255,255,.07);color:var(--lk-ink)}',
@@ -609,7 +610,7 @@
     '.lk-chip:hover{background:rgba(217,180,108,.14);border-color:var(--lk-gold);transform:translateY(-1px)}',
     '.lk-chip.wa{border-color:rgba(37,211,102,.4);color:#7ee2a5;background:rgba(37,211,102,.06)}',
     '.lk-in{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 8px;border-top:1px solid var(--lk-line);background:rgba(255,255,255,.015)}',
-    '.lk-in textarea{flex:1;resize:none;max-height:110px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--lk-ink);font:inherit;font-size:16px;line-height:1.4;outline:none;transition:border-color .2s,background .2s}',
+    '.lk-in textarea{flex:1;resize:none;max-height:110px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--lk-ink);font:inherit;font-size:16px;line-height:1.4;outline:none;overflow-y:hidden;scrollbar-width:thin;transition:border-color .2s,background .2s}',
     '.lk-in textarea::placeholder{color:var(--lk-ink3)}',
     '.lk-in textarea:focus{border-color:rgba(217,180,108,.55);background:rgba(255,255,255,.06)}',
     '.lk-send{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,var(--lk-gold2),var(--lk-gold));color:#141007 !important;transition:opacity .2s,transform .2s}',
@@ -821,7 +822,7 @@
   function applyLang() {
     var nl = siteLang(); if (nl === L && root.dataset.lang === nl) return;
     var onlyWelcome = !userCount; L = nl; root.dataset.lang = nl;
-    ttl.textContent = ui('title'); sub.textContent = ui('sub'); input.placeholder = ui('ph'); footEl.textContent = ui('foot');
+    ttl.innerHTML = ui('title'); sub.textContent = ui('sub'); input.placeholder = ui('ph'); footEl.textContent = ui('foot');
     sendBtn.setAttribute('aria-label', ui('send')); input.setAttribute('aria-label', ui('ph'));
     root.querySelector('.lk-reset').setAttribute('aria-label', ui('reset')); root.querySelector('.lk-reset').title = ui('reset');
     root.querySelector('.lk-close').setAttribute('aria-label', ui('close'));
@@ -861,7 +862,7 @@
     nudge.addEventListener('click', function (e) { if (e.target.closest('.lk-x')) { hideNudge(); ss('lk_nudged', '1'); e.stopPropagation(); return; } setOpen(true); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) { setOpen(false); root.querySelector('.lk-launch').focus(); } });
 
-    function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; sendBtn.disabled = !input.value.trim(); }
+    function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; input.style.overflowY = input.scrollHeight > 110 ? 'auto' : 'hidden'; sendBtn.disabled = !input.value.trim(); }
     input.addEventListener('input', grow);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
     function submit() { var v = input.value.trim(); if (!v || busy) return; input.value = ''; grow(); userSay(v); }
