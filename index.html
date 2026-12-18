@@ -202,9 +202,9 @@
           <a href="#data" class="btn btn-line"><span data-i18n="hero_data">Lihat data nyata</span><i class="ti ti-arrow-down"></i></a>
         </div>
         <div class="hero-meta">
-          <div><strong>±9 <span data-i18n="u_sec">detik</span></strong><span data-i18n="hm_1">rata-rata waktu balas</span></div>
+          <div><strong>&lt;10 <span data-i18n="u_sec">detik</span></strong><span data-i18n="hm_1">rata-rata waktu balas</span></div>
           <div><strong>24/7</strong><span data-i18n="hm_2">termasuk jam 4 pagi</span></div>
-          <div><strong>113</strong><span data-i18n="hm_3">pesan tamu dijawab sejak Nov</span></div>
+          <div><strong>176</strong><span data-i18n="hm_3">pesan tamu dijawab sejak Nov</span></div>
         </div>
       </div>
 
@@ -468,8 +468,8 @@
       <div class="term" data-rv id="term">
         <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span>avira-hotel · whatsapp-bot · <span data-i18n="term_upd">diperbarui</span> <span id="upd"></span></span><span class="live"><span class="live-dot"></span><span data-i18n="term_live">Berjalan sejak Nov 2026</span></span></div>
         <div class="kpis">
-          <div class="kpi"><div class="v"><span data-k="msgs">0</span></div><div class="l" data-i18n="k1">pesan tamu dijawab, dari 22 kontak</div><span class="d" data-i18n="k1d">sejak 21 Nov 2026</span></div>
-          <div class="kpi"><div class="v">±<span data-k="reply">0</span><small data-i18n="u_sec">detik</small></div><div class="l" data-i18n="k2">rata-rata waktu balas, siang maupun malam</div></div>
+          <div class="kpi"><div class="v"><span data-k="msgs">0</span></div><div class="l" data-i18n="k1">pesan tamu dijawab, dari 38 kontak</div><span class="d" data-i18n="k1d">sejak 21 Nov 2026</span></div>
+          <div class="kpi"><div class="v">&lt;<span data-k="reply">0</span><small data-i18n="u_sec">detik</small></div><div class="l" data-i18n="k2">rata-rata waktu balas, siang maupun malam</div></div>
           <div class="kpi"><div class="v"><span data-k="night">0</span></div><div class="l" data-i18n="k3">pesan masuk jam 22.00–06.00 dan tetap dibalas dalam detik</div></div>
           <div class="kpi"><div class="v"><span data-k="answered">0</span><small>%</small></div><div class="l" data-i18n="k4">pesan dibalas, tanpa error tercatat</div></div>
         </div>
@@ -481,17 +481,17 @@
           </div>
           <div class="chart">
             <h4 data-i18n="c2_t">Harga kamar paling sering ditanya</h4>
-            <p class="cs" data-i18n="c2_s">Jumlah tamu per topik, dari 20 tamu dan calon tamu (1 tamu bisa lebih dari 1 topik)</p>
+            <p class="cs" data-i18n="c2_s">Jumlah tamu per topik, dari 36 tamu dan calon tamu (1 tamu bisa lebih dari 1 topik)</p>
             <div class="hbars" id="topics"></div>
           </div>
           <div class="chart wide">
             <h4 data-i18n="c3_t">Tamu chat hampir di semua jam, termasuk tengah malam</h4>
-            <p class="cs" data-i18n="c3_s">Pesan tamu per jam (WITA). Puncak jam 16.00; 1 dari 5 pesan masuk saat staf biasanya sudah tidak memegang HP.</p>
+            <p class="cs" data-i18n="c3_s">Pesan tamu per jam (WITA). Puncak jam 10.00 dan 16.00; 30 pesan masuk saat staf biasanya sudah tidak memegang HP.</p>
             <div class="hours" id="hours"></div>
             <div class="legend"><span><i style="background:var(--blue)"></i><span data-i18n="lg_1">22.00–06.00 (luar jam kerja)</span></span><span><i style="background:rgba(163,171,189,.5)"></i><span data-i18n="lg_2">jam kerja</span></span></div>
           </div>
         </div>
-        <div class="term-foot" data-i18n="term_foot">Sumber: log chat WhatsApp di n8n sejak 21 Nov 2026, pesan tes tidak dihitung. Waktu balas dari laporan mingguan bot. Topik dikelompokkan dari isi percakapan.</div>
+        <div class="term-foot" data-i18n="term_foot">Sumber: log chat WhatsApp Avira Hotel di n8n, 21 Nov–18 Des 2026; pesan tes dan nomor demo tidak dihitung. Waktu balas dan jumlah error dari laporan mingguan bot dan log proses n8n. Topik dikelompokkan dari isi percakapan.</div>
       </div>
     </div>
   </section>
@@ -826,18 +826,18 @@
 
     // ---------- Bot data (Avira Hotel). Update these numbers monthly from the n8n "Log Chat WhatsApp" table ----------
     var DATA = {
-      updated: { id: '9 Des 2026', en: '9 Dec 2026' },
-      msgs: 113, reply: 9, night: 23, answered: 100,
-      weeks: [['16–22 Nov', '16–22 Nov', 2, true], ['23–29 Nov', '23–29 Nov', 19], ['30 Nov–6 Des', '30 Nov–6 Dec', 80], ['7–13 Des', '7–13 Dec', 12, true]],
+      updated: { id: '18 Des 2026', en: '18 Dec 2026' },
+      msgs: 176, reply: 10, night: 30, answered: 100,
+      weeks: [['16–22 Nov', '16–22 Nov', 2, true], ['23–29 Nov', '23–29 Nov', 19], ['30 Nov–6 Des', '30 Nov–6 Dec', 80], ['7–13 Des', '7–13 Dec', 49], ['14–20 Des', '14–20 Dec', 26, true]],
       topics: [
-        ['Harga & tipe kamar', 'Room rates & types', 10],
-        ['Cek tanggal / ketersediaan', 'Dates / availability', 7],
-        ['Fasilitas (sarapan, WiFi, extra bed)', 'Facilities (breakfast, WiFi, extra bed)', 6],
-        ['Lainnya (ultah, lokasi, sewa per jam)', 'Other (birthday, location, hourly)', 6],
-        ['Early check-in / jam datang', 'Early check-in / arrival', 4],
+        ['Harga & tipe kamar', 'Room rates & types', 14],
+        ['Cek tanggal / ketersediaan', 'Dates / availability', 13],
+        ['Fasilitas (sarapan, WiFi, tempat tidur)', 'Facilities (breakfast, WiFi, beds)', 9],
+        ['Lainnya (lokasi, ultah, barang tertinggal)', 'Other (location, birthday, lost items)', 9],
+        ['Early check-in / jam datang', 'Early check-in / arrival', 5],
         ['Pesanan grup / agen travel', 'Group / travel agent', 2]
       ],
-      hours: [3,4,0,0,5,5,11,8,0,0,9,6,7,1,0,0,15,7,12,7,4,3,2,4]
+      hours: [3,4,0,0,7,5,11,9,1,6,25,10,13,1,0,2,22,7,15,14,4,6,5,6]
     };
     var lang = 'id';
 
@@ -997,13 +997,13 @@
       data_eye: 'Real data, not promises', data_title: 'The <em class="g">Avira Hotel</em> bot since day one.',
       data_lede: 'Totals for every guest chat since Avira Hotel\'s WhatsApp bot went live on the new system on 21 November 2026, taken straight from the conversation log. Guest names and numbers are not shown.', term_upd: 'updated',
       term_live: 'Running since Nov 2026',
-      k1: 'guest messages answered, from 22 contacts', k1d: 'since 21 Nov 2026', k2: 'average reply time, day and night',
+      k1: 'guest messages answered, from 38 contacts', k1d: 'since 21 Nov 2026', k2: 'average reply time, day and night',
       k3: 'messages arrived between 10 p.m. and 6 a.m. and were still answered in seconds', k4: 'of messages answered, no errors logged',
       c1_t: 'Guest messages per week', c1_s: 'Mon–Sun. Striped bars: the first week and the current week, not yet complete.',
-      c2_t: 'Room rates are asked most', c2_s: 'Guests per topic, out of 20 guests and prospects (one guest can ask about several)',
-      c3_t: 'Guests message at almost every hour, even midnight', c3_s: 'Guest messages per hour (WITA). Peak at 4 p.m.; 1 in 5 messages came in when staff usually aren\'t on the phone.',
+      c2_t: 'Room rates are asked most', c2_s: 'Guests per topic, out of 36 guests and prospects (one guest can ask about several)',
+      c3_t: 'Guests message at almost every hour, even midnight', c3_s: 'Guest messages per hour (WITA). Peaks at 10 a.m. and 4 p.m.; 30 messages came in when staff usually aren\'t on the phone.',
       lg_1: '22:00–06:00 (after hours)', lg_2: 'working hours',
-      term_foot: 'Source: WhatsApp chat log in n8n since 21 Nov 2026, test messages excluded. Reply time from the bot\'s weekly reports. Topics grouped from conversation content.',
+      term_foot: 'Source: Avira Hotel WhatsApp chat log in n8n, 21 Nov–18 Dec 2026; test messages and the demo number excluded. Reply time and error count from the bot\'s weekly reports and n8n run logs. Topics grouped from conversation content.',
       cs_eye: 'Case study', cs_title: 'From question to <em class="g">confirmation</em>, in one chat.',
       cs_lede: 'Avira Hotel Makassar runs two AI chatbots: one on WhatsApp, one on its website. Watch the full flow in 81 seconds.',
       st1: 'The guest asks', st1d: 'AI answers rates, breakfast and payment from the hotel\'s own info.',
