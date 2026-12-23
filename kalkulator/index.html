@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Kalkulator Komisi OTA</title>
+<meta name="description" content="Hitung berapa komisi yang dibayar hotel ke OTA tiap bulan dan berapa untung bersihnya kalau sebagian booking pindah ke direct.">
+<link rel="canonical" href="https://lokmana-ai.github.io/kalkulator/">
+<link rel="icon" href="../favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Berapa yang hilang ke OTA tiap bulan?">
+<meta property="og:description" content="Kalkulator komisi OTA untuk hotel, dari Lokmana AI.">
+<meta property="og:url" content="https://lokmana-ai.github.io/kalkulator/">
+<meta property="og:image" content="https://lokmana-ai.github.io/kalkulator/img/senja.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<!-- Foto ilustrasi: senja.jpg dari github.com/luizcipriano/Resort-landing-page, foto lain dari github.com/harsh4753/Hotel-Website-for-Booking-and-Administration (repositori berlisensi MIT) -->
+<style>
+/* Satu tema gelap (brand Lokmana): malam di hotel, jendela menyala emas saat booking jadi direct */
+:root{color-scheme:dark;--bg:#06080e;--panel:#0d1220;--line:#ffffff1f;--ink:#eef1f7;--ink2:#b3bacb;--gold:#e3bd72;--red:#ff8d7a;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans","Segoe UI",system-ui,sans-serif;--s:.2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.num{font-variant-numeric:tabular-nums}
+button{font:500 16px var(--sans);color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-block:calc(20px + env(safe-area-inset-top)) 40px}
+.hero .bg{position:absolute;inset:-8% 0;z-index:-2;background:url(img/senja.jpg) 50% 55%/cover;animation:zoom 26s ease-in-out infinite alternate;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06080ebf,#06080e59 55%,transparent),linear-gradient(#06080e8c,#06080e40 30%,#06080ea6 72%,#06080e)}
+@keyframes zoom{to{scale:1.12}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500}.brand img{width:34px;height:34px;object-fit:contain}
+.hero h1{font-size:clamp(46px,8.6vw,112px);max-width:11ch;margin-top:clamp(56px,10vw,120px)}
+.hero h1 span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes up{from{transform:translateY(40px) rotate(3deg)}}
+.leak{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:28px;align-items:end}
+.leak b{display:block;font:400 clamp(38px,5.4vw,66px)/1 var(--serif);color:var(--red)}
+.leak .live b{color:var(--ink)}
+.leak span{color:#dfe3ee}
+.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;animation:blip 1.2s infinite}
+@keyframes blip{50%{opacity:.25}}
+.pre{margin-top:44px}.pre>p{margin-bottom:12px;color:#dfe3ee}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards button{position:relative;overflow:hidden;text-align:left;border:1px solid #ffffff33;border-radius:16px;height:150px;padding:14px 16px;background:#111;display:flex;flex-direction:column;justify-content:end;isolation:isolate;transition:border-color .3s,transform .4s}
+.cards img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s}
+.cards button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#06080e1a,#06080ed9)}
+.cards button:hover{transform:translateY(-5px)}.cards button:hover img{transform:scale(1.1)}
+.cards button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.cards strong{font:400 25px/1.1 var(--serif)}.cards small{font-size:14px;color:#dfe3ee}
+@media(max-width:640px){.cards{gap:10px}.cards button{height:124px;padding:10px}.cards strong{font-size:20px}.cards small{font-size:13px;line-height:1.3}}
+</style>
+<header class="hero"><div class="bg" id="bg"></div><div class="in">
+  <a class="brand" href="../" style="color:inherit;text-decoration:none"><img src="img/logo.png" alt="">Lokmana AI</a>
+  <h1 aria-label="Berapa yang hilang ke OTA tiap bulan?" id="title"></h1>
+  <div class="leak num">
+    <div><b id="komisiBulan">Rp 0</b><span>komisi per bulan, <span id="komisiTahun"></span> per tahun</span></div>
+    <div class="live"><b id="tick">Rp 0</b><span><i></i>sudah lewat sejak kamu buka halaman ini</span></div>
+  </div>
+  <div class="pre"><p>Mulai dari hotel yang mirip punyamu. Angkanya contoh, nanti bisa diubah.</p><div class="cards" id="cards"></div></div>
+</div></header>
+
+<style>
+.stage{position:relative;isolation:isolate;padding-block:64px}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 35% 45%,#e3bd72,transparent 70%);opacity:calc(var(--s)*.32);transition:opacity .5s}
+.stage .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.stage .head p{color:var(--ink2);max-width:52ch}
+.duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.hotel{position:relative;background:linear-gradient(#182138,#0e1424);border:1px solid var(--line);border-radius:22px 22px 8px 8px;padding:18px 18px 0}
+.sign{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.sign strong{font:400 clamp(24px,3vw,34px)/1.1 var(--serif);color:var(--gold);text-shadow:0 0 calc(var(--s)*46px) #e3bd72;overflow-wrap:anywhere}
+.sign span{font-size:14px;color:var(--ink2);flex:none}
+.wins{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,1fr));gap:8px}
+.w{position:relative;aspect-ratio:6/5;border:0;padding:0;border-radius:5px;background:#05070c 50%/cover;filter:grayscale(1) brightness(.2);transition:filter .6s,box-shadow .6s,transform .3s;cursor:default}
+.w::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--red);opacity:0;mix-blend-mode:multiply;transition:opacity .6s}
+.w.o{filter:brightness(.72);cursor:pointer}.w.o::after{opacity:.85}
+.w.d,.w.m{filter:none;box-shadow:0 0 0 2px var(--gold),0 0 20px #e3bd7277}
+.w.m{cursor:pointer}
+.w.o:hover,.w.m:hover{transform:scale(1.12);z-index:2}
+.w.m{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.16)}}
+.door{height:44px;margin:16px auto 0;width:92px;border-radius:46px 46px 0 0;background:linear-gradient(#ffe6b0,#e3bd72);opacity:calc(.35 + var(--s)*.65);transition:opacity .5s}
+.fly{position:absolute;z-index:5;pointer-events:none;color:#1a1406;background:var(--gold);border-radius:99px;padding:3px 10px;font-weight:700;font-size:14px;white-space:nowrap;translate:-50% -50%;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translateY(-80px);opacity:0}}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;color:var(--ink2)}
+.key b{color:var(--ink)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.shift{margin-top:20px;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.shift output{font:400 40px/1 var(--serif);color:var(--gold)}
+input[type=range]{appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff2b var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff2b var(--p))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #e3bd7255;transition:box-shadow .2s}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #e3bd7255}
+input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 11px #e3bd7255}
+form{display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.box{display:flex;align-items:center;gap:6px;border-bottom:1px solid #ffffff40;color:var(--ink2)}
+.box:focus-within{border-color:var(--gold)}
+.box input{width:5ch;min-height:36px;background:none;border:0;outline:0;color:var(--ink);font:500 17px var(--sans);text-align:right;appearance:textfield;font-variant-numeric:tabular-nums}
+.box input::-webkit-inner-spin-button{display:none}
+.box.w8 input{width:9ch}.box.full input{width:100%;text-align:left}
+.pk{display:grid;gap:8px;margin-block:4px 10px}.pk button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 14px;text-align:left;background:#ffffff0a;border:1px solid var(--line);border-radius:12px;transition:border-color .3s,background .3s}.pk button:hover{background:#ffffff17}.pk button[aria-pressed=true]{border-color:var(--gold);background:#e3bd7224}.pk small{font-size:14px;line-height:1.35;color:var(--ink2);text-align:right}
+summary{cursor:pointer;padding-block:10px;font-weight:500}details .row{padding-block:6px}
+@media(min-width:901px){.duo>div{position:sticky;top:20px}}
+@media(max-width:900px){.duo,.stage .head{grid-template-columns:minmax(0,1fr)}.hotel{padding:14px 14px 0}.wins{gap:6px}}
+</style>
+<section class="stage" id="hotel"><div class="in">
+  <div class="head"><h2>Ketuk kamar merah, jadikan direct</h2><p>Tiap jendela mewakili kamar malam ini. Yang merah datang dari OTA dan kena komisi, yang gelap kosong. <span id="eq"></span></p></div>
+  <div class="duo">
+    <div>
+      <div class="hotel" id="bld"><div class="sign"><strong id="sign"></strong><span id="unit"></span></div><div class="wins" id="wins"></div><div class="door"></div></div>
+      <div class="key num" id="key"></div>
+      <div class="shift"><div class="row"><label for="shift">Booking OTA yang pindah ke direct</label><output id="shiftOut" for="shift"></output></div><input type="range" id="shift" min="0" max="100" value="20"></div>
+    </div>
+    <form id="form" autocomplete="off">
+      <div><label for="nama">Nama hotel</label><div class="box full"><input type="text" id="nama" value="Hotel Contoh"></div></div>
+      <div id="fields"></div>
+      <p style="font-size:14px;color:var(--ink2)">Komisi OTA umumnya sekitar 15–20%. Pakai angka dari kontrak hotel kalau ada.</p>
+      <details open><summary>Paket Lokmana</summary><div class="pk num" id="pk"></div>
+        <div class="row"><label for="gateway">Biaya pembayaran</label><div class="box"><input type="number" id="gateway" min="0" max="10" step="0.1" value="2" inputmode="decimal">%</div></div>
+        <div class="row"><label for="setup">Biaya setup</label><div class="box w8">Rp<input type="number" id="setup" min="0" step="100000" value="3500000" inputmode="numeric"></div></div>
+        <div class="row"><label for="bulanan">Biaya bulanan</label><div class="box w8">Rp<input type="number" id="bulanan" min="0" step="50000" value="250000" inputmode="numeric"></div></div>
+        <p style="font-size:14px;color:var(--ink2);margin-top:8px">Harga chatbot adalah harga perkenalan untuk 5 hotel pertama (normal Rp 2 juta/bulan). Pembuatan website mulai Rp 3,5 juta. Langganan booking engine dibayar hotel langsung ke provider dan belum dihitung. Tambahkan ke biaya bulanan kalau sudah tahu angkanya.</p>
+      </details>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.pay{position:relative;overflow:hidden;isolation:isolate;padding-block:88px 72px}
+.pay .bg{position:absolute;inset:-12% 0;z-index:-2;background:url(img/kolam.jpg) 50%/cover;will-change:transform}
+.pay::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg),#06080e99 26%,#06080ea6 70%,var(--bg))}
+.pay h2 em{display:block;font-style:normal;color:var(--gold);font-size:clamp(54px,10vw,128px);line-height:1;white-space:nowrap}
+.glass{background:#080c16d9;border:1px solid #ffffff2e;border-radius:22px;padding:24px;backdrop-filter:blur(14px)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:32px}
+.read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}.read b{font:400 30px/1.1 var(--serif)}
+.bars{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:230px;margin-top:18px;touch-action:pan-y;cursor:crosshair}
+.bars>div{position:relative}
+.bars i{position:absolute;left:12%;right:12%;border-radius:5px;background:var(--gold);opacity:.55;transition:top .5s,height .5s,opacity .2s}
+.bars i.neg{background:var(--red)}.bars .on i{opacity:1}
+.zero{position:absolute!important;left:0;right:0;border-top:1px solid #ffffff80;transition:top .5s}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;font-size:13px;color:var(--ink2);margin-top:8px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--line)}
+dt{color:var(--ink2)}dd{margin:0;font-weight:500;white-space:nowrap}
+dl .t dt{color:var(--ink)}dl .t dd{font:400 28px/1.1 var(--serif);color:var(--gold)}
+.neg dd{color:var(--red)}
+.copy{width:100%;min-height:52px;margin-top:20px;border:0;border-radius:99px;background:var(--gold);color:#1a1406;font-weight:700;position:relative;overflow:hidden}
+.copy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9,transparent 70%);translate:-100%;transition:translate .7s}.copy:hover::after{translate:100%}
+textarea{width:100%;min-height:150px;margin-top:12px;font:16px var(--sans);background:#0009;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:26px calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--ink2)}footer a{color:var(--gold)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.glass{padding:18px}}
+</style>
+<section class="pay"><div class="bg" id="bg2"></div><div class="in">
+  <h2><span id="payLead"></span><em class="num" id="lTahun">Rp 0</em></h2>
+  <p id="vText" aria-live="polite" style="max-width:60ch;font-size:18px;margin-top:14px"></p>
+  <div class="two">
+    <div class="glass"><div class="read num"><span id="rdL"></span><b id="rdV"></b></div><div class="bars" id="bars"></div><div class="mon" id="mon"></div><p style="font-size:14px;color:var(--ink2);margin-top:8px">Untung kumulatif per bulan setelah semua biaya. Geser di atas grafik untuk melihat tiap bulan.</p></div>
+    <div class="glass"><dl class="num">
+      <div><dt>Komisi yang dihemat</dt><dd id="lHemat"></dd></div>
+      <div class="neg"><dt>Biaya pembayaran</dt><dd id="lGateway"></dd></div>
+      <div class="neg"><dt>Biaya bulanan</dt><dd id="lBulanan"></dd></div>
+      <div class="t"><dt>Bersih per bulan</dt><dd id="lNet"></dd></div></dl>
+      <button class="copy" type="button" id="copyBtn">Salin ringkasan untuk WhatsApp</button>
+      <textarea id="fallback" hidden readonly aria-label="Ringkasan untuk disalin"></textarea></div>
+  </div>
+</div></section>
+<div class="in"><footer><span>Dibuat oleh Lokmana AI. Hitungan memakai 30 malam per bulan. Foto hanya ilustrasi.</span><span>Konsultasi gratis: <a href="https://wa.me/628114447990" target="_blank" rel="noopener">+62 811-4447-990</a></span></footer></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rp=v=>(v<0&&Math.round(v)?'−':'')+'Rp '+Math.abs(Math.round(v)).toLocaleString('id-ID');
+const sh=v=>{const a=Math.abs(v),s=v<0?'−':'',f=(n,d)=>n.toLocaleString('id-ID',{maximumFractionDigits:d});return a>=1e9?s+'Rp '+f(a/1e9,2)+' M':a>=1e6?s+'Rp '+f(a/1e6,1)+' jt':rp(v)};
+$('title').innerHTML='Berapa yang hilang ke OTA tiap bulan?'.split(' ').map((w,i)=>`<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+
+const F=[['kamar','Jumlah kamar',1,200,1,30,''],['okupansi','Okupansi',0,100,1,65,'%'],['adr','Harga rata-rata per malam',100000,3000000,10000,350000,'Rp'],['otaShare','Kamar lewat OTA',0,100,1,60,'%'],['komisi','Komisi OTA',0,40,.5,18,'%']];
+$('fields').innerHTML=F.map(([id,l,a,b,st,v,u])=>`<div><div class="row"><label for="${id}">${l}</label><div class="box${u=='Rp'?' w8':''}">${u=='Rp'?u:''}<input type="number" id="${id}" min="0" step="any" value="${v}" inputmode="decimal">${u=='%'?u:''}</div></div><input type="range" id="r-${id}" aria-label="${l}" min="${a}" max="${b}" step="${st}" value="${v}"></div>`).join('');
+const P=[['Hotel kota','p1',30,65,350000,60,18],['Bintang 3','p2',60,70,550000,65,18],['Resor pantai','kolam',40,60,1200000,55,18]];
+$('cards').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}"><img src="img/${p[1]}.jpg" alt=""><strong>${p[0]}</strong><small>${p[2]} kamar, ${sh(p[4]).replace('Rp 350.000','Rp 350 rb').replace('Rp 550.000','Rp 550 rb')}</small></button>`).join('');
+
+const K=[['Lokmana Direct',3500000,250000,'website + booking engine'],['AI Chatbot Hotel',0,1500000,'WhatsApp'],['Paket Lengkap',3500000,1500000,'chatbot + website']];
+$('pk').innerHTML=K.map((k,i)=>`<button type="button" data-i="${i}"><span>${k[0]}</span><small>${k[1]?sh(k[1])+' di awal<br>':''}${k[2]<1e6?'Rp '+k[2]/1e3+' rb':sh(k[2])}/bulan</small></button>`).join('');
+
+const ids=['nama','kamar','okupansi','adr','otaShare','komisi','shift','gateway','setup','bulanan'];
+const num=i=>Math.max(0,parseFloat($(i).value)||0);
+const cur={}, goal={}, fmt={};
+function to(id,v,f=rp){fmt[id]=f;goal[id]=v;if(!(id in cur)||calm){cur[id]=v;$(id).textContent=f(v)}}
+let order=[],N=0,ota=0,moved=0,R={},month=12,summary='',leak=0,last=performance.now();
+
+function shuffle(n){let s=11;order=[...Array(n).keys()];for(let i=n-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[order[i],order[j]]=[order[j],order[i]]}}
+function cols(){const m=innerWidth<620,n=N;$('wins').style.setProperty('--c',n<=12?4:m?6:n<=36?6:n<=48?8:10)}
+function wins(r){
+  const n=Math.max(1,Math.min(60,Math.round(r.kamar)));
+  if(n!==N){N=n;shuffle(n);cols();$('wins').innerHTML=order.map((_,i)=>`<button type="button" tabindex="-1" class="w" data-i="${i}" style="background-image:url(img/k${i*5%8+1}.jpg)"></button>`).join('')}
+  const occ=Math.round(n*r.occ);ota=Math.round(occ*r.share);moved=Math.round(ota*r.shift);
+  const el=$('wins').children;
+  order.forEach((w,k)=>{const c='w '+(k<moved?'m':k<ota?'o':k<occ?'d':'');if(el[w].className!==c){el[w].className=c;el[w].style.transitionDelay=(k%8)*25+'ms';
+    el[w].ariaLabel=k<moved?'Kamar pindah ke direct':k<ota?'Kamar dari OTA':k<occ?'Kamar direct':'Kamar kosong'}});
+  $('unit').textContent=r.kamar>60?`1 jendela = ${(r.kamar/60).toLocaleString('id-ID',{maximumFractionDigits:1})} kamar`:r.kamar+' kamar';
+  const f=r.kamar/n,q=x=>Math.round(x*f);
+  $('key').innerHTML=[['var(--gold)','Direct',q(occ-ota+moved)],['#b5483a','Dari OTA',q(ota-moved)],['#252b3a','Kosong',q(n-occ)]].map(a=>`<span><i style="background:${a[0]}"></i>${a[1]} <b>${a[2]}</b></span>`).join('');
+}
+function calc(){
+  const pc=i=>Math.min(100,num(i))/100;
+  const r={nama:$('nama').value.trim()||'Hotel Anda',kamar:num('kamar'),occ:pc('okupansi'),adr:num('adr'),share:pc('otaShare'),kom:pc('komisi'),shift:pc('shift'),gw:pc('gateway'),setup:num('setup'),bul:num('bulanan')};
+  const otaRev=r.kamar*30*r.occ*r.adr*r.share;
+  r.now=otaRev*r.kom;r.hemat=otaRev*r.shift*r.kom;r.gwc=otaRev*r.shift*r.gw;r.net=r.hemat-r.gwc-r.bul;r.th=r.net*12-r.setup;R=r;
+  F.forEach(([id,,a,b])=>{const e=$('r-'+id);if(document.activeElement!==e)e.value=num(id);e.style.setProperty('--p',Math.max(0,Math.min(100,(num(id)-a)/(b-a)*100))+'%')});
+  $('shift').style.setProperty('--p',r.shift*100+'%');$('shiftOut').textContent=Math.round(r.shift*100)+'%';
+  document.documentElement.style.setProperty('--s',r.shift);
+  $('sign').textContent=r.nama;
+  const eq=r.kamar*r.occ*r.share*(1-r.shift)*r.kom;
+  $('eq').textContent=`Komisinya setara ${eq.toLocaleString('id-ID',{maximumFractionDigits:1})} kamar penuh tiap malam.`;
+  wins(r);
+  to('komisiBulan',r.now);to('komisiTahun',r.now*12,sh);to('lHemat',r.hemat);to('lGateway',-r.gwc);to('lBulanan',-r.bul);to('lNet',r.net);to('lTahun',r.th,sh);
+  $('payLead').textContent=r.th>=0?`Tahun pertama ${r.nama} untung bersih`:'Tahun pertama masih minus';
+  $('lTahun').style.color=r.th<0?'var(--red)':'';
+  let t;
+  if(r.net<=0)t='Penghematan komisi belum menutup biaya bulanan. Pindahkan lebih banyak kamar ke direct.';
+  else if(r.setup>0){const b=r.setup/r.net,h=Math.ceil(b*30);t=`Biaya setup kembali dalam sekitar ${h<=45?h+' hari':b.toLocaleString('id-ID',{maximumFractionDigits:1})+' bulan'}. Setelah itu ${rp(r.net)} per bulan tetap di hotel.`}
+  else t=`${rp(r.net)} per bulan tetap di hotel sejak bulan pertama.`;
+  if($('vText').textContent!==t)$('vText').textContent=t;
+  chart();
+  document.querySelectorAll('#cards button').forEach((b,i)=>b.ariaPressed=String(['kamar','okupansi','adr','otaShare','komisi'].every((k,j)=>num(k)===P[i][j+2])));
+  const pk=K.findIndex(k=>k[1]===r.setup&&k[2]===r.bul);[...$('pk').children].forEach((b,i)=>b.ariaPressed=String(i===pk));
+  summary=`Simulasi direct booking untuk ${r.nama}\n\n• ${r.kamar} kamar, okupansi ${Math.round(r.occ*100)}%, ADR ${rp(r.adr)}\n• Komisi ke OTA saat ini: ${rp(r.now)}/bulan (${rp(r.now*12)}/tahun)\n• Kalau ${Math.round(r.shift*100)}% booking OTA pindah ke direct, komisi yang dihemat ${rp(r.hemat)}/bulan\n• Biaya${pk<0?'':' '+K[pk][0]}: ${r.setup?rp(r.setup)+' di awal + ':''}${rp(r.bul)}/bulan${pk===1?'':', belum termasuk langganan booking engine'}\n• Untung bersih setelah biaya: ${rp(r.net)}/bulan, ${rp(r.th)} di tahun pertama\n\nDihitung dengan kalkulator Lokmana AI.`;
+}
+$('bars').innerHTML='<div class="zero"></div>'+Array(12).fill('<div><i></i></div>').join('');
+$('mon').innerHTML=Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join('');
+function chart(){
+  const v=Array.from({length:12},(_,i)=>R.net*(i+1)-R.setup),hi=Math.max(0,...v),lo=Math.min(0,...v),s=hi-lo||1,[z,...c]=$('bars').children;
+  z.style.top=hi/s*100+'%';
+  c.forEach((d,i)=>{const b=d.firstChild;b.style.top=(hi-Math.max(0,v[i]))/s*100+'%';b.style.height=Math.max(1,Math.abs(v[i])/s*100)+'%';b.className=v[i]<0?'neg':'';d.className=i+1===month?'on':''});
+  $('rdL').textContent='Sampai bulan ke-'+month;$('rdV').textContent=rp(v[month-1]);
+}
+const pick=e=>{const b=$('bars').getBoundingClientRect();month=Math.max(1,Math.min(12,Math.ceil((e.clientX-b.left)/b.width*12)));chart()};
+$('bars').addEventListener('pointermove',pick);$('bars').addEventListener('pointerdown',pick);
+
+ids.forEach(i=>$(i).addEventListener('input',calc));
+F.forEach(([id])=>$('r-'+id).addEventListener('input',e=>{$(id).value=e.target.value;calc()}));
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];['kamar','okupansi','adr','otaShare','komisi'].forEach((k,j)=>$(k).value=p[j+2]);calc()});
+$('pk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=K[b.dataset.i];$('setup').value=k[1];$('bulanan').value=k[2];calc()});
+$('wins').addEventListener('click',e=>{
+  const w=e.target.closest('.w');if(!w)return;const k=order.indexOf(+w.dataset.i);if(k>=ota)return;
+  const add=k>=moved,j=add?moved:moved-1;[order[k],order[j]]=[order[j],order[k]];
+  $('shift').value=Math.round((moved+(add?1:-1))/ota*100);calc();
+  if(add){const a=w.getBoundingClientRect(),b=$('bld').getBoundingClientRect(),f=document.createElement('div');f.className='fly num';f.textContent='+'+rp(R.adr*R.kom*R.kamar/N)+' per malam';
+    f.style.left=Math.max(85,Math.min(b.width-85,a.left-b.left+a.width/2))+'px';f.style.top=a.top-b.top+'px';$('bld').append(f);setTimeout(()=>f.remove(),1300)}
+});
+$('copyBtn').addEventListener('click',()=>{const fb=()=>{const f=$('fallback');f.value=summary;f.hidden=false;f.focus();f.select()};
+  try{navigator.clipboard.writeText(summary).then(()=>{$('copyBtn').textContent='Tersalin';setTimeout(()=>$('copyBtn').textContent='Salin ringkasan untuk WhatsApp',1800)},fb)}catch{fb()}});
+addEventListener('resize',cols);
+function frame(t){
+  const dt=Math.min(1,(t-last)/1000);last=t;
+  for(const i in goal)if(cur[i]!==goal[i]){cur[i]+=(goal[i]-cur[i])*Math.min(1,dt*9);if(Math.abs(goal[i]-cur[i])<Math.max(1,Math.abs(goal[i])*.0005))cur[i]=goal[i];$(i).textContent=fmt[i](cur[i])}
+  leak+=dt*(R.now||0)/2592000;$('tick').textContent=rp(leak);
+  if(!calm){$('bg').style.transform=`translateY(${Math.min(scrollY,900)*.07}px)`;const b=$('bg2'),q=b.parentNode.getBoundingClientRect();b.style.transform=`translateY(${Math.max(-1,Math.min(1,q.top/innerHeight))*-50}px)`}
+  requestAnimationFrame(frame);
+}
+function start(d){ids.forEach(i=>{if(d&&d[i]!=null)$(i).value=d[i]});calc();requestAnimationFrame(frame)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>
