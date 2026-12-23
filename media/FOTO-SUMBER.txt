@@ -1,0 +1,8 @@
+Sumber foto di halaman utama (index.html)
+
+Foto ilustrasi dari Unsplash (Unsplash License, bebas dipakai untuk komersial), ditampilkan langsung dari images.unsplash.com:
+- Hero, meja resepsionis hotel: https://images.unsplash.com/photo-1660557989695-14fac79c086d
+- Contoh website hotel (kolam renang resort malam): https://images.unsplash.com/photo-1542314831-068cd1dbfeeb
+- CTA, Makassar malam (Masjid 99 Kubah & kapal phinisi): https://images.unsplash.com/photo-1681109186024-bab016d54f08
+
+Foto kamar asli Avira Hotel Makassar: media/avira/ (versi web: media/avira/web/).
