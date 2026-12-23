@@ -266,8 +266,8 @@
     speed: {
       kw: [['waktu balas', 7], ['berapa detik', 6], ['seberapa cepat', 6], ['cepat', 3], ['response time', 6], ['reply time', 6], ['how fast', 6], ['fast', 3], ['24 jam', 4], ['24 7', 5], ['balas*', 2], ['respon*', 3], ['tengah malam', 4], ['malam malam', 4], ['at night', 4], ['jam 4 pagi', 5], ['nonstop', 4]],
       a: {
-        id: function () { return 'Bot membalas 24/7, termasuk jam 4 pagi. Di Avira Hotel Makassar, rata-rata waktu balasnya di bawah 10 detik, dan ' + D('night', 30) + ' pesan tamu yang masuk jam 22.00–06.00 tetap dibalas dalam hitungan detik.'; },
-        en: function () { return 'The bot replies 24/7, including at 4 a.m. At Avira Hotel Makassar the average reply time is under 10 seconds, and ' + D('night', 30) + ' guest messages that arrived between 10 p.m. and 6 a.m. were still answered within seconds.'; }
+        id: function () { return 'Bot membalas 24/7, termasuk jam 4 pagi. Di Avira Hotel Makassar, rata-rata waktu balasnya di bawah 10 detik, dan ' + D('night', 51) + ' pesan tamu yang masuk jam 22.00–06.00 tetap dibalas dalam hitungan detik.'; },
+        en: function () { return 'The bot replies 24/7, including at 4 a.m. At Avira Hotel Makassar the average reply time is under 10 seconds, and ' + D('night', 51) + ' guest messages that arrived between 10 p.m. and 6 a.m. were still answered within seconds.'; }
       },
       chips: ['proof', 'how', 'demo'], wa: 'kecepatan balas bot', see: '#data'
     },
@@ -276,10 +276,10 @@
       kw: [['avira', 7], ['bukti', 6], ['proof', 6], ['klien*', 5], ['client*', 5], ['pelanggan', 4], ['customer*', 3], ['sudah dipakai', 6], ['dipakai di mana', 7], ['siapa yang pakai', 7], ['who uses', 7], ['portfolio', 6], ['portofolio', 6], ['testimoni*', 6], ['studi kasus', 6], ['case study', 6], ['contoh', 3], ['example*', 3], ['hasil*', 3], ['result*', 4], ['data', 3], ['video', 3], ['referensi', 5], ['reference*', 5]],
       a: {
         id: function () {
-          return 'Lokmana AI sudah berjalan di <b>Avira Hotel Makassar</b>, dengan dua chatbot: satu di WhatsApp, satu di website. Sejak 21 Nov 2026, bot WhatsApp-nya sudah menjawab <b>' + D('msgs', 176) + ' pesan tamu</b> dari ' + D('contacts', 38) + ' kontak, dengan rata-rata balasan di bawah 10 detik.<br><br>Demo juga pernah dibuat untuk Grand Citihub Hotel Panakkukang, Collins Barbershop, Emerge Martial Arts, Kim Sun Young Salon, dan Kita Dental.';
+          return 'Lokmana AI sudah berjalan di <b>Avira Hotel Makassar</b>, dengan dua chatbot: satu di WhatsApp, satu di website. Sejak 21 Nov 2026, bot WhatsApp-nya sudah menjawab <b>' + D('msgs', 238) + ' pesan tamu</b> dari ' + D('contacts', 48) + ' kontak, dengan rata-rata balasan di bawah 10 detik.<br><br>Demo juga pernah dibuat untuk Grand Citihub Hotel Panakkukang, Collins Barbershop, Emerge Martial Arts, Kim Sun Young Salon, dan Kita Dental.';
         },
         en: function () {
-          return 'Lokmana AI is live at <b>Avira Hotel Makassar</b>, with two chatbots: one on WhatsApp, one on the website. Since 21 Nov 2026 the WhatsApp bot has answered <b>' + D('msgs', 176) + ' guest messages</b> from ' + D('contacts', 38) + ' contacts, with an average reply under 10 seconds.<br><br>Demos have also been built for Grand Citihub Hotel Panakkukang, Collins Barbershop, Emerge Martial Arts, Kim Sun Young Salon and Kita Dental.';
+          return 'Lokmana AI is live at <b>Avira Hotel Makassar</b>, with two chatbots: one on WhatsApp, one on the website. Since 21 Nov 2026 the WhatsApp bot has answered <b>' + D('msgs', 238) + ' guest messages</b> from ' + D('contacts', 48) + ' contacts, with an average reply under 10 seconds.<br><br>Demos have also been built for Grand Citihub Hotel Panakkukang, Collins Barbershop, Emerge Martial Arts, Kim Sun Young Salon and Kita Dental.';
         }
       },
       chips: ['how', 'price', 'demo'], wa: 'contoh chatbot yang sudah berjalan', see: '#data', yes: 'demo'
@@ -551,7 +551,7 @@
 
   /* ---------------- styles ---------------- */
   var css = [
-    '#lk-chat{--lk-bg:#0b0f1a;--lk-bg2:#121829;--lk-line:rgba(255,255,255,.09);--lk-ink:#eef1f7;--lk-ink2:#a3abbd;--lk-ink3:#6c7487;--lk-gold:#d9b46c;--lk-gold2:#f1d9a2;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--lk-ink);-webkit-font-smoothing:antialiased}',
+    '#lk-chat{--lk-bg:#0b0f1a;--lk-bg2:#121829;--lk-line:rgba(255,255,255,.09);--lk-ink:#eef1f7;--lk-ink2:#a3abbd;--lk-ink3:#6c7487;--lk-gold:#d9b46c;--lk-gold2:#f1d9a2;--lk-accent:#f1d9a2;--lk-t1:#f1d9a2;--lk-t2:#d9b46c;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--lk-ink);-webkit-font-smoothing:antialiased}',
     ':where(#lk-chat) *{box-sizing:border-box;margin:0;padding:0}',
     ':where(#lk-chat) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}',
     '.lk-launch{position:fixed;right:24px;bottom:24px;z-index:80;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,var(--lk-gold2),var(--lk-gold) 55%,#b98d45);color:#141007 !important;box-shadow:0 14px 40px -8px rgba(217,180,108,.55),0 0 0 1px rgba(255,255,255,.18) inset;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}',
@@ -578,7 +578,7 @@
     '.lk-av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #0e1322}',
     '.lk-ht{flex:1;min-width:0}',
     '.lk-ht b{display:block;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:16.5px;line-height:1.2;letter-spacing:-.015em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.lk-ht b em{font-style:normal;font-weight:700;background:linear-gradient(120deg,var(--lk-gold2),var(--lk-gold));-webkit-background-clip:text;background-clip:text;color:transparent}',
+    '.lk-ht b em{font-style:normal;font-weight:700;background:linear-gradient(120deg,var(--lk-t1),var(--lk-t2));-webkit-background-clip:text;background-clip:text;color:transparent}',
     '.lk-ht span{display:block;font-size:12px;color:var(--lk-ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.lk-ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--lk-ink2);transition:background .2s,color .2s}',
     '.lk-ib:hover{background:rgba(255,255,255,.07);color:var(--lk-ink)}',
@@ -594,7 +594,7 @@
     '.lk-m ul{margin:8px 0 8px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}',
     '.lk-m li{position:relative;padding-left:16px}',
     '.lk-m li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--lk-gold)}',
-    '.lk-m a{color:var(--lk-gold2);text-decoration:underline;text-underline-offset:2px}',
+    '.lk-m a{color:var(--lk-accent);text-decoration:underline;text-underline-offset:2px}',
     '.lk-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}',
     '.lk-wa{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:#25d366;color:#06240f !important;font-weight:600;font-size:13.5px;text-decoration:none !important;box-shadow:0 8px 22px -8px rgba(37,211,102,.6);transition:transform .2s,filter .2s}',
     '.lk-wa:hover{transform:translateY(-1px);filter:brightness(1.06)}',
@@ -606,7 +606,7 @@
     '.lk-typing i:nth-child(2){animation-delay:.15s}.lk-typing i:nth-child(3){animation-delay:.3s}',
     '@keyframes lkdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}',
     '.lk-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 4px;animation:lkin .4s .05s cubic-bezier(.2,.7,.2,1) both}',
-    '.lk-chip{padding:8px 13px;border-radius:99px;font-size:13px;line-height:1.2;border:1px solid rgba(217,180,108,.35);color:var(--lk-gold2);background:rgba(217,180,108,.06);transition:background .2s,border-color .2s,transform .2s}',
+    '.lk-chip{padding:8px 13px;border-radius:99px;font-size:13px;line-height:1.2;border:1px solid rgba(217,180,108,.35);color:var(--lk-accent);background:rgba(217,180,108,.06);transition:background .2s,border-color .2s,transform .2s}',
     '.lk-chip:hover{background:rgba(217,180,108,.14);border-color:var(--lk-gold);transform:translateY(-1px)}',
     '.lk-chip.wa{border-color:rgba(37,211,102,.4);color:#7ee2a5;background:rgba(37,211,102,.06)}',
     '.lk-in{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 8px;border-top:1px solid var(--lk-line);background:rgba(255,255,255,.015)}',
@@ -618,6 +618,25 @@
     '.lk-send:not(:disabled):hover{transform:translateY(-1px)}',
     '.lk-send svg{width:19px;height:19px}',
     '.lk-foot{padding:0 16px 12px;font-size:11.5px;color:var(--lk-ink3);text-align:center;line-height:1.4;background:rgba(255,255,255,.015)}',
+    /* light theme (follows the website's data-theme) */
+    'html[data-theme="light"] #lk-chat{--lk-line:rgba(24,28,44,.1);--lk-ink:#10131c;--lk-ink2:#4a5163;--lk-ink3:#656b7c;--lk-accent:#7a5312;--lk-t1:#a8792b;--lk-t2:#7a5312}',
+    'html[data-theme="light"] .lk-panel{background:linear-gradient(180deg,#fffdf8,#f6f3ec);box-shadow:0 40px 90px -25px rgba(40,32,15,.35),0 0 0 1px rgba(168,121,43,.08)}',
+    'html[data-theme="light"] .lk-head{background:radial-gradient(120% 140% at 0% 0%,rgba(217,180,108,.2),transparent 55%),rgba(24,28,44,.02)}',
+    'html[data-theme="light"] .lk-av::after{border-color:#fffdf8}',
+    'html[data-theme="light"] .lk-ht b{color:#10131c}',
+    'html[data-theme="light"] .lk-ib:hover{background:rgba(24,28,44,.06)}',
+    'html[data-theme="light"] .lk-ib.lk-wai{color:#128c4a}',
+    'html[data-theme="light"] .lk-m.b,html[data-theme="light"] .lk-typing{background:#fff;border-color:rgba(24,28,44,.09);box-shadow:0 6px 18px -12px rgba(40,32,15,.35)}',
+    'html[data-theme="light"] .lk-m.b b{color:#10131c}',
+    'html[data-theme="light"] .lk-see{border-color:rgba(24,28,44,.16)}',
+    'html[data-theme="light"] .lk-chip{border-color:rgba(168,121,43,.42);background:rgba(217,180,108,.12)}',
+    'html[data-theme="light"] .lk-chip:hover{background:rgba(217,180,108,.22)}',
+    'html[data-theme="light"] .lk-in,html[data-theme="light"] .lk-foot{background:rgba(24,28,44,.02)}',
+    'html[data-theme="light"] .lk-in textarea{background:#fff;border-color:rgba(24,28,44,.14)}',
+    'html[data-theme="light"] .lk-in textarea:focus{border-color:rgba(168,121,43,.6);background:#fff}',
+    'html[data-theme="light"] .lk-body::-webkit-scrollbar-thumb{background:rgba(24,28,44,.15)}',
+    'html[data-theme="light"] .lk-nudge{background:rgba(255,255,255,.97);box-shadow:0 20px 50px -18px rgba(40,32,15,.4)}',
+    'html[data-theme="light"] .lk-nudge .lk-x:hover{background:rgba(24,28,44,.06)}',
     '@media (max-width:560px){',
     '.lk-launch{right:16px;bottom:16px;width:58px;height:58px}',
     '.lk-nudge{right:16px;bottom:88px;max-width:min(260px,calc(100vw - 32px))}',
